@@ -28,7 +28,7 @@ def run(lang):
         g.wait_for_timeout(300)
         id2title = {x["id"]: x["title"] for x in g.evaluate("JSON.parse(localStorage.getItem('llt_v3')).items")}
         for t in tests:
-            g.fill("#q", t[lang]); g.select_option("#qd", "")
+            g.fill("#q", t[lang]); g.evaluate("document.getElementById('qd').value=''")
             g.click("#t_find"); g.wait_for_timeout(30)
             hits = g.eval_on_selector_all("#res .hit", "hs=>hs.map(h=>[h.querySelector('h3 a').getAttribute('href').slice(3),h.querySelector('.meta').textContent])")
             titles = [id2title.get(i, "?") for i, _ in hits]
