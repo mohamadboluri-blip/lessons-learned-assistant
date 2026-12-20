@@ -71,8 +71,8 @@ It is a single HTML file. Open `index.html` in a browser, or publish the folder 
 
 ## Credits
 
-Product concept, knowledge structure, user-experience design and testing: mohamadboluri-blip, drawing on ten years of work in knowledge management and automotive logistics.
+Product concept, knowledge structure, user-experience design and testing: Mohamadboluri, drawing on ten years of work in knowledge management and automotive logistics.
 Implementation: AI-assisted (Claude, Anthropic), reviewed and tested by the author.
 
 ## License
-© 2026 mohamadboluri-blip. All rights reserved.
+© 2026 Mohamadboluri. All rights reserved. The code and content may not be copied, modified or reused without written permission.
