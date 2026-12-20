@@ -76,6 +76,7 @@ It is a single HTML file. Open `index.html` in a browser, or publish the folder 
 
 Product concept, knowledge structure, user-experience design and testing: Mohamadboluri, drawing on ten years of work in knowledge management and automotive logistics.
 Implementation: AI-assisted (Claude, Anthropic), reviewed and tested by the author.
+Fonts built into the page: Vazirmatn (Saber Rastikerdar) and Inter (Rasmus Andersson), both under the SIL Open Font License 1.1; that licence, not the one below, applies to the fonts.
 
 ## License
 © 2026 Mohamadboluri. All rights reserved. The code and content may not be copied, modified or reused without written permission.
