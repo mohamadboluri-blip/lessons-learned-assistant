@@ -1,0 +1,402 @@
+[
+ {
+  "id": 1,
+  "gold": "stand_orient",
+  "gold_title": {
+   "en": "Parts placed on line stand in wrong orientation",
+   "fa": "قرار گرفتن قطعه با جهت اشتباه روی استند خط"
+  },
+  "fa": "اپراتور هر قطعه را روی قفسه‌ی کنار خط برمی‌گرداند چون برعکس گذاشته شده",
+  "en": "Operator has to turn every part around because it is placed backwards on the line rack"
+ },
+ {
+  "id": 2,
+  "gold": "twobin_signal",
+  "gold_title": {
+   "en": "Empty-bin signal ignored in two-bin system",
+   "fa": "نادیده گرفتن علامت ظرف خالی در سیستم دو ظرفی"
+  },
+  "fa": "با اینکه دو ظرف داریم باز هم قطعه تمام شد و کسی سفارش نداد",
+  "en": "We run two bins but still ran out and nobody reordered"
+ },
+ {
+  "id": 3,
+  "gold": "time_study",
+  "gold_title": {
+   "en": "Time study did not match real feeding cycle",
+   "fa": "تفاوت زمان‌سنجی با چرخه‌ی واقعی تغذیه"
+  },
+  "fa": "زمان محاسبه‌شده برای مسیر راننده خیلی کمتر از زمان واقعی است",
+  "en": "The calculated driver route time is much lower than what it really takes"
+ },
+ {
+  "id": 4,
+  "gold": "tug_late",
+  "gold_title": {
+   "en": "Tug train arrives late to assembly line",
+   "fa": "تأخیر قطار یدک‌کش در رسیدن به خط مونتاژ"
+  },
+  "fa": "قطار تغذیه در ساعت شلوغ دیر به مونتاژ می‌رسد و خط می‌ایستد",
+  "en": "The feeding train reaches assembly late in busy hours and the line stops"
+ },
+ {
+  "id": 5,
+  "gold": "agv_tape",
+  "gold_title": {
+   "en": "AGV stops at the same point every shift",
+   "fa": "توقف AGV در یک نقطه‌ی ثابت در هر شیفت"
+  },
+  "fa": "ربات حمل همیشه یک جای مشخص گیر می‌کند و می‌ایستد",
+  "en": "The automated vehicle always gets stuck and halts at one particular spot"
+ },
+ {
+  "id": 6,
+  "gold": "agv_rights",
+  "gold_title": {
+   "en": "Who decides when the AGV route changes?",
+   "fa": "چه کسی درباره‌ی تغییر مسیر AGV تصمیم می‌گیرد؟"
+  },
+  "fa": "معلوم نیست تأیید مسیر جدید وسیله‌ی خودکار با کیست",
+  "en": "It is unclear who has to approve a new route for the automated vehicle"
+ },
+ {
+  "id": 7,
+  "gold": "fmea_scale",
+  "gold_title": {
+   "en": "Same failure mode rated differently in FMEA sessions",
+   "fa": "امتیاز متفاوت یک حالت خرابی در جلسه‌های FMEA"
+  },
+  "fa": "در جلسه‌های تحلیل ریسک به یک خرابی امتیاز شدت خیلی متفاوتی می‌دهیم",
+  "en": "In risk analysis meetings we give one failure very different severity scores"
+ },
+ {
+  "id": 8,
+  "gold": "wrong_rev",
+  "gold_title": {
+   "en": "Supplier delivers wrong part revision",
+   "fa": "ارسال نسخه‌ی اشتباه قطعه توسط تأمین‌کننده"
+  },
+  "fa": "بعد از تغییر نقشه، تأمین‌کننده هنوز نسخه‌ی قدیمی قطعه را می‌فرستد",
+  "en": "After a drawing change the supplier still sends the old version of the part"
+ },
+ {
+  "id": 9,
+  "gold": "dock_nearmiss",
+  "gold_title": {
+   "en": "Near miss at loading dock",
+   "fa": "شبه‌حادثه در سکوی بارگیری"
+  },
+  "fa": "لیفتراک موقع عقب رفتن نزدیک بود به یک کارگر بزند",
+  "en": "A forklift reversing nearly hit a worker"
+ },
+ {
+  "id": 10,
+  "gold": "stand_height",
+  "gold_title": {
+   "en": "Line stand too low causes bending and slow picking",
+   "fa": "پایین بودن استند خط و خم شدن اپراتور هنگام برداشت"
+  },
+  "fa": "اپراتور برای برداشتن از طبقه‌ی پایین قفسه باید کامل خم شود",
+  "en": "Operators must bend all the way down to pick from the bottom shelf"
+ },
+ {
+  "id": 11,
+  "gold": "subpallet_fit",
+  "gold_title": {
+   "en": "Sub-pallet does not fit the new container",
+   "fa": "هم‌خوان نبودن زیرپالتی با ظرف جدید"
+  },
+  "fa": "ظرف جدید روی زیرپالتی جا نمی‌شود و موقع حمل می‌افتد",
+  "en": "The new box does not fit the sub-pallet and falls off while moving"
+ },
+ {
+  "id": 12,
+  "gold": "observed_pace",
+  "gold_title": {
+   "en": "Operators change pace when they are timed",
+   "fa": "تغییر سرعت کار اپراتور هنگام زمان‌سنجی"
+  },
+  "fa": "وقتی زمان می‌گیریم کارگرها سریع‌تر از همیشه کار می‌کنند",
+  "en": "When we time them workers go faster than they normally do"
+ },
+ {
+  "id": 13,
+  "gold": "peak_capacity",
+  "gold_title": {
+   "en": "Feeding route capacity planned on average demand",
+   "fa": "برنامه‌ریزی ظرفیت مسیر تغذیه بر اساس تقاضای میانگین"
+  },
+  "fa": "مسیرها معمولاً سر وقت‌اند ولی اول شیفت عقب می‌افتند",
+  "en": "Routes are usually on time but fall behind at the start of the shift"
+ },
+ {
+  "id": 14,
+  "gold": "bin_quantity",
+  "gold_title": {
+   "en": "Bin quantity too small for consumption",
+   "fa": "کم بودن مقدار ظرف نسبت به مصرف"
+  },
+  "fa": "ظرف دوم قبل از اینکه شارژ برسد خالی می‌شود",
+  "en": "The second bin empties before the refill comes back"
+ },
+ {
+  "id": 15,
+  "gold": "bin_mixed",
+  "gold_title": {
+   "en": "Similar parts mixed in the same bin",
+   "fa": "مخلوط شدن قطعه‌های مشابه در یک ظرف"
+  },
+  "fa": "دو قطعه‌ی شبیه هم در یک جعبه قاطی شدند و اشتباه مونتاژ شد",
+  "en": "Two look-alike parts got mixed in one box and were assembled wrongly"
+ },
+ {
+  "id": 16,
+  "gold": "lineside_max",
+  "gold_title": {
+   "en": "Line-side stock grows without control",
+   "fa": "افزایش کنترل‌نشده‌ی موجودی کنار خط"
+  },
+  "fa": "کنار خط پر از جعبه‌ی اضافه است و راهرو بسته شده",
+  "en": "The area beside the line is full of extra boxes and the walkway is blocked"
+ },
+ {
+  "id": 17,
+  "gold": "sequence_order",
+  "gold_title": {
+   "en": "Sequenced parts arrive in the wrong order",
+   "fa": "رسیدن قطعه‌های توالی‌دار با ترتیب اشتباه"
+  },
+  "fa": "قطعه‌های ترتیبی جابه‌جا می‌رسند و اپراتور باید دنبال قطعه بگردد",
+  "en": "Sequenced parts come mixed up and the operator has to hunt for the right one"
+ },
+ {
+  "id": 18,
+  "gold": "kit_errors",
+  "gold_title": {
+   "en": "Kitting errors found only at assembly",
+   "fa": "کشف خطای کیت فقط هنگام مونتاژ"
+  },
+  "fa": "در کیت‌ها قطعه کم یا اشتباه است و تازه سر ایستگاه معلوم می‌شود",
+  "en": "Kits have missing or wrong parts and we only notice at the station"
+ },
+ {
+  "id": 19,
+  "gold": "slotting",
+  "gold_title": {
+   "en": "Fast-moving items stored far from dispatch",
+   "fa": "دور بودن اقلام پرگردش از محل ارسال"
+  },
+  "fa": "انباردار برای پرمصرف‌ترین قطعه‌ها راه زیادی می‌رود",
+  "en": "The picker walks a long way for the most used parts"
+ },
+ {
+  "id": 20,
+  "gold": "record_accuracy",
+  "gold_title": {
+   "en": "System stock differs from physical stock",
+   "fa": "مغایرت موجودی سیستم با موجودی واقعی"
+  },
+  "fa": "سیستم می‌گوید موجودی داریم ولی قفسه خالی است",
+  "en": "The system says we have stock but the shelf is empty"
+ },
+ {
+  "id": 21,
+  "gold": "fifo",
+  "gold_title": {
+   "en": "First-in first-out not followed",
+   "fa": "رعایت نشدن اولین ورود، اولین خروج (FIFO)"
+  },
+  "fa": "جنس قدیمی ته قفسه می‌ماند و جنس تازه زودتر مصرف می‌شود",
+  "en": "Old material stays at the back and new stock gets used first"
+ },
+ {
+  "id": 22,
+  "gold": "receiving_slots",
+  "gold_title": {
+   "en": "Trucks queue at receiving every morning",
+   "fa": "صف کامیون‌ها در بخش دریافت کالا هر صبح"
+  },
+  "fa": "صبح‌ها کامیون‌ها ساعت‌ها پشت در انبار صف می‌کشند",
+  "en": "In the morning trucks queue for hours at the warehouse gate"
+ },
+ {
+  "id": 23,
+  "gold": "empties_return",
+  "gold_title": {
+   "en": "Empty returnable containers do not come back on time",
+   "fa": "برنگشتن به‌موقع ظرف‌های برگشتی خالی"
+  },
+  "fa": "تأمین‌کننده ظرف برگشتی ندارد و قطعه را در کارتن می‌فرستد",
+  "en": "The supplier has no returnable boxes left and ships in cardboard"
+ },
+ {
+  "id": 24,
+  "gold": "tugger_vs_forklift",
+  "gold_title": {
+   "en": "Forklifts used for repetitive line feeding",
+   "fa": "استفاده از لیفتراک برای تغذیه‌ی تکراری خط"
+  },
+  "fa": "تعداد لیفتراک در سالن مونتاژ زیاد است و ترافیک خطرناک شده",
+  "en": "There are too many forklifts in the assembly hall and traffic is dangerous"
+ },
+ {
+  "id": 25,
+  "gold": "transport_damage",
+  "gold_title": {
+   "en": "Parts damaged during internal transport",
+   "fa": "آسیب دیدن قطعه در حمل درون‌کارخانه"
+  },
+  "fa": "قطعه بین انبار و خط خط‌وخش برمی‌دارد",
+  "en": "Parts get scratched on the way from the warehouse to the line"
+ },
+ {
+  "id": 26,
+  "gold": "aisle_blocked",
+  "gold_title": {
+   "en": "Transport routes blocked by temporary storage",
+   "fa": "بسته شدن مسیر حمل با انبارش موقت"
+  },
+  "fa": "راهروهای حمل را با مواد پارک‌شده بسته‌اند",
+  "en": "Transport aisles are blocked by parked material"
+ },
+ {
+  "id": 27,
+  "gold": "pack_approval",
+  "gold_title": {
+   "en": "Packaging changed without logistics review",
+   "fa": "تغییر بسته‌بندی بدون بررسی لجستیک"
+  },
+  "fa": "بسته‌بندی جدید تأمین‌کننده در قفسه‌های ما جا نمی‌شود",
+  "en": "The supplier's new packaging does not fit our racks"
+ },
+ {
+  "id": 28,
+  "gold": "pack_quantity",
+  "gold_title": {
+   "en": "Pack quantity too large for the point of use",
+   "fa": "زیاد بودن تعداد قطعه در هر ظرف برای محل مصرف"
+  },
+  "fa": "جعبه‌ها خیلی سنگین‌اند و تعداد قطعه در هر جعبه زیاد است",
+  "en": "Boxes are too heavy because they hold too many parts"
+ },
+ {
+  "id": 29,
+  "gold": "pack_waste",
+  "gold_title": {
+   "en": "Packaging waste and unpacking at the line",
+   "fa": "باز کردن بسته‌بندی و انباشت ضایعات کنار خط"
+  },
+  "fa": "اپراتور وقتش را صرف باز کردن نایلون و کارتن کنار خط می‌کند",
+  "en": "The operator wastes time opening plastic wrap and cartons at the line"
+ },
+ {
+  "id": 30,
+  "gold": "fmea_living",
+  "gold_title": {
+   "en": "FMEA filled once and never updated",
+   "fa": "تکمیل یک‌باره‌ی FMEA و به‌روز نکردن آن"
+  },
+  "fa": "خرابی‌ای که در FMEA بود دوباره اتفاق افتاد",
+  "en": "A failure that was already in the FMEA happened again"
+ },
+ {
+  "id": 31,
+  "gold": "wi_unused",
+  "gold_title": {
+   "en": "Work instruction exists but nobody uses it",
+   "fa": "وجود دستورالعمل کاری بدون استفاده از آن"
+  },
+  "fa": "کسی به دستورالعمل نگاه نمی‌کند و همه طبق عادت کار می‌کنند",
+  "en": "Nobody looks at the instruction and everyone works by habit"
+ },
+ {
+  "id": 32,
+  "gold": "wi_outdated",
+  "gold_title": {
+   "en": "Instruction outdated after a process change",
+   "fa": "قدیمی ماندن دستورالعمل بعد از تغییر فرایند"
+  },
+  "fa": "روش کار عوض شده ولی دستورالعمل ایستگاه هنوز قدیمی است",
+  "en": "The method changed but the station instruction is still the old one"
+ },
+ {
+  "id": 33,
+  "gold": "shift_standard",
+  "gold_title": {
+   "en": "Each shift does the same task differently",
+   "fa": "انجام یک کار به روش‌های متفاوت در هر شیفت"
+  },
+  "fa": "شیفت شب و روز یک کار را دو جور انجام می‌دهند",
+  "en": "Day and night shift do the same job two different ways"
+ },
+ {
+  "id": 34,
+  "gold": "nc_recurring",
+  "gold_title": {
+   "en": "The same non-conformity keeps coming back",
+   "fa": "تکرار مداوم یک عدم انطباق"
+  },
+  "fa": "یک مشکل کیفی را چند بار بستیم ولی باز برگشت",
+  "en": "We closed a quality problem several times but it came back"
+ },
+ {
+  "id": 35,
+  "gold": "barcode_labels",
+  "gold_title": {
+   "en": "Barcode labels cannot be scanned",
+   "fa": "خوانده نشدن برچسب‌های بارکد"
+  },
+  "fa": "بارکدها اسکن نمی‌شوند و کد را دستی تایپ می‌کنیم",
+  "en": "Barcodes will not scan so we type the codes by hand"
+ },
+ {
+  "id": 36,
+  "gold": "unit_of_measure",
+  "gold_title": {
+   "en": "System and shop floor use different units",
+   "fa": "استفاده‌ی سیستم و سالن از واحدهای متفاوت"
+  },
+  "fa": "سیستم با عدد قطعه حساب می‌کند و انبار با جعبه",
+  "en": "The system counts pieces while the warehouse counts boxes"
+ },
+ {
+  "id": 37,
+  "gold": "ai_trust",
+  "gold_title": {
+   "en": "Users stop trusting a recommendation tool",
+   "fa": "از بین رفتن اعتماد کاربران به ابزار پیشنهاددهنده"
+  },
+  "fa": "بعد از چند پیشنهاد غلط دیگر کسی به ابزار پیشنهاد اعتماد ندارد",
+  "en": "After a few wrong suggestions nobody trusts the suggestion tool anymore"
+ },
+ {
+  "id": 38,
+  "gold": "supplier_asn",
+  "gold_title": {
+   "en": "Delays known only when the truck does not arrive",
+   "fa": "باخبر شدن از تأخیر فقط با نرسیدن کامیون"
+  },
+  "fa": "از تأخیر تأمین‌کننده فقط وقتی باخبر می‌شویم که کامیون نمی‌آید",
+  "en": "We hear about supplier delays only when the truck does not show up"
+ },
+ {
+  "id": 39,
+  "gold": "old_stock",
+  "gold_title": {
+   "en": "Obsolete stock used by mistake after a change",
+   "fa": "مصرف اشتباه موجودی منسوخ بعد از تغییر"
+  },
+  "fa": "بعد از تغییر مهندسی، قطعه‌ی منسوخ از انبار برداشته و مصرف شد",
+  "en": "After an engineering change obsolete parts were picked from stock and used"
+ },
+ {
+  "id": 40,
+  "gold": "expert_leaves",
+  "gold_title": {
+   "en": "Know-how lost when an expert leaves",
+   "fa": "از دست رفتن دانش با رفتن فرد خبره"
+  },
+  "fa": "کارشناس باتجربه رفت و حالا حل مشکلات خیلی طول می‌کشد",
+  "en": "Our experienced specialist left and now problems take ages to solve"
+ }
+]

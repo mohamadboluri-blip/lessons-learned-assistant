@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Lessons-learned assistant</title>
+<meta name="claude:search" content="A bilingual (Persian and English) lessons-learned and knowledge-sharing tool for logistics and manufacturing teams. People record lessons under a collapsible tree of knowledge domains and an organizational unit, search for similar past lessons, browse a knowledge navigation page with a home desk that starts with search, a separate page to record a lesson, a slowly rotating cloud of lessons sized by references and searches, like and comment, and get notifications about knowledge related to them. Lessons carry keyword tags and links to classes such as projects, products, equipment and tools with nested members, which people can follow. It ships with an open library of about fifty generalized logistics lessons. Like a small knowledge base, FMEA lessons library or community of practice.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#5a636a,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7fc0de);--pan:light-dark(#e3ecf0,#182730);--line:light-dark(#cfd9de,#2a3c47);--card:light-dark(#fff,#13222a)}
+:root{--blue:light-dark(#1877f2,#5aa7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Vazirmatn,"Segoe UI",Roboto,Tahoma,system-ui,sans-serif;overflow-x:clip;margin:0}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select,[dir=rtl] button{font-family:Vazirmatn,Tahoma,"Segoe UI",Roboto,"Noto Naskh Arabic",system-ui,sans-serif}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-bottom:1px solid var(--line);padding-block:16px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;margin-bottom:8px}
+h1{font:600 clamp(28px,4.2vw,46px)/1.05 "Source Serif 4",Vazirmatn,serif;margin:0}
+[dir=rtl] h1,[dir=rtl] h2{font-family:Vazirmatn,Tahoma,serif;font-weight:800}
+.sub{color:var(--mut);margin:8px 0 0;max-width:68ch}
+h2{font:600 24px/1.15 "Source Serif 4",Vazirmatn,serif;margin:0 0 12px}
+.bar5{display:flex;align-items:center;gap:6px}
+.bar5 nav{display:flex;gap:2px;padding:3px;border-radius:26px;background:var(--pan)}
+.ic{position:relative;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);text-decoration:none;transition:background .15s,color .15s,transform .15s}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic svg .t{fill:currentColor;fill-opacity:.16}
+.ic:hover,.ic[aria-expanded=true]{background:var(--pan);color:var(--red)}
+.bar5 nav .ic:hover{background:var(--card)}
+.ic:active{transform:scale(.93)}
+.ic[aria-current=page]{background:var(--card);color:var(--red);box-shadow:0 1px 4px rgb(0 0 0/.18)}
+#pbtn i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sl);color:var(--bg);font-style:normal;font-weight:700;font-size:16px;line-height:1}
+#fab{position:fixed;z-index:15;bottom:max(18px,env(safe-area-inset-bottom,0px));inset-inline-end:max(18px,env(safe-area-inset-right,0px));width:56px;height:56px;background:var(--red);color:#fff;box-shadow:0 4px 14px rgb(0 0 0/.28)}
+#fab:hover{background:var(--red);color:#fff;filter:brightness(1.1)}#fab svg{width:27px;height:27px}#fab .t{fill-opacity:.3}
+#tip{position:fixed;z-index:20;top:0;left:0;max-width:calc(100vw - 16px);padding:5px 11px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+button.banner{display:block;width:100%;text-align:start;border:0;border-inline-start:4px solid var(--red);border-radius:0}
+.bell b{position:absolute;top:0;inset-inline-end:-2px;border:2px solid var(--bg);box-sizing:content-box;background:var(--red);color:#fff;font-size:12px;min-width:20px;height:20px;line-height:20px;border-radius:10px;padding:0 5px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-radius:4px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button.sm,.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button.on2{background:var(--sl);border-color:var(--sl);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.panel{background:var(--pan);padding:16px 18px;margin-top:14px;border-top:4px solid var(--sl)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.ask{background:var(--pan);padding:20px;border-top:4px solid var(--red)}
+.ask textarea{min-height:110px}
+.res{margin-top:16px;display:grid;gap:12px}
+.hit{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.hit h3{margin:0 0 4px;font-size:17px}
+.hit h3 a,.item h3 a{color:inherit;text-decoration:none}
+.hit h3 a:hover,.item h3 a:hover{text-decoration:underline}
+.meta{font-size:13px;color:var(--mut)}
+.bar{height:6px;background:var(--line);margin:8px 0}
+.bar i{display:block;height:100%;background:var(--sl)}
+.kv{margin:6px 0 0;font-size:15px}.kv b{color:var(--sl)}
+.vote{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.stats div{background:var(--bg);padding:12px}
+.stats b{display:block;font:600 30px/1 "Source Serif 4",Vazirmatn,serif}
+.stats span{font-size:13px;color:var(--mut)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cloud{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--card) 0,var(--pan) 72%);border-radius:14px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.cloud.drag{cursor:grabbing}
+.cloud .w{position:absolute;left:50%;top:50%;width:max-content;min-height:0;padding:3px 6px;border:0;background:transparent;line-height:1.2;font-weight:700;text-align:center;text-wrap:balance;will-change:transform}
+.cloud .w:hover{text-decoration:underline;text-underline-offset:4px}
+.cloud .empty{text-align:center;padding:60px 16px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;margin-inline-end:8px;opacity:1!important}
+.d0{--c:light-dark(#c3140d,#ff7a70)}.d1{--c:light-dark(#1d6486,#7fc0de)}.d2{--c:light-dark(#75459b,#caa5ea)}.d3{--c:light-dark(#8a5500,#e6b450)}.d4{--c:light-dark(#1b744b,#70d1a1)}.d5{--c:light-dark(#525c64,#abbac3)}
+.dot{background:var(--c)}.cloud .w{color:var(--c)}
+.libg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+@media(max-width:860px){.libg{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--pan);padding:14px}
+.side summary{font-weight:700}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{padding-inline-start:14px;border-inline-start:1px solid var(--line);margin-inline-start:14px}
+.tree .r{display:flex;align-items:center;gap:2px}
+.tree .tg{width:32px;min-width:32px;min-height:36px;padding:0;border:0;background:transparent;font-size:14px;color:var(--mut);transition:transform .15s}
+.tree .tg.op{transform:rotate(90deg)}
+[dir=rtl] .tree .tg{transform:scaleX(-1)}[dir=rtl] .tree .tg.op{transform:rotate(90deg)}
+.tree .sp{width:32px;min-width:32px}
+.tree .nm{display:flex;flex:1;justify-content:space-between;gap:8px;border:0;background:transparent;min-height:36px;padding:4px 8px;text-align:start;border-radius:3px}
+.tree .nm.on{background:var(--sl);color:#fff}
+.tree .nm span{font-size:13px;opacity:.75}
+.tree .l0>.r .nm{font-weight:700}
+.mgr{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.lib{display:grid;gap:10px}
+.item{border-bottom:1px solid var(--line);padding:10px 0}
+.item h3{margin:0;font-size:16px}
+.item p{margin:4px 0;font-size:15px}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;background:var(--pan);border-radius:10px;margin-inline-end:6px}
+.chip.s{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.msg{font-size:14px;color:var(--sl);min-height:1.4em}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.empty{color:var(--mut);font-style:italic}
+.det{max-width:820px}
+.det h2{font-size:clamp(24px,3vw,32px)}
+.det .blk{margin:14px 0}.det .blk b{display:block;color:var(--sl);font-size:14px}
+.cm{border-top:1px solid var(--line);padding:8px 0}
+.nlist{display:grid;gap:8px}
+.nt{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);padding:10px 12px;min-height:44px}
+.nt.un{border-inline-start:4px solid var(--red)}
+.nt small{display:block;color:var(--mut);font-size:12px}
+.fl{display:grid;gap:2px;max-height:240px;overflow:auto;background:var(--card);border:1px solid var(--line);padding:8px}
+.fl label{display:flex;gap:8px;align-items:center;font-weight:400;margin:0;min-height:32px}
+#f_tree{position:relative;max-height:260px}
+#f_tree label{min-height:40px;padding-block:4px;padding-inline-end:6px;border-radius:3px;cursor:pointer}
+#f_tree input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--red)}
+#f_tree label:has(input:checked){background:var(--pan);font-weight:700}
+.fv{display:grid;place-items:center;flex:none;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);transition:transform .15s,color .15s}
+.fv svg,.act svg,.mi{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.fv:hover{color:var(--red);background:var(--card)}
+.fv.on,.fv.in{color:var(--blue)}.fv.on svg,.fv.in svg{fill:currentColor}.fv.in{opacity:.4}
+.fv:active,.act:active{transform:scale(.88)}
+.act{display:inline-flex;align-items:center;gap:8px;border-radius:22px;padding:8px 16px 8px 14px}
+.act.on{color:var(--blue);border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.act.on svg{fill:currentColor;fill-opacity:.9}
+.act,.fv{position:relative}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(1.5) rotate(-10deg)}55%{transform:scale(.86)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes ring{0%{opacity:.8;transform:scale(.5)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes ring2{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.5)}}
+.pop svg{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.fv.pop::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--blue);animation:ring .6s ease-out forwards;pointer-events:none}
+.act.pop::after{content:"";position:absolute;inset:-2px;border-radius:24px;border:2px solid var(--blue);animation:ring2 .6s ease-out forwards;pointer-events:none}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.6)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+.bell.has{color:var(--red)}.bell.ring svg{animation:shake .7s ease;transform-origin:50% 15%}.bell.ring b{animation:bump .6s ease}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.tagbox input{flex:1;min-width:150px;width:auto;border:0;padding:6px;background:transparent}
+.tagbox input:focus-visible{outline:none}.tagbox:focus-within{outline:3px solid var(--sl);outline-offset:2px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 10px;border-radius:12px;background:color-mix(in srgb,var(--blue) 13%,var(--card));color:var(--ink);text-decoration:none;font-weight:400}
+.tag button{border:0;background:transparent;min-height:0;padding:0 2px;font-size:16px;line-height:1;color:var(--mut)}
+a.tag:hover{text-decoration:underline}
+.sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.sg{min-height:34px;padding:3px 11px;font-size:13px;border-style:dashed;border-radius:17px}
+.crow{border-top:1px solid var(--line);padding:9px 0}.crow>b{font-size:14px;display:block;margin-bottom:4px}
+.cadd{display:flex;gap:6px;margin-top:6px}.cadd input{flex:1}.cadd button{min-height:44px}
+.cgrp{display:inline-flex;align-items:center}
+.cchip{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.cchip small{color:var(--mut)}.cchip:hover{border-color:var(--sl)}
+.fv.s{width:34px;height:34px}.fv.s svg{width:18px;height:18px}
+.trow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.ctd{margin-top:12px}.ctd>summary{font-weight:700}.ctd .ct>summary{font-weight:600;min-height:40px}
+.mf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0 8px}
+.mi{width:15px;height:15px;vertical-align:-2px}
+.cta{display:flex;align-items:center;gap:16px;margin:18px 0 6px;padding:16px 20px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;box-shadow:0 3px 12px rgb(0 0 0/.15);transition:filter .15s}
+.cta:hover{filter:brightness(1.08)}.cta b{display:block;font-size:19px}.cta small{display:block;font-size:14px;opacity:.9}
+.cta .pl{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.22);font-size:30px;line-height:1}
+.hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:22px}
+@media(max-width:760px){.hcols{grid-template-columns:minmax(0,1fr);gap:8px}}
+.hcols h2{font-size:21px;margin:12px 0 4px}.hcols .item{padding:9px 0}.hcols .item h3{font-size:16px}
+.more{font-weight:600;color:var(--sl)}
+.sth{margin:30px 0 8px;font-size:15px;color:var(--mut)}
+.stats.sm b{font-size:22px}.stats.sm div{padding:9px 12px}
+.banner{background:var(--pan);border-inline-start:4px solid var(--red);padding:10px 14px;margin-bottom:16px;font-size:15px}
+footer{border-top:1px solid var(--line);padding-bottom:96px!important}
+#t_h1{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){.hit{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(4px)}}}
+@media (prefers-reduced-motion:reduce){.tree .tg,.ic,#tip,.fv{transition:none}.pop svg,.pop::after,.bell.ring svg,.bell.ring b{animation:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><span class="tab" id="t_tab">Knowledge management</span><h1><a href="#home" id="t_h1" style="color:inherit;text-decoration:none">Lessons-learned assistant</a></h1></div>
+    <div class="bar5">
+      <nav>
+        <a class="ic" href="#home" id="n_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4 10.6 12 4l8 6.6V19a1.2 1.2 0 0 1-1.2 1.2H15v-5.4H9v5.4H5.2A1.2 1.2 0 0 1 4 19z"/></svg></a>
+        <a class="ic" href="#nav" id="n_nav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="t" d="m15.9 8.1-2.3 5.5-5.5 2.3 2.3-5.5z"/></svg></a>
+      </nav>
+      <button type="button" class="ic bell" id="bell" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M6 9.5a6 6 0 0 1 12 0c0 5.2 2.2 6.7 2.2 7.5H3.8c0-.8 2.2-2.3 2.2-7.5z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></svg><b id="badge" hidden>0</b></button>
+      <button type="button" class="ic" id="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse class="t" cx="12" cy="12" rx="4" ry="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg></button>
+      <button type="button" class="ic" id="pbtn" aria-expanded="false" aria-controls="ppanel"></button>
+    </div>
+  </div>
+  <div class="panel" id="npanel" hidden>
+    <div class="top"><h2 id="t_ntitle" style="margin:0">Notifications</h2><button type="button" class="sm" id="t_nall">Mark all as read</button></div>
+    <p class="note" id="t_nrules"></p>
+    <div class="nlist" id="nlist"></div>
+  </div>
+  <div class="panel" id="ppanel" hidden>
+    <h2 id="t_ptitle">My profile</h2>
+    <div class="row2">
+      <div><label for="p_user" id="t_puser">Current user</label><select id="p_user"></select></div>
+      <div style="display:flex;align-items:flex-end"><button type="button" class="sm" id="t_pnew">New user</button></div>
+    </div>
+    <div class="row2">
+      <div><label for="p_name" id="t_pname">Name</label><input id="p_name"></div>
+      <div><label for="p_unit" id="t_punit">Organizational unit</label><input id="p_unit" list="units"></div>
+    </div>
+    <label id="t_pfol">Knowledge domains I follow</label>
+    <div class="fl" id="p_fol"></div>
+    <label id="t_pfolc">Class members I follow</label>
+    <div class="fl" id="p_folc"></div>
+    <div class="tools"><button type="button" class="pri" id="t_psave">Save profile</button></div>
+    <div class="msg" id="pmsg" role="status"></div>
+  </div>
+</div></header>
+<div id="tip" aria-hidden="true"></div>
+<a class="ic" href="#home" id="fab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4 10.6 12 4l8 6.6V19a1.2 1.2 0 0 1-1.2 1.2H15v-5.4H9v5.4H5.2A1.2 1.2 0 0 1 4 19z"/></svg></a>
+<datalist id="units"></datalist><datalist id="taglist"></datalist><div id="cdl"></div>
+
+<main class="band"><div class="wrap">
+
+<section data-view="home">
+  <button type="button" class="banner" id="pwarn" hidden></button>
+  <div class="ask">
+        <h2 id="t_ask">What problem are you facing?</h2>
+        <form id="qf"><textarea id="q"></textarea>
+        <label for="qd" id="t_qd">Limit to knowledge domain</label><select id="qd"></select>
+        <div class="tools"><button class="pri" type="submit" id="t_find">Find similar lessons</button></div></form>
+        <div class="res" id="res"></div>
+      </div>
+  <a class="cta" href="#new" id="cta"><span class="pl" aria-hidden="true">+</span><span><b id="t_newbtn">Record a new lesson</b><small id="t_newsub"></small></span></a>
+  <div class="hcols">
+    <section><h2 id="freshh"></h2><p class="note" id="freshn"></p><div class="lib" id="fresh"></div></section>
+    <section><h2 id="t_toph">Most referenced</h2><div class="lib" id="top"></div><p><a href="#nav" id="t_seecloud" class="more"></a></p></section>
+  </div>
+  <h3 id="t_statsh" class="sth">Usage</h3>
+  <div class="stats sm" id="stats"></div>
+</section>
+
+<section data-view="new" hidden><div class="det">
+  <p><a href="#home" id="t_backhome">Back to home</a></p>
+  <h2 id="t_new">Record a lesson</h2>
+  <form id="lf">
+        <label for="f_title" id="t_ftitle">Title</label><input id="f_title" required>
+        <label id="t_farea">Knowledge domain</label><input type="hidden" id="f_area">
+        <div class="fl" id="f_tree" role="radiogroup" aria-labelledby="t_farea"></div>
+        <p class="note" id="f_path" style="margin:4px 0 0" aria-live="polite"></p>
+        <label for="f_tagin" id="t_ftags">Keywords (tags)</label>
+        <div class="tagbox" id="f_tags"><input id="f_tagin" list="taglist" autocomplete="off"></div>
+        <p class="note" id="t_ftagn" style="margin:4px 0 0"></p>
+        <label id="t_fcls">Classes</label>
+        <div class="sug" id="f_sug" aria-live="polite"></div>
+        <div id="f_cls"></div>
+        <div class="row2">
+          <div><label for="f_unit" id="t_funit">Organizational unit</label><input id="f_unit" list="units"></div>
+          <div><label for="f_date" id="t_fdate">Date</label><input id="f_date" type="date"></div>
+        </div>
+        <label for="f_prob" id="t_fprob">Problem</label><textarea id="f_prob" required></textarea>
+        <label for="f_cause" id="t_fcause">Root cause</label><textarea id="f_cause"></textarea>
+        <label for="f_act" id="t_fact">Action taken</label><textarea id="f_act"></textarea>
+        <label for="f_les" id="t_fles">Lesson</label><textarea id="f_les" required></textarea>
+        <p class="note" id="f_by"></p>
+        <div class="tools"><button class="pri" type="submit" id="t_save">Save lesson</button><button type="button" id="cancel" hidden>Cancel</button></div>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+</div></section>
+
+<section data-view="nav" hidden>
+  <h2 id="t_navh">Knowledge navigation</h2>
+  <input id="s" type="search">
+  <div class="chead"><h3 id="t_cloud" style="margin:0;font-size:17px">Most referenced and searched</h3><button type="button" class="ic" id="spin"></button></div>
+  <div class="cloud" id="cloud"></div>
+  <p class="note" id="t_cloudn"></p>
+  <div class="libg">
+    <aside class="side">
+      <details open><summary id="t_tree">Knowledge domains</summary>
+        <p class="note" id="t_fhint" style="margin:0 0 6px"></p>
+        <ul class="tree" id="tree"></ul>
+        <details class="mgr"><summary id="t_mgr">Edit domain tree</summary>
+          <label for="m_node" id="t_mnode">Selected domain</label><select id="m_node"></select>
+          <label for="m_fa" id="t_mfa">Persian name</label><input id="m_fa" dir="rtl">
+          <label for="m_en" id="t_men">English name</label><input id="m_en" dir="ltr">
+          <div class="tools">
+            <button type="button" class="sm" id="t_madd">Add sub-domain</button>
+            <button type="button" class="sm" id="t_mroot">Add main domain</button>
+            <button type="button" class="sm" id="t_mren">Rename</button>
+            <button type="button" class="sm" id="t_mdel">Delete</button>
+          </div>
+          <div class="msg" id="mmsg" role="status"></div>
+        </details>
+      </details>
+      <details open class="ctd"><summary id="t_clsh">Classes</summary>
+        <p class="note" id="t_clsn" style="margin:0 0 6px"></p>
+        <div id="ctree"></div>
+        <details class="mgr"><summary id="t_cmgr">Edit classes</summary>
+          <label for="c_cls" id="t_ccls">Class</label><select id="c_cls"></select>
+          <label for="c_node" id="t_cnode">Member</label><select id="c_node"></select>
+          <label for="c_fa" id="t_cfa">Persian name</label><input id="c_fa" dir="rtl">
+          <label for="c_en" id="t_cen">English name</label><input id="c_en" dir="ltr">
+          <div class="tools"><button type="button" class="sm" id="t_cren">Rename</button><button type="button" class="sm" id="t_cdel">Delete</button></div>
+          <label for="c_new" id="t_cnew">New name</label><input id="c_new">
+          <div class="tools"><button type="button" class="sm" id="t_caddm">Add member</button><button type="button" class="sm" id="t_caddc">Add class</button></div>
+          <div class="msg" id="cmsg" role="status"></div>
+        </details>
+      </details>
+    </aside>
+    <div>
+      <div class="tools">
+        <button type="button" class="sm" id="t_exj">Export JSON</button>
+        <button type="button" class="sm" id="t_exc">Export CSV</button>
+        <label class="btn sm" style="margin:0;display:inline-flex;align-items:center;font-weight:400"><span id="t_imp">Import JSON</span><input id="imp" type="file" accept=".json,application/json" hidden></label>
+        <button type="button" class="sm" id="t_rms">Remove library</button>
+        <button type="button" class="sm" id="t_lds">Load library</button>
+      </div>
+      <div class="msg" id="lmsg" role="status"></div>
+      <p class="note" id="t_samp"></p>
+      <div class="mf" id="mfilter"></div>
+      <div class="lib" id="lib"></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="lesson" hidden><div class="det" id="det"></div></section>
+
+</div></main>
+<footer class="band"><div class="wrap"><p class="note" id="t_store"></p><p class="note" id="t_ver"></p></div></footer>
+
+<script>
+{
+const VER="v4.2";
+const T={
+en:{ftags:"Keywords (tags)",ftagn:"Words colleagues might search with: synonyms, abbreviations, everyday names. Press Enter after each.",tagph:"Type a keyword and press Enter",fcls:"Classes: project, product, equipment, tool…",sugl:"Suggested:",addph:"Choose, or type a new name",add:"Add",rmv:"Remove",clsh:"Classes",clsn:"Tap a member to filter lessons; tap ♡ to follow it.",cmgr:"Edit classes",ccls:"Class",cnode:"Member",ctop:"(the class itself)",cfa:"Persian name",cen:"English name",cren:"Rename",cdel:"Delete",cnew:"New name",caddm:"Add member under the selected one",caddc:"Add new class",cadded:"Added.",crenamed:"Renamed.",cdeleted:"Deleted.",cHasKids:"Delete its members first.",cHasItems:"{n} lessons are linked to it. Unlink them first.",cNeed:"Type a name first.",pfolc:"Class members I follow",filterBy:"Filtered by",clear:"Clear filter",r5:"New knowledge about “{m}”, which you follow",r6:"New knowledge about “{m}”, which you have worked with",tab:"Knowledge management",h1:"Lessons-learned assistant",bell:"Notifications",pbtn:"My profile",home:"Home: record & search",nav:"Knowledge navigation",ask:"What problem are you facing?",qph:"e.g. Parts arrive at the line stand in the wrong orientation and operators lose time turning them",qd:"Limit to knowledge domain (optional)",find:"Find similar lessons",new:"Record a lesson",newbtn:"Record a new lesson",newsub:"Solved a problem? Share what you learned with colleagues.",freshMine:"New for me",freshAll:"Latest lessons",freshHint:"Follow domains or class members (projects, equipment, tools…) with ♡ in Knowledge navigation, or set your unit in My profile, to see what is new for you here.",freshNone:"Nothing new for you yet. Latest lessons are shown instead.",toph:"Most referenced",seecloud:"See the full cloud in Knowledge navigation →",statsh:"Usage",backhome:"← Back to home",ftitle:"Title",farea:"Knowledge domain",funit:"Organizational unit / department",fdate:"Date",fprob:"Problem (what happened?)",fcause:"Root cause",fact:"Action taken",fles:"Lesson for next time",by:"Recorded as: {n}",byNone:"Recorded anonymously. Fill in your profile to get credit and notifications.",save:"Save lesson",upd:"Update lesson",cancel:"Cancel edit",navh:"Knowledge navigation",cloud:"Most referenced and searched lessons",stop:"Pause rotation",play:"Start rotation",cloudn:"Size grows with how often a lesson appears in search results, is opened, rated useful, liked or commented on; between equal scores the newer one is larger. Colour shows the main domain (see the dots in the domain tree). Drag sideways to turn the cloud.",tree:"Knowledge domains",mgr:"Edit domain tree",mnode:"Selected domain",mfa:"Persian name",men:"English name",madd:"Add sub-domain",mroot:"Add main domain",mren:"Rename",mdel:"Delete",sph:"Search all lessons",all:"All domains",exj:"Export JSON",exc:"Export CSV",imp:"Import JSON",rms:"Remove library",lds:"Load library",samp:"Lessons marked “library” are generalized logistics lessons written without any company data.",store:"Data stays in this browser only. Use Export to back up or share with colleagues, and Import to merge their file (comments and likes are merged too).",ver:"Version",
+ntitle:"Notifications",nall:"Mark all as read",nrules:"Knowledge comes to you: you are notified about new lessons in domains and class members (projects, products, equipment, tools) you follow or have worked with, from your organizational unit, and about new comments on lessons you recorded, liked or commented on. Opening a lesson marks its notifications as read.",nnone:"No notifications yet.",nneed:"Fill in your name in My profile to receive notifications.",
+r1:"New knowledge in a domain you follow",r2:"New knowledge from your unit ({u})",r3:"New knowledge in a domain you were active in",r4:"New comment on a lesson related to you",from:"by",
+ptitle:"My profile",puser:"Current user",pnew:"New user",pname:"Name",punit:"Organizational unit",pfol:"Knowledge domains I follow",psave:"Save profile",psaved:"Profile saved.",pwarn:"Fill in your name and unit in My profile so lessons are credited to you and you receive related notifications.",unnamed:"(no name)",
+st:["Lessons recorded","Searches run","Suggestions rated useful","Useful rate"],cause:"Cause",act:"Action",les:"Lesson",prob:"Problem",unit:"Unit",match:"match",useful:"Useful",notu:"Not useful",thanks:"Thanks, feedback recorded.",none:"No similar lesson found. Consider recording this one once it is solved.",empty:"No lessons found.",saved:"Lesson saved.",open:"Open",edit:"Edit",del:"Delete",sure:"Delete for good?",yes:"Yes, delete",no:"Keep",sample:"library",imported:"Imported {n} new lessons, merged {m}.",bad:"That file could not be read.",short:"Write a few more words about the problem.",dl:"Download file",lswitch:"Language: فارسی",
+like:"Like",liked:"Liked",follow:"Follow this domain",following:"Following: tap to stop",followIn:"Followed through a parent domain",fhint:"Tap ♡ beside a domain to follow it and get notified about new lessons there.",likeTip:"Like",likedTip:"Liked: tap to undo",comments:"Comments",cph:"Add a comment or your own experience",csend:"Post comment",needProfile:"Fill in your name in My profile first.",back:"Back to knowledge navigation",notFound:"This lesson no longer exists.",views:"views",
+needName:"Enter at least one name.",added:"Domain added.",renamed:"Domain renamed.",deleted:"Domain deleted.",hasKids:"Delete or move its sub-domains first.",hasItems:"{n} lessons use this domain. Move them first.",pickNode:"Select a domain first.",typeSub:"Type the name of the new sub-domain of “{p}”, then press “Add sub-domain” again.",typeRoot:"Type the main domain name, then press “Add main domain” again.",
+units:["Logistics engineering","Warehouse","Production & assembly","Quality","Purchasing & suppliers","HSE","IT"]},
+fa:{ftags:"کلمات کلیدی (تگ‌ها)",ftagn:"کلمه‌هایی که همکاران ممکن است با آن جستجو کنند: مترادف، مخفف، نام رایج. بعد از هر کدام Enter بزنید.",tagph:"کلمه‌ای بنویسید و Enter بزنید",fcls:"دسته‌بندی‌ها: پروژه، محصول، دستگاه، ابزار…",sugl:"پیشنهاد:",addph:"انتخاب کنید یا نام تازه بنویسید",add:"افزودن",rmv:"حذف",clsh:"دسته‌بندی‌ها",clsn:"برای فیلتر درس‌ها روی هر عضو بزنید و برای دنبال کردن، ♡ را.",cmgr:"ویرایش دسته‌بندی‌ها",ccls:"کلاس",cnode:"عضو",ctop:"(خود کلاس)",cfa:"نام فارسی",cen:"نام انگلیسی",cren:"تغییر نام",cdel:"حذف",cnew:"نام تازه",caddm:"افزودن عضو زیر مورد انتخاب‌شده",caddc:"افزودن کلاس تازه",cadded:"اضافه شد.",crenamed:"نام تغییر کرد.",cdeleted:"حذف شد.",cHasKids:"اول اعضای آن را حذف کنید.",cHasItems:"{n} درس به آن وصل است. اول از آن درس‌ها جدا کنید.",cNeed:"اول نام را بنویسید.",pfolc:"اعضای دسته‌بندی‌هایی که دنبال می‌کنم",filterBy:"فیلتر",clear:"حذف فیلتر",r5:"دانش تازه درباره‌ی «{m}» که دنبال می‌کنید",r6:"دانش تازه درباره‌ی «{m}» که با آن سروکار داشته‌اید",tab:"مدیریت دانش",h1:"دستیار درس‌آموخته‌ها",bell:"اعلان‌ها",pbtn:"پروفایل من",home:"صفحه‌ی اصلی: ثبت و جستجو",nav:"ناوبری دانش",ask:"با چه مشکلی روبه‌رو هستید؟",qph:"مثلاً: قطعه‌ها با جهت اشتباه روی استند خط می‌رسند و اپراتور برای چرخاندنشان وقت از دست می‌دهد",qd:"محدود به حوزه‌ی دانش (اختیاری)",find:"یافتن درس‌های مشابه",new:"ثبت درس‌آموخته",newbtn:"ثبت درس تازه",newsub:"مشکلی را حل کرده‌اید؟ تجربه‌اش را برای همکاران ثبت کنید.",freshMine:"تازه برای من",freshAll:"جدیدترین درس‌ها",freshHint:"برای دیدن تازه‌های مربوط به خودتان، حوزه‌ها یا اعضای دسته‌بندی‌ها (پروژه، دستگاه، ابزار…) را با ♡ در «ناوبری دانش» دنبال کنید، یا واحدتان را در «پروفایل من» وارد کنید.",freshNone:"هنوز درس تازه‌ای برای شما نیست؛ جدیدترین درس‌ها را می‌بینید.",toph:"پرارجاع‌ترین درس‌ها",seecloud:"دیدن ابر کامل در ناوبری دانش ←",statsh:"آمار استفاده",backhome:"→ بازگشت به صفحه‌ی اصلی",ftitle:"عنوان",farea:"حوزه‌ی دانش",funit:"واحد / دپارتمان سازمانی",fdate:"تاریخ",fprob:"مشکل (چه اتفاقی افتاد؟)",fcause:"علت ریشه‌ای",fact:"اقدام انجام‌شده",fles:"درس برای دفعه‌ی بعد",by:"ثبت به نام: {n}",byNone:"بدون نام ثبت می‌شود. برای ثبت به نام خودتان و دریافت اعلان، پروفایل را کامل کنید.",save:"ذخیره‌ی درس",upd:"به‌روزرسانی درس",cancel:"لغو ویرایش",navh:"ناوبری دانش",cloud:"پرارجاع‌ترین و پرجستجوترین درس‌ها",stop:"توقف چرخش",play:"شروع چرخش",cloudn:"هر درس که بیشتر در نتایج جستجو آمده، باز شده، مفید شناخته شده، پسندیده شده یا درباره‌اش نظر داده شده، بزرگ‌تر است؛ بین درس‌های هم‌امتیاز، درس تازه‌تر بزرگ‌تر است. رنگ، حوزه‌ی اصلی را نشان می‌دهد (نقطه‌های رنگی درخت حوزه‌ها). برای چرخاندن ابر، آن را به چپ و راست بکشید.",tree:"حوزه‌های دانش",mgr:"ویرایش درخت حوزه‌ها",mnode:"حوزه‌ی انتخاب‌شده",mfa:"نام فارسی",men:"نام انگلیسی",madd:"افزودن زیرحوزه",mroot:"افزودن حوزه‌ی اصلی",mren:"تغییر نام",mdel:"حذف",sph:"جستجو در همه‌ی درس‌ها",all:"همه‌ی حوزه‌ها",exj:"خروجی JSON",exc:"خروجی CSV",imp:"ورود فایل JSON",rms:"حذف کتابخانه",lds:"بارگذاری کتابخانه",samp:"درس‌های دارای برچسب «کتابخانه» درس‌های کلی لجستیک‌اند و بدون داده‌ی هیچ شرکتی نوشته شده‌اند.",store:"داده‌ها فقط در همین مرورگر می‌ماند. برای پشتیبان یا اشتراک با همکاران از «خروجی» و برای ادغام فایل آن‌ها از «ورود» استفاده کنید (نظرها و پسندها هم ادغام می‌شوند).",ver:"نسخه",
+ntitle:"اعلان‌ها",nall:"همه خوانده شد",nrules:"دانش به سراغ شما می‌آید: درباره‌ی درس تازه در حوزه‌ها و اعضای دسته‌بندی‌هایی (پروژه، محصول، دستگاه، ابزار) که دنبال می‌کنید یا با آن‌ها سروکار داشته‌اید، درس تازه‌ی واحد سازمانی شما، و نظر تازه روی درس‌هایی که ثبت کرده، پسندیده یا درباره‌شان نظر داده‌اید به شما اطلاع داده می‌شود. با باز کردن درس، اعلان‌هایش خوانده‌شده حساب می‌شود.",nnone:"هنوز اعلانی ندارید.",nneed:"برای دریافت اعلان، نام خود را در «پروفایل من» وارد کنید.",
+r1:"دانش تازه در حوزه‌ای که دنبال می‌کنید",r2:"دانش تازه از واحد شما ({u})",r3:"دانش تازه در حوزه‌ای که در آن فعال بوده‌اید",r4:"نظر تازه روی درسی که با شما مرتبط است",from:"از",
+ptitle:"پروفایل من",puser:"کاربر فعلی",pnew:"کاربر جدید",pname:"نام",punit:"واحد سازمانی",pfol:"حوزه‌های دانشی که دنبال می‌کنم",psave:"ذخیره‌ی پروفایل",psaved:"پروفایل ذخیره شد.",pwarn:"نام و واحد سازمانی خود را در «پروفایل من» وارد کنید تا درس‌ها به نام شما ثبت شوند و اعلان‌های مرتبط را دریافت کنید.",unnamed:"(بدون نام)",
+st:["درس ثبت‌شده","جستجوی انجام‌شده","پیشنهاد مفید","نرخ مفید بودن"],cause:"علت",act:"اقدام",les:"درس",prob:"مشکل",unit:"واحد",match:"شباهت",useful:"مفید بود",notu:"مفید نبود",thanks:"ممنون، نظر ثبت شد.",none:"درس مشابهی پیدا نشد. بعد از حل مشکل، آن را ثبت کنید.",empty:"درسی پیدا نشد.",saved:"درس ذخیره شد.",open:"باز کردن",edit:"ویرایش",del:"حذف",sure:"برای همیشه حذف شود؟",yes:"بله، حذف",no:"نگه‌دار",sample:"کتابخانه",imported:"{n} درس تازه وارد و {m} درس ادغام شد.",bad:"این فایل خوانده نشد.",short:"چند کلمه بیشتر درباره‌ی مشکل بنویسید.",dl:"دانلود فایل",lswitch:"زبان: English",
+like:"پسندیدم",liked:"پسندیده‌اید",follow:"دنبال کردن این حوزه",following:"دنبال می‌کنید؛ برای لغو بزنید",followIn:"از طریق حوزه‌ی بالاتر دنبال می‌کنید",fhint:"برای دنبال کردن هر حوزه و دریافت اعلان درس‌های تازه‌اش، ♡ کنار آن را بزنید.",likeTip:"پسندیدم",likedTip:"پسندیده‌اید؛ برای لغو بزنید",comments:"نظرها",cph:"نظر یا تجربه‌ی خودتان را بنویسید",csend:"ثبت نظر",needProfile:"اول نام خود را در «پروفایل من» وارد کنید.",back:"بازگشت به ناوبری دانش",notFound:"این درس دیگر وجود ندارد.",views:"بازدید",
+needName:"دست‌کم یک نام وارد کنید.",added:"حوزه اضافه شد.",renamed:"نام حوزه تغییر کرد.",deleted:"حوزه حذف شد.",hasKids:"اول زیرحوزه‌های آن را حذف یا جابه‌جا کنید.",hasItems:"{n} درس در این حوزه ثبت شده. اول آن‌ها را به حوزه‌ی دیگری ببرید.",pickNode:"اول یک حوزه انتخاب کنید.",typeSub:"نام زیرحوزه‌ی تازه‌ی «{p}» را بنویسید و دوباره «افزودن زیرحوزه» را بزنید.",typeRoot:"نام حوزه‌ی اصلی را بنویسید و دوباره «افزودن حوزه‌ی اصلی» را بزنید.",
+units:["مهندسی لجستیک","انبار","تولید و مونتاژ","کیفیت","تأمین و خرید","ایمنی و بهداشت (HSE)","فناوری اطلاعات"]}};
+
+/* default knowledge-domain tree: [id, parent, fa, en] */
+const TAX0=[
+["1",null,"مهندسی لجستیک","Logistics engineering"],["1.5","1","طراحی پالت، زیرپالتی و استند","Pallet, sub-pallet and stand design"],["1.6","1","زمان‌سنجی لجستیک","Logistics time study"],["1.7","1","سیستم دو ظرفی","Two-bin system"],["1.1","1","تغذیه‌ی خط","Line feeding"],["1.2","1","انبارداری","Warehousing"],["1.3","1","حمل‌ونقل درون‌کارخانه","In-plant transport"],["1.4","1","بسته‌بندی","Packaging"],
+["2",null,"کیفیت و ریسک","Quality & risk"],["2.1","2","FMEA","FMEA"],["2.2","2","دستورالعمل‌های کاری","Work instructions"],["2.3","2","عدم انطباق‌ها","Non-conformities"],
+["3",null,"اتوماسیون و فناوری","Automation & technology"],["3.1","3","AGV","AGV"],["3.2","3","سیستم‌های اطلاعاتی","Information systems"],["3.3","3","ابزارهای هوش مصنوعی","AI tools"],
+["4",null,"زنجیره‌ی تأمین","Supply chain"],["4.1","4","تأمین‌کنندگان","Suppliers"],["4.2","4","تغییرات مهندسی","Engineering changes"],
+["5",null,"انسان و سازمان","People & organisation"],["5.1","5","ایمنی","Safety"],["5.2","5","آموزش","Training"],["5.3","5","نقش‌ها و حق تصمیم","Roles & decision rights"],
+["6",null,"سایر","Other"]].map(a=>({id:a[0],p:a[1],fa:a[2],en:a[3]}));
+
+/* open library of generalized lessons (no company data): title, domain, unit index, problem, cause, action, lesson, tags, class members */
+const S={
+en:[
+["Parts placed on line stand in wrong orientation", "1.5", 0, "Operators at the stand received brackets turned the wrong way and lost time rotating each part.", "The logistics operation sheet said only 'place parts on stand'; part position and bend direction were not specified.", "Supervisors and logistics staff rewrote the instruction with a photo, part position, bend direction and spacing.", "Instructions must state position, orientation and spacing explicitly, with a photo; 'obvious' details are not obvious to new staff.", ["part orientation", "part presentation", "line stand", "visual instruction"], ["eqp.rack.stand", "prj.feed"]],
+["Empty-bin signal ignored in two-bin system", "1.7", 2, "Line ran short of clips although the two-bin system was in place.", "Empty bins were left at the station instead of being placed on the return rack, so the refill was never triggered.", "Return rack moved next to the operator and a coloured empty-bin card added.", "A two-bin system only works if returning the empty bin is easier than keeping it.", ["kanban", "empty bin", "shortage", "reorder"], ["eqp.cont.bin", "prj.feed"]],
+["Time study did not match real feeding cycle", "1.6", 0, "Calculated feeding time for a route was 20% shorter than what drivers actually needed.", "The study ignored waiting at crossings and loading the sub-pallet.", "Time study repeated over several shifts including waiting and handling elements.", "Time studies must include waiting and handling, observed over several shifts, not one ideal run.", ["time study", "cycle time", "route time", "work measurement"], ["eqp.tugger", "prj.feed"]],
+["Tug train arrives late to assembly line", "1.1", 0, "The tug train feeding the line was repeatedly late at peak hours, causing short stops.", "Route shared with forklifts; no fixed time slots at the crossing.", "Fixed crossing time slots and a separate lane were introduced.", "Shared routes need explicit priority rules before volumes increase.", ["feeding delay", "milk run", "crossing", "line stop"], ["eqp.tugger", "prj.feed"]],
+["AGV stops at the same point every shift", "3.1", 0, "The AGV halted near the same pillar several times per shift.", "Reflective tape on the floor was worn; the sensor lost its guide.", "Tape replaced and added to the weekly inspection checklist.", "Guide markings are consumables: put them on a routine inspection list.", ["transport robot", "automated vehicle", "guide tape", "AGV stop"], ["eqp.agv", "prj.auto"]],
+["Who decides when the AGV route changes?", "5.3", 0, "After layout changes nobody knew who should approve a new AGV route, so changes were delayed.", "Decision rights for the automated system were never defined.", "A short RACI was agreed: logistics engineer proposes, production supervisor approves.", "Define decision rights when introducing automation, not after the first conflict.", ["decision rights", "route approval", "RACI", "responsibility"], ["eqp.agv", "prj.auto"]],
+["Same failure mode rated differently in FMEA sessions", "2.1", 3, "Two FMEA sessions gave very different severity scores for the same failure.", "Participants interpreted the severity scale differently.", "Examples were added to each severity level and a supervisor joined every session.", "Shared scales need worked examples; otherwise scores reflect people, not risk.", ["risk analysis", "severity score", "RPN", "rating scale"], []],
+["Supplier delivers wrong part revision", "4.2", 4, "An old revision arrived after an engineering change.", "Change notice reached the supplier's sales office but not their shipping team.", "Change notices now require written confirmation from supplier logistics.", "A change is not communicated until the person who acts on it confirms.", ["part revision", "drawing change", "change notice", "ECN"], ["prd.body"]],
+["Near miss at loading dock", "5.1", 5, "A forklift reversed close to a pedestrian at the dock.", "Pedestrian walkway marking had faded; no mirror at the corner.", "Walkway repainted, convex mirror installed, toolbox talk held.", "Report near misses: they reveal the same causes as accidents, at no cost.", ["near miss", "pedestrian", "loading dock", "forklift safety"], ["eqp.forklift"]],
+["Line stand too low causes bending and slow picking", "1.5", 0, "Operators bend deeply to take parts from the lowest level of the line stand, which slows the cycle and causes complaints.", "The stand was designed around container dimensions, not around the operator's reach zone.", "Shelves were reset between hip and shoulder height and tilted toward the operator.", "Design stands from the operator's reach zone first, then fit the containers into it.", ["ergonomics", "shelf height", "bending", "reach zone"], ["eqp.rack.stand"]],
+["Sub-pallet does not fit the new container", "1.5", 0, "After a container change, containers overhang the sub-pallet and slide off during transport.", "The container and the sub-pallet were changed by different teams without a dimension check.", "A joint dimension check of container, sub-pallet and stand became mandatory before any change.", "Container, sub-pallet and stand are one system; never change one of them alone.", ["container size", "sub-pallet", "falling containers", "container change"], ["eqp.cont.sub", "eqp.cont.bin"]],
+["Operators change pace when they are timed", "1.6", 0, "Time study results were clearly faster than normal production output.", "Operators worked faster while being timed, and nobody had explained the purpose of the study.", "The purpose was explained beforehand, observation was repeated over several days, and results were checked against output records.", "Explain why you are measuring, and cross-check timed values with real output data.", ["timing", "operator pace", "observer effect", "output"], []],
+["Feeding route capacity planned on average demand", "1.6", 0, "Feeding routes were on time on average but late at shift start and during peak models.", "Route capacity was calculated from average demand.", "Routes were re-planned for peak demand with a buffer.", "Size logistics routes for the peak, not for the average.", ["route capacity", "peak demand", "shift start", "feeding delay"], ["eqp.tugger", "prj.feed"]],
+["Bin quantity too small for consumption", "1.7", 2, "Replenishment could not keep up and the second bin often emptied before the refill arrived.", "Bin quantity was set from container size, not from consumption during the replenishment time.", "Quantity was recalculated as consumption during replenishment time plus a safety margin.", "Bin quantity must cover consumption during the whole replenishment loop.", ["kanban", "bin quantity", "replenishment time", "shortage"], ["eqp.cont.bin", "prj.feed"]],
+["Similar parts mixed in the same bin", "1.7", 2, "Two similar-looking parts were found mixed in one bin, which led to wrong assembly.", "Similar parts were refilled on the same trip and their labels were hard to tell apart.", "Distinct labels and colours were introduced, one part number per bin, with a check at refill.", "Similar-looking parts need clear visual differences and a strict one-part-per-bin rule.", ["look-alike parts", "mix-up", "wrong assembly", "colour label"], ["eqp.cont.bin"]],
+["Line-side stock grows without control", "1.1", 0, "The line-side area filled with extra containers, blocking walkways and hiding real shortages.", "Feeders delivered 'just in case' and no location had a maximum quantity.", "Locations were marked with a maximum quantity and extra material goes back to the supermarket.", "Every line-side location needs a visible maximum, not only a place.", ["line-side stock", "max quantity", "blocked walkway", "extra boxes"], ["prj.feed"]],
+["Sequenced parts arrive in the wrong order", "1.1", 0, "Sequenced parts reached the line out of order and operators had to search the rack for the right one.", "The sequence was prepared from a production plan that changed after preparation had started.", "Sequence preparation was tied to the frozen production sequence and late changes are flagged.", "Prepare sequenced parts only from a frozen sequence and flag every late change.", ["sequencing", "JIS", "sequenced parts", "wrong order"], ["prj.feed"]],
+["Kitting errors found only at assembly", "1.1", 0, "Missing or wrong parts in kits were discovered only at the assembly station.", "There was no check where kits were prepared, so errors travelled downstream.", "Each kit got one fixed position per part and a visual check before dispatch.", "Make kit errors visible where the kit is built, not where it is used.", ["kit", "kitting", "missing part", "kit preparation"], ["prj.feed"]],
+["Fast-moving items stored far from dispatch", "1.2", 1, "Pickers walked long distances to reach the most used items.", "Storage locations were assigned in order of arrival, not by demand.", "ABC slotting was introduced: fast movers near dispatch, reviewed every quarter.", "Assign locations by demand and review them regularly; first-come locations waste walking.", ["warehouse layout", "ABC", "picking distance", "fast movers"], ["prj.wh"]],
+["System stock differs from physical stock", "1.2", 1, "The system showed stock but the location was empty, causing urgent shortages.", "Movements were booked late and returns were not booked at all.", "Scanning at the moment of movement and cycle counting by ABC class were introduced.", "Book stock at the moment of movement and count by class, not once a year.", ["inventory discrepancy", "cycle count", "system stock", "stocktaking"], ["eqp.scanner", "prj.wh"]],
+["First-in first-out not followed", "1.2", 1, "Older material aged at the back of the rack while new arrivals were used first.", "Racks were loaded and picked from the same side.", "Flow racks loaded from the back and clear date labels were introduced.", "Make FIFO the physical default of the rack; a rule on paper is not enough.", ["FIFO", "expiry", "aged stock", "flow rack"], ["eqp.rack.flow", "prj.wh"]],
+["Trucks queue at receiving every morning", "1.2", 1, "Trucks waited for hours at receiving at the start of the day.", "All suppliers arrived in the same time window.", "Booked delivery time slots were introduced for each supplier.", "Smooth inbound flow with booked slots instead of letting arrivals peak.", ["receiving", "truck queue", "delivery slot", "inbound"], ["prj.wh"]],
+["Empty returnable containers do not come back on time", "1.3", 0, "Suppliers ran out of returnable containers and shipped parts in cardboard.", "The return of empty containers had no owner and no schedule.", "A fixed return loop with an owner and a regular count of empties was set up.", "Returnable containers need a planned return loop with a clear owner.", ["returnable container", "empties", "cardboard", "returnable pallet"], ["eqp.cont.bin", "eqp.cont.sub"]],
+["Forklifts used for repetitive line feeding", "1.3", 0, "There were many forklifts in the assembly area, with heavy traffic and risk.", "Feeding was designed as one load per trip by forklift.", "Tugger trains took over repetitive routes and forklifts were limited to the warehouse.", "Use milk-run trains for repetitive feeding and keep forklifts out of assembly.", ["forklift", "tugger train", "milk run", "hall traffic"], ["eqp.forklift", "eqp.tugger", "prj.auto"]],
+["Parts damaged during internal transport", "1.3", 0, "Parts were scratched or dented between the warehouse and the line.", "Containers were stacked unstably, had no protective inserts, and aisle floors were rough.", "Protective inserts, stacking limits and floor repair were introduced.", "Protect the part for the internal trip, not only for the supplier's shipment.", ["scratches", "part damage", "dunnage", "internal transport"], ["eqp.cont.bin", "prd.body"]],
+["Transport routes blocked by temporary storage", "1.3", 0, "Transport aisles were often blocked by material parked in them.", "There were no dedicated buffer areas.", "Buffer zones were marked and a daily aisle walk was added.", "Give every buffer a marked place, or aisles turn into storage.", ["blocked aisle", "buffer", "temporary storage", "transport route"], ["eqp.forklift"]],
+["Packaging changed without logistics review", "1.4", 4, "New supplier packaging did not fit the racks and parts had to be repacked.", "Packaging was approved by purchasing and quality only.", "Logistics sign-off was added to packaging approval.", "Packaging approval needs logistics, because packaging decides handling and storage.", ["supplier packaging", "packaging approval", "pack size", "rack fit"], ["eqp.cont.bin"]],
+["Pack quantity too large for the point of use", "1.4", 0, "Containers were heavy to handle and put too much stock at the line.", "Pack quantity was optimized for freight cost only.", "Pack quantity was reset from line usage and a handling weight limit.", "Choose pack quantity for the point of use as well as for freight cost.", ["pack quantity", "container weight", "heavy", "freight cost"], ["eqp.cont.bin"]],
+["Packaging waste and unpacking at the line", "1.4", 2, "Operators spent time removing wrapping and the line area filled with waste.", "Parts were delivered to the station in their transport packaging.", "Unpacking moved to the supermarket area and returnable containers go to the line.", "Remove transport packaging before the line; operators should only assemble.", ["packaging waste", "cardboard", "plastic wrap", "unpacking"], ["prd.trim"]],
+["FMEA filled once and never updated", "2.1", 3, "Failures already listed in the FMEA happened again.", "The FMEA was completed for approval and never updated with real problems.", "The FMEA is now reviewed after every significant non-conformity.", "A living FMEA is updated with real failures; otherwise it is only paperwork.", ["FMEA", "risk analysis", "repeat failure", "update"], []],
+["Work instruction exists but nobody uses it", "2.2", 2, "Operators followed habit instead of the written instruction.", "The instruction was long, text-heavy and kept away from the station.", "A one-page visual instruction was placed at the point of use.", "Short visual instructions at the station get used; long documents do not.", ["work instruction", "habit", "visual instruction", "WI"], ["tool.pistol", "tool.angle"]],
+["Instruction outdated after a process change", "2.2", 3, "The station instruction still showed the old method after a process change.", "Change approval and document update were not linked.", "A change cannot be closed until its instructions are updated.", "Tie document updates to the change process itself.", ["outdated instruction", "process change", "document control", "WI"], []],
+["Each shift does the same task differently", "2.2", 2, "Each shift performed the same task in its own way, with different quality.", "The method was taught by word of mouth by each shift leader.", "One standard work was agreed across shifts and is audited.", "Agree one standard across shifts; otherwise each shift creates its own.", ["standard work", "shift difference", "method", "audit"], ["tool.cordless", "tool.torque"]],
+["The same non-conformity keeps coming back", "2.3", 3, "A non-conformity that had been closed several times appeared again.", "Actions treated symptoms and the root cause was never verified.", "Five-why analysis and an effectiveness check before closing were made mandatory.", "Close a problem only after the action has proven effective.", ["non-conformity", "root cause", "5 why", "recurring problem"], []],
+["Wrong parts discovered only at final inspection", "2.3", 3, "Wrong parts were found at final inspection instead of at receiving.", "Receiving checked only quantity and labels.", "A risk-based identity check of critical parts was added at receiving.", "Detect errors as early as possible; every later step costs more.", ["incoming inspection", "wrong part", "final inspection", "late detection"], ["prd.elec"]],
+["AGVs keep stopping because people walk in their path", "3.1", 0, "AGVs stopped often because people walked or stood in their path.", "There was no marked AGV lane and staff did not understand how AGVs behave.", "Lanes and crossing points were marked and staff got a short briefing.", "Introduce AGVs with layout marking and people training, not only technology.", ["transport robot", "AGV lane", "pedestrian", "training"], ["eqp.agv", "prj.auto"]],
+["Operators bypass the AGV for special cases", "3.1", 0, "Operators moved special loads manually and bypassed the AGV system.", "The design covered only the standard flow and ignored exceptions.", "Exception flows were mapped and built into the system.", "Map the exceptions before automating; they decide whether people trust the system.", ["transport robot", "exception", "manual transport", "trust"], ["eqp.agv", "prj.auto"]],
+["Barcode labels cannot be scanned", "3.2", 6, "Scanning often failed, so operators typed codes by hand and made errors.", "Print quality was low and labels were stuck on curved surfaces.", "A label quality and placement standard was introduced, with scanner checks.", "Specify label quality and position; bad labels defeat the whole system.", ["barcode", "scanner", "label", "print quality"], ["eqp.scanner"]],
+["System and shop floor use different units", "3.2", 6, "Stock differences appeared because the system counted pieces and the floor counted boxes.", "Units of measure were not aligned between system and shop floor.", "One unit of measure was agreed and the conversion is printed on labels.", "Align units of measure between the system and the shop floor.", ["unit of measure", "box", "piece", "stock discrepancy"], ["prj.wh"]],
+["Users stop trusting a recommendation tool", "3.3", 6, "Users ignored the recommendation tool after a few wrong suggestions.", "The tool showed no reason or confidence, so one error destroyed trust.", "The tool now shows a similarity score and why each result was suggested, and users can rate it.", "Show why and how sure the system is; people trust what they can check.", ["AI", "trust", "machine suggestion", "recommender"], []],
+["Nobody reviews the model's output before use", "3.3", 0, "Wrong forecasts from a model were applied because nobody reviewed them.", "No person was assigned to check the output before it was used.", "A named owner now approves model outputs before they are applied.", "Decide who checks machine output before anyone acts on it.", ["AI", "forecast", "output review", "owner"], []],
+["Every supplier labels differently", "4.1", 4, "Receiving was slow because each supplier used its own label layout.", "Supplier requirements contained no label standard.", "A common label standard became a supplier requirement.", "Put label and packaging standards into supplier requirements.", ["supplier label", "label standard", "receiving", "supplier requirements"], ["eqp.scanner"]],
+["Delays known only when the truck does not arrive", "4.1", 4, "The plant learned of supplier delays only when trucks failed to arrive.", "There was no advance shipping notice.", "Advance shipping notices and an escalation rule for delays were introduced.", "Ask for shipping information before arrival, not explanations afterwards.", ["supplier delay", "ASN", "shipping notice", "truck"], []],
+["Obsolete stock used by mistake after a change", "4.2", 0, "Obsolete parts remained in the warehouse and were used by mistake.", "The change did not plan the run-out or blocking of old stock.", "Every change now includes blocking and a run-out plan for old stock.", "Every engineering change needs a plan for the old stock.", ["obsolete part", "engineering change", "old stock", "ECN"], ["prd.chassis"]],
+["Back complaints from lifting heavy containers", "5.1", 5, "Feeders handling heavy containers reported back pain.", "Container weights had no limit for manual handling.", "Weight limits and lifting aids were introduced.", "Set weight limits for manual handling when packaging is designed.", ["back pain", "manual handling", "ergonomics", "container weight"], ["eqp.cont.bin"]],
+["New staff learn only by watching others", "5.2", 0, "New feeders made more errors in their first weeks.", "There was no structured training, only shadowing an experienced colleague.", "A short checklist-based onboarding with sign-off was introduced.", "Structured onboarding with sign-off beats learning by watching.", ["training", "new staff", "checklist", "newcomer"], []],
+["Know-how lost when an expert leaves", "5.2", 0, "After an experienced planner left, recurring problems took much longer to solve.", "The expert's know-how had never been recorded.", "Lessons-learned sessions were started and solutions are recorded.", "Record solutions while the experts are still there.", ["knowledge management", "knowledge transfer", "retirement", "lessons learned"], []],
+["Problems fall between logistics and production", "5.3", 0, "Issues between logistics and production stayed open for weeks.", "Problems at the interface between departments had no owner.", "A short joint daily meeting with a named owner for each issue was set up.", "Interface problems need a named owner and a regular meeting.", ["cross-department", "daily meeting", "owner", "conflict"], ["prj.feed"]]],
+fa:[
+["قرار گرفتن قطعه با جهت اشتباه روی استند خط", "1.5", 0, "براکت‌ها با جهت اشتباه به استند می‌رسیدند و اپراتور برای چرخاندن هر قطعه وقت از دست می‌داد.", "در برگه‌ی عملیات لجستیک فقط نوشته بود «قطعه را روی استند بگذارید»؛ موقعیت قطعه و جهت خم مشخص نبود.", "سرپرست‌ها و کارشناسان لجستیک دستورالعمل را با عکس، موقعیت قطعه، جهت خم و فاصله بازنویسی کردند.", "دستورالعمل باید موقعیت، جهت و فاصله را صریح و با عکس بگوید؛ جزئیات «بدیهی» برای نیروی جدید بدیهی نیست.", ["جهت قطعه", "چیدمان قطعه", "استند", "دستورالعمل تصویری"], ["eqp.rack.stand", "prj.feed"]],
+["نادیده گرفتن علامت ظرف خالی در سیستم دو ظرفی", "1.7", 2, "با وجود سیستم دو ظرفی، خط با کمبود گیره روبه‌رو شد.", "ظرف‌های خالی کنار ایستگاه می‌ماند و روی قفسه‌ی برگشت گذاشته نمی‌شد، پس سفارش پر کردن هیچ‌وقت ثبت نمی‌شد.", "قفسه‌ی برگشت کنار اپراتور منتقل شد و کارت رنگی ظرف خالی اضافه شد.", "سیستم دو ظرفی فقط وقتی کار می‌کند که برگرداندن ظرف خالی از نگه داشتنش آسان‌تر باشد.", ["کانبان", "ظرف خالی", "کمبود قطعه", "سفارش مجدد"], ["eqp.cont.bin", "prj.feed"]],
+["تفاوت زمان‌سنجی با چرخه‌ی واقعی تغذیه", "1.6", 0, "زمان محاسبه‌شده‌ی تغذیه‌ی یک مسیر ۲۰٪ کمتر از زمانی بود که راننده‌ها واقعاً نیاز داشتند.", "در زمان‌سنجی، انتظار در تقاطع‌ها و بارگیری زیرپالتی حساب نشده بود.", "زمان‌سنجی در چند شیفت و با احتساب انتظار و جابه‌جایی تکرار شد.", "زمان‌سنجی باید انتظار و جابه‌جایی را در بر بگیرد و در چند شیفت انجام شود، نه در یک اجرای ایدئال.", ["زمان‌سنجی", "سیکل تایم", "زمان مسیر", "مطالعه‌ی زمان"], ["eqp.tugger", "prj.feed"]],
+["تأخیر قطار یدک‌کش در رسیدن به خط مونتاژ", "1.1", 0, "قطار یدک‌کش در ساعات اوج بارها دیر می‌رسید و خط توقف کوتاه داشت.", "مسیر با لیفتراک‌ها مشترک بود و در تقاطع زمان‌بندی ثابت نداشت.", "بازه‌ی زمانی ثابت برای تقاطع و یک خط عبور جدا تعریف شد.", "مسیرهای مشترک قبل از افزایش حجم به قانون اولویت صریح نیاز دارند.", ["تأخیر تغذیه", "قطار تغذیه", "تقاطع", "توقف خط"], ["eqp.tugger", "prj.feed"]],
+["توقف AGV در یک نقطه‌ی ثابت در هر شیفت", "3.1", 0, "AGV چند بار در هر شیفت نزدیک یک ستون متوقف می‌شد.", "نوار راهنمای کف فرسوده شده بود و حسگر مسیر را گم می‌کرد.", "نوار تعویض و به چک‌لیست بازرسی هفتگی اضافه شد.", "علائم راهنما مصرفی‌اند و باید در بازرسی دوره‌ای باشند.", ["ربات حمل", "وسیله‌ی خودکار", "نوار راهنما", "توقف AGV"], ["eqp.agv", "prj.auto"]],
+["چه کسی درباره‌ی تغییر مسیر AGV تصمیم می‌گیرد؟", "5.3", 0, "بعد از تغییر چیدمان معلوم نبود چه کسی باید مسیر جدید AGV را تأیید کند و تغییرات عقب افتاد.", "حق تصمیم‌گیری برای سیستم خودکار هیچ‌وقت تعریف نشده بود.", "یک جدول مسئولیت کوتاه توافق شد: کارشناس لجستیک پیشنهاد می‌دهد، سرپرست تولید تأیید می‌کند.", "حق تصمیم را هنگام ورود اتوماسیون تعریف کنید، نه بعد از اولین اختلاف.", ["حق تصمیم", "تأیید مسیر", "RACI", "مسئولیت"], ["eqp.agv", "prj.auto"]],
+["امتیاز متفاوت یک حالت خرابی در جلسه‌های FMEA", "2.1", 3, "دو جلسه‌ی FMEA به یک خرابی امتیاز شدت بسیار متفاوتی دادند.", "شرکت‌کنندگان مقیاس شدت را متفاوت تفسیر می‌کردند.", "برای هر سطح شدت مثال اضافه شد و سرپرست در همه‌ی جلسه‌ها حاضر شد.", "مقیاس مشترک به مثال نیاز دارد؛ وگرنه امتیاز نظر افراد را نشان می‌دهد نه ریسک را.", ["تحلیل ریسک", "امتیاز شدت", "RPN", "مقیاس"], []],
+["ارسال نسخه‌ی اشتباه قطعه توسط تأمین‌کننده", "4.2", 4, "بعد از تغییر مهندسی، نسخه‌ی قدیمی قطعه رسید.", "ابلاغیه‌ی تغییر به واحد فروش تأمین‌کننده رسیده بود ولی به واحد ارسال نه.", "حالا ابلاغیه‌ی تغییر به تأیید کتبی واحد لجستیک تأمین‌کننده نیاز دارد.", "تغییر وقتی ابلاغ شده که کسی که باید اجرایش کند تأیید کند.", ["نسخه‌ی قطعه", "تغییر نقشه", "ابلاغیه‌ی تغییر", "ECN"], ["prd.body"]],
+["شبه‌حادثه در سکوی بارگیری", "5.1", 5, "لیفتراک هنگام دنده‌عقب به یک عابر نزدیک شد.", "خط‌کشی مسیر عابر کم‌رنگ شده بود و سر پیچ آینه نبود.", "مسیر دوباره رنگ شد، آینه‌ی محدب نصب شد و جلسه‌ی کوتاه ایمنی برگزار شد.", "شبه‌حادثه‌ها را گزارش کنید؛ همان علل حادثه را بی‌هزینه نشان می‌دهند.", ["شبه‌حادثه", "عابر پیاده", "سکوی بارگیری", "ایمنی لیفتراک"], ["eqp.forklift"]],
+["پایین بودن استند خط و خم شدن اپراتور هنگام برداشت", "1.5", 0, "اپراتور برای برداشتن قطعه از طبقه‌ی پایین استند خط زیاد خم می‌شود؛ چرخه کند شده و اعتراض ایجاد کرده است.", "استند بر اساس ابعاد ظرف طراحی شده بود، نه محدوده‌ی دسترسی اپراتور.", "طبقه‌ها بین ارتفاع کمر و شانه تنظیم و به سمت اپراتور شیب‌دار شدند.", "استند را اول بر اساس محدوده‌ی دسترسی اپراتور طراحی کنید، بعد ظرف‌ها را در آن جا دهید.", ["ارگونومی", "ارتفاع قفسه", "خم شدن", "محدوده‌ی دسترسی"], ["eqp.rack.stand"]],
+["هم‌خوان نبودن زیرپالتی با ظرف جدید", "1.5", 0, "بعد از تغییر ظرف، ظرف‌ها از لبه‌ی زیرپالتی بیرون می‌زنند و هنگام حمل می‌لغزند و می‌افتند.", "ظرف و زیرپالتی را دو تیم جداگانه و بدون کنترل ابعاد تغییر داده بودند.", "کنترل مشترک ابعاد ظرف، زیرپالتی و استند پیش از هر تغییر اجباری شد.", "ظرف، زیرپالتی و استند یک سیستم‌اند؛ هیچ‌کدام را به‌تنهایی تغییر ندهید.", ["ابعاد ظرف", "زیرپالتی", "افتادن ظرف", "تغییر ظرف"], ["eqp.cont.sub", "eqp.cont.bin"]],
+["تغییر سرعت کار اپراتور هنگام زمان‌سنجی", "1.6", 0, "نتایج زمان‌سنجی به‌طور محسوسی سریع‌تر از خروجی عادی تولید بود.", "اپراتورها هنگام زمان‌گیری سریع‌تر کار می‌کردند و هدف زمان‌سنجی برایشان توضیح داده نشده بود.", "هدف از قبل توضیح داده شد، مشاهده در چند روز تکرار شد و نتایج با سوابق خروجی تطبیق داده شد.", "دلیل اندازه‌گیری را توضیح دهید و زمان‌های ثبت‌شده را با داده‌ی واقعی خروجی مقایسه کنید.", ["زمان‌گیری", "سرعت اپراتور", "اثر مشاهده", "خروجی تولید"], []],
+["برنامه‌ریزی ظرفیت مسیر تغذیه بر اساس تقاضای میانگین", "1.6", 0, "مسیرهای تغذیه به‌طور میانگین به‌موقع بودند ولی در شروع شیفت و هنگام مدل‌های پرتقاضا دیر می‌رسیدند.", "ظرفیت مسیر با تقاضای میانگین محاسبه شده بود.", "مسیرها برای تقاضای اوج و با حاشیه‌ی اطمینان دوباره برنامه‌ریزی شدند.", "مسیرهای لجستیکی را برای اوج تقاضا طراحی کنید، نه برای میانگین.", ["ظرفیت مسیر", "اوج تقاضا", "شروع شیفت", "تأخیر تغذیه"], ["eqp.tugger", "prj.feed"]],
+["کم بودن مقدار ظرف نسبت به مصرف", "1.7", 2, "پر کردن مجدد به مصرف نمی‌رسید و ظرف دوم اغلب پیش از رسیدن سفارش تمام می‌شد.", "مقدار ظرف بر اساس اندازه‌ی ظرف تعیین شده بود، نه مصرف در زمان تأمین مجدد.", "مقدار ظرف به‌صورت مصرف در زمان تأمین مجدد به‌اضافه‌ی حاشیه‌ی اطمینان دوباره محاسبه شد.", "مقدار هر ظرف باید مصرف کل چرخه‌ی تأمین مجدد را پوشش دهد.", ["کانبان", "مقدار ظرف", "زمان تأمین مجدد", "کمبود قطعه"], ["eqp.cont.bin", "prj.feed"]],
+["مخلوط شدن قطعه‌های مشابه در یک ظرف", "1.7", 2, "دو قطعه‌ی شبیه به هم در یک ظرف مخلوط شده بودند و به مونتاژ اشتباه انجامید.", "قطعه‌های مشابه در یک نوبت پر می‌شدند و برچسب‌هایشان به‌سختی از هم تشخیص داده می‌شد.", "برچسب و رنگ متمایز، یک شماره‌ی قطعه برای هر ظرف و کنترل هنگام پر کردن برقرار شد.", "قطعه‌های شبیه به هم تفاوت دیداری روشن و قانون سخت‌گیرانه‌ی «هر ظرف یک قطعه» لازم دارند.", ["قطعه‌ی مشابه", "مخلوط شدن", "اشتباه مونتاژ", "برچسب رنگی"], ["eqp.cont.bin"]],
+["افزایش کنترل‌نشده‌ی موجودی کنار خط", "1.1", 0, "فضای کنار خط پر از ظرف اضافه شده بود؛ مسیر عبور بسته شده و کمبودهای واقعی دیده نمی‌شد.", "تغذیه‌کننده‌ها «محض احتیاط» اضافه می‌آوردند و هیچ محلی سقف مقدار نداشت.", "محل‌ها با سقف مقدار علامت‌گذاری شدند و مواد اضافه به سوپرمارکت برمی‌گردد.", "هر محل کنار خط علاوه بر جا، سقف مقدار قابل‌دیدن لازم دارد.", ["موجودی کنار خط", "سقف موجودی", "راهروی بسته", "جعبه‌ی اضافه"], ["prj.feed"]],
+["رسیدن قطعه‌های توالی‌دار با ترتیب اشتباه", "1.1", 0, "قطعه‌های توالی‌دار با ترتیب نادرست به خط می‌رسیدند و اپراتور باید در قفسه دنبال قطعه‌ی درست می‌گشت.", "توالی از برنامه‌ی تولیدی آماده می‌شد که بعد از شروع آماده‌سازی تغییر کرده بود.", "آماده‌سازی توالی به توالی قطعی‌شده‌ی تولید گره خورد و تغییرهای دیرهنگام علامت‌گذاری می‌شوند.", "قطعه‌های توالی‌دار را فقط از توالی قطعی‌شده آماده کنید و هر تغییر دیرهنگام را علامت بزنید.", ["توالی", "JIS", "قطعه‌ی ترتیبی", "ترتیب اشتباه"], ["prj.feed"]],
+["کشف خطای کیت فقط هنگام مونتاژ", "1.1", 0, "کمبود یا اشتباه قطعه در کیت‌ها فقط در ایستگاه مونتاژ کشف می‌شد.", "در محل آماده‌سازی کیت کنترلی نبود و خطا به مراحل بعد منتقل می‌شد.", "برای هر قطعه یک جای ثابت در کیت تعریف شد و پیش از ارسال کنترل دیداری انجام می‌شود.", "خطای کیت را در محل ساخت کیت آشکار کنید، نه در محل مصرف.", ["کیت", "کیتینگ", "قطعه‌ی جاافتاده", "آماده‌سازی کیت"], ["prj.feed"]],
+["دور بودن اقلام پرگردش از محل ارسال", "1.2", 1, "انبارداران برای رسیدن به پرمصرف‌ترین اقلام مسافت زیادی پیاده‌روی می‌کردند.", "محل نگهداری به ترتیب ورود کالا تعیین شده بود، نه بر اساس تقاضا.", "چیدمان ABC اجرا شد: اقلام پرگردش نزدیک محل ارسال و بازبینی هر فصل.", "محل نگهداری را بر اساس تقاضا تعیین و مرتب بازبینی کنید؛ چیدمان به ترتیب ورود، پیاده‌روی را هدر می‌دهد.", ["چیدمان انبار", "ABC", "مسافت برداشت", "پرمصرف"], ["prj.wh"]],
+["مغایرت موجودی سیستم با موجودی واقعی", "1.2", 1, "سیستم موجودی نشان می‌داد ولی محل خالی بود و کمبود فوری پیش می‌آمد.", "جابه‌جایی‌ها با تأخیر ثبت می‌شد و برگشتی‌ها اصلاً ثبت نمی‌شد.", "اسکن در لحظه‌ی جابه‌جایی و شمارش دوره‌ای بر اساس طبقه‌ی ABC برقرار شد.", "موجودی را در لحظه‌ی جابه‌جایی ثبت کنید و به‌جای سالی یک بار، بر اساس طبقه بشمارید.", ["مغایرت انبار", "شمارش دوره‌ای", "موجودی سیستم", "انبارگردانی"], ["eqp.scanner", "prj.wh"]],
+["رعایت نشدن اولین ورود، اولین خروج (FIFO)", "1.2", 1, "مواد قدیمی در عقب قفسه کهنه می‌شد و ورودی‌های جدید زودتر مصرف می‌شدند.", "بارگذاری و برداشت قفسه از یک سمت انجام می‌شد.", "قفسه‌های جریانی با بارگذاری از پشت و برچسب تاریخ واضح به کار گرفته شد.", "FIFO را به رفتار فیزیکی پیش‌فرض قفسه تبدیل کنید؛ قانون روی کاغذ کافی نیست.", ["FIFO", "تاریخ انقضا", "کهنه شدن جنس", "قفسه‌ی جریانی"], ["eqp.rack.flow", "prj.wh"]],
+["صف کامیون‌ها در بخش دریافت کالا هر صبح", "1.2", 1, "کامیون‌ها در ابتدای روز ساعت‌ها در بخش دریافت منتظر می‌ماندند.", "همه‌ی تأمین‌کنندگان در یک بازه‌ی زمانی می‌رسیدند.", "برای هر تأمین‌کننده بازه‌ی زمانی تحویل رزرو شد.", "جریان ورودی را با نوبت‌دهی تحویل یکنواخت کنید، نه اینکه ورودها هم‌زمان شوند.", ["دریافت کالا", "صف کامیون", "نوبت‌دهی", "ورودی انبار"], ["prj.wh"]],
+["برنگشتن به‌موقع ظرف‌های برگشتی خالی", "1.3", 0, "تأمین‌کنندگان ظرف برگشتی کم آوردند و قطعه را در کارتن فرستادند.", "برگشت ظرف‌های خالی مسئول و برنامه‌ی زمانی نداشت.", "یک چرخه‌ی ثابت برگشت با مسئول مشخص و شمارش منظم ظرف‌های خالی برقرار شد.", "ظرف‌های برگشتی یک چرخه‌ی برگشت برنامه‌ریزی‌شده با مسئول روشن لازم دارند.", ["ظرف برگشتی", "ظرف خالی", "کارتن", "پالت برگشتی"], ["eqp.cont.bin", "eqp.cont.sub"]],
+["استفاده از لیفتراک برای تغذیه‌ی تکراری خط", "1.3", 0, "لیفتراک‌های زیادی در سالن مونتاژ بود؛ ترافیک و خطر بالا بود.", "تغذیه به شکل یک بار در هر سفر با لیفتراک طراحی شده بود.", "مسیرهای تکراری به قطار یدک‌کش سپرده شد و لیفتراک به انبار محدود شد.", "برای تغذیه‌ی تکراری از قطار شیر (میلک‌ران) استفاده کنید و لیفتراک را از سالن مونتاژ دور نگه دارید.", ["لیفتراک", "قطار یدک‌کش", "میلک‌ران", "ترافیک سالن"], ["eqp.forklift", "eqp.tugger", "prj.auto"]],
+["آسیب دیدن قطعه در حمل درون‌کارخانه", "1.3", 0, "قطعه‌ها بین انبار و خط خط‌وخش یا فرورفتگی پیدا می‌کردند.", "ظرف‌ها ناپایدار روی هم چیده می‌شدند، جداکننده‌ی محافظ نداشتند و کف راهرو ناهموار بود.", "جداکننده‌ی محافظ، سقف چیدن روی هم و تعمیر کف برقرار شد.", "از قطعه برای سفر درون‌کارخانه هم محافظت کنید، نه فقط برای ارسال تأمین‌کننده.", ["خط‌وخش", "آسیب قطعه", "جداکننده", "حمل داخلی"], ["eqp.cont.bin", "prd.body"]],
+["بسته شدن مسیر حمل با انبارش موقت", "1.3", 0, "راهروهای حمل اغلب با موادی که در آن‌ها پارک شده بود بسته می‌شد.", "محل مشخصی برای بافر وجود نداشت.", "محدوده‌های بافر علامت‌گذاری و بازدید روزانه‌ی راهروها اضافه شد.", "برای هر بافر جای علامت‌گذاری‌شده تعیین کنید، وگرنه راهروها به انبار تبدیل می‌شوند.", ["راهروی بسته", "بافر", "انبارش موقت", "مسیر حمل"], ["eqp.forklift"]],
+["تغییر بسته‌بندی بدون بررسی لجستیک", "1.4", 4, "بسته‌بندی جدید تأمین‌کننده در قفسه‌ها جا نمی‌شد و قطعه‌ها باید دوباره بسته‌بندی می‌شدند.", "بسته‌بندی فقط با تأیید خرید و کیفیت تصویب شده بود.", "تأیید لجستیک به فرایند تصویب بسته‌بندی اضافه شد.", "تصویب بسته‌بندی به نظر لجستیک نیاز دارد، چون بسته‌بندی جابه‌جایی و انبارش را تعیین می‌کند.", ["بسته‌بندی تأمین‌کننده", "تصویب بسته‌بندی", "ابعاد بسته‌بندی", "قفسه"], ["eqp.cont.bin"]],
+["زیاد بودن تعداد قطعه در هر ظرف برای محل مصرف", "1.4", 0, "ظرف‌ها برای جابه‌جایی سنگین بودند و موجودی زیادی کنار خط جمع می‌شد.", "تعداد قطعه در ظرف فقط برای هزینه‌ی حمل بهینه شده بود.", "تعداد قطعه بر اساس مصرف خط و سقف وزن جابه‌جایی دوباره تعیین شد.", "تعداد قطعه در ظرف را هم برای محل مصرف انتخاب کنید، هم برای هزینه‌ی حمل.", ["تعداد در جعبه", "وزن ظرف", "سنگین", "هزینه‌ی حمل"], ["eqp.cont.bin"]],
+["باز کردن بسته‌بندی و انباشت ضایعات کنار خط", "1.4", 2, "اپراتورها وقت خود را صرف باز کردن بسته‌بندی می‌کردند و کنار خط پر از ضایعات می‌شد.", "قطعه‌ها با بسته‌بندی حمل به ایستگاه می‌رسیدند.", "باز کردن بسته‌بندی به سوپرمارکت منتقل شد و ظرف برگشتی به خط می‌رود.", "بسته‌بندی حمل را پیش از خط جدا کنید؛ اپراتور فقط باید مونتاژ کند.", ["ضایعات بسته‌بندی", "کارتن", "نایلون", "باز کردن بسته"], ["prd.trim"]],
+["تکمیل یک‌باره‌ی FMEA و به‌روز نکردن آن", "2.1", 3, "خرابی‌هایی که در FMEA فهرست شده بودند دوباره رخ دادند.", "FMEA برای گرفتن تأیید تکمیل شده بود و هیچ‌وقت با مشکلات واقعی به‌روز نشد.", "حالا FMEA بعد از هر عدم انطباق مهم بازبینی می‌شود.", "FMEA زنده با خرابی‌های واقعی به‌روز می‌شود؛ وگرنه فقط کاغذبازی است.", ["FMEA", "تحلیل ریسک", "تکرار خرابی", "به‌روزرسانی"], []],
+["وجود دستورالعمل کاری بدون استفاده از آن", "2.2", 2, "اپراتورها به‌جای دستورالعمل مکتوب طبق عادت کار می‌کردند.", "دستورالعمل طولانی و پرمتن بود و دور از ایستگاه نگهداری می‌شد.", "یک دستورالعمل تصویری یک‌صفحه‌ای در محل کار نصب شد.", "دستورالعمل کوتاه و تصویری در ایستگاه استفاده می‌شود؛ سند طولانی نه.", ["دستورالعمل", "کار طبق عادت", "دستورالعمل تصویری", "WI"], ["tool.pistol", "tool.angle"]],
+["قدیمی ماندن دستورالعمل بعد از تغییر فرایند", "2.2", 3, "بعد از تغییر فرایند، دستورالعمل ایستگاه هنوز روش قدیمی را نشان می‌داد.", "تأیید تغییر و به‌روزرسانی سند به هم ربطی نداشتند.", "هیچ تغییری تا به‌روز شدن دستورالعمل‌هایش بسته نمی‌شود.", "به‌روزرسانی سند را به خود فرایند تغییر گره بزنید.", ["دستورالعمل قدیمی", "تغییر فرایند", "کنترل مدارک", "WI"], []],
+["انجام یک کار به روش‌های متفاوت در هر شیفت", "2.2", 2, "هر شیفت یک کار مشخص را به روش خودش و با کیفیت متفاوت انجام می‌داد.", "روش کار را هر سرشیفت به‌صورت شفاهی آموزش می‌داد.", "یک کار استاندارد برای همه‌ی شیفت‌ها توافق و ممیزی شد.", "یک استاندارد برای همه‌ی شیفت‌ها توافق کنید؛ وگرنه هر شیفت استاندارد خودش را می‌سازد.", ["کار استاندارد", "اختلاف شیفت", "روش کار", "ممیزی"], ["tool.cordless", "tool.torque"]],
+["تکرار مداوم یک عدم انطباق", "2.3", 3, "عدم انطباقی که چند بار بسته شده بود دوباره رخ داد.", "اقدامات فقط نشانه‌ها را درمان می‌کردند و علت ریشه‌ای هیچ‌وقت تأیید نشد.", "تحلیل پنج چرا و بررسی اثربخشی پیش از بستن اجباری شد.", "مشکل را فقط وقتی ببندید که اثربخشی اقدام ثابت شده باشد.", ["عدم انطباق", "علت ریشه‌ای", "پنج چرا", "تکرار مشکل"], []],
+["کشف قطعه‌ی اشتباه فقط در بازرسی نهایی", "2.3", 3, "قطعه‌های اشتباه به‌جای بخش دریافت، در بازرسی نهایی پیدا می‌شدند.", "در دریافت فقط تعداد و برچسب کنترل می‌شد.", "کنترل هویت قطعه‌های حساس بر اساس ریسک به بخش دریافت اضافه شد.", "خطا را هرچه زودتر کشف کنید؛ هر مرحله‌ی بعدی هزینه‌ی بیشتری دارد.", ["بازرسی ورودی", "قطعه‌ی اشتباه", "بازرسی نهایی", "کشف دیرهنگام"], ["prd.elec"]],
+["توقف مکرر AGV به خاطر عبور افراد از مسیرش", "3.1", 0, "AGV ها مرتب متوقف می‌شدند، چون افراد در مسیرشان راه می‌رفتند یا می‌ایستادند.", "مسیر AGV علامت‌گذاری نشده بود و کارکنان رفتار AGV را نمی‌شناختند.", "مسیرها و نقاط عبور علامت‌گذاری شد و کارکنان آموزش کوتاه دیدند.", "AGV را با علامت‌گذاری چیدمان و آموزش افراد وارد کنید، نه فقط با فناوری.", ["ربات حمل", "مسیر AGV", "عابر", "آموزش"], ["eqp.agv", "prj.auto"]],
+["دور زدن AGV برای موارد خاص", "3.1", 0, "اپراتورها بارهای خاص را دستی جابه‌جا می‌کردند و سیستم AGV را دور می‌زدند.", "طراحی فقط جریان استاندارد را پوشش می‌داد و استثناها نادیده گرفته شده بود.", "جریان‌های استثنا نقشه‌برداری و در سیستم گنجانده شد.", "پیش از خودکارسازی استثناها را نقشه‌برداری کنید؛ آن‌ها تعیین می‌کنند افراد به سیستم اعتماد کنند یا نه.", ["ربات حمل", "استثنا", "حمل دستی", "اعتماد"], ["eqp.agv", "prj.auto"]],
+["خوانده نشدن برچسب‌های بارکد", "3.2", 6, "اسکن اغلب ناموفق بود و اپراتورها کد را دستی وارد می‌کردند و خطا می‌کردند.", "کیفیت چاپ پایین بود و برچسب‌ها روی سطح خمیده چسبانده می‌شدند.", "استاندارد کیفیت و محل چسباندن برچسب همراه با کنترل اسکنر برقرار شد.", "کیفیت و محل برچسب را مشخص کنید؛ برچسب بد کل سیستم را بی‌اثر می‌کند.", ["بارکد", "اسکنر", "برچسب", "کیفیت چاپ"], ["eqp.scanner"]],
+["استفاده‌ی سیستم و سالن از واحدهای متفاوت", "3.2", 6, "مغایرت موجودی پیش آمد، چون سیستم عدد قطعه را می‌شمرد و سالن تعداد جعبه را.", "واحد اندازه‌گیری بین سیستم و سالن یکسان نبود.", "یک واحد اندازه‌گیری توافق شد و ضریب تبدیل روی برچسب چاپ می‌شود.", "واحد اندازه‌گیری سیستم و سالن را یکسان کنید.", ["واحد اندازه‌گیری", "جعبه", "عدد", "مغایرت موجودی"], ["prj.wh"]],
+["از بین رفتن اعتماد کاربران به ابزار پیشنهاددهنده", "3.3", 6, "کاربران بعد از چند پیشنهاد اشتباه، ابزار پیشنهاددهنده را نادیده گرفتند.", "ابزار دلیل یا میزان اطمینان را نشان نمی‌داد، پس یک خطا اعتماد را از بین برد.", "حالا ابزار درصد شباهت و دلیل هر پیشنهاد را نشان می‌دهد و کاربر می‌تواند به آن رأی دهد.", "نشان دهید سیستم چرا و با چه اطمینانی پیشنهاد می‌دهد؛ افراد به چیزی اعتماد می‌کنند که بتوانند وارسی کنند.", ["هوش مصنوعی", "اعتماد", "پیشنهاد ماشین", "سیستم توصیه"], []],
+["بازبینی نشدن خروجی مدل پیش از استفاده", "3.3", 0, "پیش‌بینی‌های اشتباه یک مدل اجرا شد، چون کسی آن‌ها را بازبینی نکرده بود.", "هیچ فردی برای کنترل خروجی پیش از استفاده تعیین نشده بود.", "حالا یک مسئول مشخص خروجی مدل را پیش از اجرا تأیید می‌کند.", "مشخص کنید چه کسی خروجی ماشین را پیش از اقدام کنترل می‌کند.", ["هوش مصنوعی", "پیش‌بینی", "کنترل خروجی", "مسئول"], []],
+["برچسب‌گذاری متفاوت هر تأمین‌کننده", "4.1", 4, "دریافت کالا کند بود، چون هر تأمین‌کننده قالب برچسب خودش را داشت.", "در الزامات تأمین‌کنندگان استانداردی برای برچسب نبود.", "یک استاندارد مشترک برچسب به الزامات تأمین‌کنندگان اضافه شد.", "استاندارد برچسب و بسته‌بندی را در الزامات تأمین‌کنندگان بگذارید.", ["برچسب تأمین‌کننده", "استاندارد برچسب", "دریافت کالا", "الزامات تأمین‌کننده"], ["eqp.scanner"]],
+["باخبر شدن از تأخیر فقط با نرسیدن کامیون", "4.1", 4, "کارخانه فقط وقتی از تأخیر تأمین‌کننده باخبر می‌شد که کامیون نمی‌رسید.", "اطلاعیه‌ی پیش از ارسال وجود نداشت.", "اطلاعیه‌ی پیش از ارسال و قاعده‌ی ارجاع تأخیر برقرار شد.", "اطلاعات ارسال را پیش از رسیدن بخواهید، نه توضیح را بعد از آن.", ["تأخیر تأمین‌کننده", "ASN", "اطلاعیه‌ی ارسال", "کامیون"], []],
+["مصرف اشتباه موجودی منسوخ بعد از تغییر", "4.2", 0, "قطعه‌های منسوخ در انبار مانده بودند و به اشتباه مصرف شدند.", "در تغییر، مصرف یا مسدود کردن موجودی قدیمی برنامه‌ریزی نشده بود.", "حالا هر تغییر شامل مسدود کردن و برنامه‌ی مصرف موجودی قدیمی است.", "هر تغییر مهندسی برای موجودی قدیمی برنامه لازم دارد.", ["قطعه‌ی منسوخ", "تغییر مهندسی", "موجودی قدیمی", "ECN"], ["prd.chassis"]],
+["کمردرد ناشی از بلند کردن ظرف‌های سنگین", "5.1", 5, "تغذیه‌کننده‌هایی که ظرف‌های سنگین جابه‌جا می‌کردند از کمردرد شکایت داشتند.", "وزن ظرف برای جابه‌جایی دستی سقفی نداشت.", "سقف وزن و ابزار کمکی بلند کردن برقرار شد.", "سقف وزن جابه‌جایی دستی را هنگام طراحی بسته‌بندی تعیین کنید.", ["کمردرد", "حمل دستی", "ارگونومی", "وزن ظرف"], ["eqp.cont.bin"]],
+["یادگیری نیروی جدید فقط با تماشای دیگران", "5.2", 0, "تغذیه‌کننده‌های جدید در هفته‌های اول خطای بیشتری داشتند.", "آموزش ساختاریافته‌ای نبود و فقط همراه یک همکار باتجربه کار می‌کردند.", "یک آموزش ورودی کوتاه با چک‌لیست و تأیید پایانی برقرار شد.", "آموزش ورودی ساختاریافته با تأیید پایانی از یادگیری با تماشا بهتر است.", ["آموزش", "نیروی جدید", "چک‌لیست", "تازه‌وارد"], []],
+["از دست رفتن دانش با رفتن فرد خبره", "5.2", 0, "بعد از رفتن یک برنامه‌ریز باتجربه، حل مشکلات تکراری خیلی بیشتر طول کشید.", "دانش فرد خبره هیچ‌وقت ثبت نشده بود.", "جلسه‌های درس‌آموخته برگزار و راه‌حل‌ها ثبت می‌شوند.", "راه‌حل‌ها را تا وقتی افراد خبره هستند ثبت کنید.", ["مدیریت دانش", "انتقال دانش", "بازنشستگی", "درس‌آموخته"], []],
+["ماندن مشکلات بین لجستیک و تولید", "5.3", 0, "مشکلات بین لجستیک و تولید هفته‌ها باز می‌ماند.", "مشکلات مرز بین واحدها مسئول نداشت.", "یک جلسه‌ی کوتاه روزانه‌ی مشترک با مسئول مشخص برای هر مشکل برقرار شد.", "مشکلات مرز بین واحدها مسئول مشخص و جلسه‌ی منظم لازم دارند.", ["هماهنگی واحدها", "جلسه‌ی روزانه", "مسئول", "تعارض"], ["prj.feed"]]]};
+
+const K="llt_v3";const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const broken=s=>/[ØÙÚÛ][\u0080-\u00ff]/.test(String(s||""));
+const fill=it=>Object.assign({unit:"",auth:"",ts:0,likes:[],comments:[],hits:0,views:0,up:0,down:0,cause:"",act:"",tags:[],links:[]},it);
+/* classes (project, product, equipment, tool…) and their members, which can nest: [id, class, parent, fa, en] */
+const FC0=[["prj","پروژه","Project"],["prd","محصول","Product"],["eqp","دستگاه و تجهیزات","Equipment"],["tool","ابزار","Tool"]].map(a=>({id:a[0],fa:a[1],en:a[2]}));
+const FN0=[["prj.feed","prj",null,"بهبود تغذیه‌ی خط","Line feeding improvement"],["prj.auto","prj",null,"اتوماسیون حمل","Transport automation"],["prj.wh","prj",null,"چیدمان انبار","Warehouse layout"],
+["prd.body","prd",null,"بدنه","Body"],["prd.trim","prd",null,"تزئینات داخلی","Interior trim"],["prd.chassis","prd",null,"شاسی","Chassis"],["prd.elec","prd",null,"برق و الکترونیک","Electrical"],
+["eqp.forklift","eqp",null,"لیفتراک","Forklift"],["eqp.tugger","eqp",null,"قطار یدک‌کش","Tugger train"],["eqp.agv","eqp",null,"AGV","AGV"],["eqp.scanner","eqp",null,"اسکنر بارکد","Barcode scanner"],
+["eqp.rack","eqp",null,"قفسه و استند","Racks and stands"],["eqp.rack.flow","eqp","eqp.rack","قفسه‌ی جریانی","Flow rack"],["eqp.rack.stand","eqp","eqp.rack","استند خط","Line stand"],
+["eqp.cont","eqp",null,"ظرف و زیرپالتی","Containers"],["eqp.cont.bin","eqp","eqp.cont","ظرف","Bin"],["eqp.cont.sub","eqp","eqp.cont","زیرپالتی","Sub-pallet"],
+["tool.angle","tool",null,"ابزار چپقی","Angle nutrunner"],["tool.pistol","tool",null,"ابزار کلتی","Pistol-grip nutrunner"],["tool.cordless","tool",null,"پیچ‌گوشتی شارژی","Cordless screwdriver"],["tool.torque","tool",null,"آچار ترک","Torque wrench"]].map(a=>({id:a[0],c:a[1],p:a[2],fa:a[3],en:a[4]}));
+const mk=(a,l)=>fill({id:uid(),title:a[0],area:a[1],unit:T[l].units[a[2]],prob:a[3],cause:a[4],act:a[5],les:a[6],tags:[...(a[7]||[])],links:[...(a[8]||[])],date:today(),sample:true,lang:l});
+let lang="fa",D=null,editId=null,sel="",selM="",open=new Set(["1"]),fTags=[],fLinks=[],popKey=null;
+try{lang=localStorage.getItem(K+"_l")||localStorage.getItem("llt_v2_l")||"fa";const r=localStorage.getItem(K);if(r)D=JSON.parse(r);open=new Set(JSON.parse(localStorage.getItem(K+"_o")||'["1"]'))}catch(e){}
+if(!D){D={items:[],tax:TAX0.map(x=>({...x})),log:{q:0,u:0,n:0},users:[{id:"u1",name:"",unit:"",follow:[],since:Date.now(),read:[]}],me:"u1"};
+ try{const o=JSON.parse(localStorage.getItem("llt_v2")||"null");if(o){D.log=o.log||D.log;
+  D.items=(o.items||[]).filter(it=>!it.sample&&!broken(it.title)).map(fill);
+  const t=o.tax||[];const n1=t.find(n=>n.id==="1");if(n1&&n1.fa==="لجستیک"){n1.fa="مهندسی لجستیک";n1.en="Logistics engineering"}
+  TAX0.forEach(n=>{if(!t.some(x=>x.id===n.id))t.push({...n})});D.tax=t}}catch(e){}
+ D.items=D.items.concat(S[lang].map(a=>mk(a,lang)))}
+if(!D.fc){D.fc=FC0.map(x=>({...x}));D.fn=FN0.map(x=>({...x}))}
+D.users.forEach(u=>{u.fm=u.fm||[];u.follow=u.follow||[]});D.items.forEach(it=>{it.tags=it.tags||[];it.links=it.links||[]});
+/* sample lessons and the standard units exist in both languages: show them in the current one */
+const uIdx=u=>{const a=T.fa.units.indexOf(u);return a>=0?a:T.en.units.indexOf(u)};
+const un=u=>{const i=uIdx(u);return i<0?(u||""):T[lang].units[i]};
+function localize(){const seen={};
+ D.items=D.items.filter(it=>{if(!it.sample)return true;
+  let i=S.fa.findIndex(a=>a[0]===it.title);if(i<0)i=S.en.findIndex(a=>a[0]===it.title);if(i<0)return true;
+  const o=seen[i];if(o){["hits","views","up","down"].forEach(k=>o[k]+=it[k]);o.likes=[...new Set([...o.likes,...it.likes])];it.comments.forEach(c=>{if(!o.comments.some(y=>y.id===c.id))o.comments.push(c)});return false}
+  seen[i]=it;const a=S[lang][i];Object.assign(it,{title:a[0],unit:T[lang].units[a[2]],prob:a[3],cause:a[4],act:a[5],les:a[6],tags:[...(a[7]||[])],lang});if(!D.lib3&&!it.links.length)it.links=[...(a[8]||[])];return true});
+ D.lib3=1;
+ if(!D.lib2){if(Object.keys(seen).length)S[lang].forEach((a,i)=>{if(!seen[i])D.items.push(mk(a,lang))});D.lib2=1}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const saveOpen=()=>{try{localStorage.setItem(K+"_o",JSON.stringify([...open]))}catch(e){}};
+save();
+const me=()=>D.users.find(u=>u.id===D.me)||D.users[0];
+const myName=()=>(me().name||"").trim();
+
+const ICO={heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.8 15.4 3.8 9.6A4.3 4.300 0 0 1 12 7.400a4.3 4.300 0 0 1 8.200 2.200c0 5.800-8.200 10.700-8.200 10.700z"/></svg>',
+ thumb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.200 10.300v9.400H4V10.300zM7.200 10.300 11.300 3.500c1.600 0 2.600 1.300 2.200 2.900l-.8 3.100h5.400a2 2 0 0 1 2 2.400l-1.300 6.200a2 2 0 0 1-2 1.600H7.200"/></svg>'};
+const ico=(k,c="mi")=>ICO[k].replace("<svg ",`<svg class="${c}" `);
+const folIds=()=>new Set(me().follow||[]);
+const fnode=id=>D.fn.find(n=>n.id===id),fcls=id=>D.fc.find(c=>c.id===id);
+const fkids=(c,p)=>D.fn.filter(n=>n.c===c&&n.p===p);
+const fdesc=id=>[id,...D.fn.filter(x=>x.p===id).flatMap(x=>fdesc(x.id))];
+const fflat=(c,p=null,d=0)=>fkids(c,p).flatMap(n=>[{n,d},...fflat(c,n.id,d+1)]);
+const fpath=id=>{const out=[];let n=fnode(id),g=0;while(n&&g++<20){out.unshift(nm(n));n=fnode(n.p)}return out.join(" › ")};
+const linkText=it=>(it.links||[]).map(id=>{const n=fnode(id);return n?fpath(id)+" "+nm(fcls(n.c)):""}).join(" ");
+const fmIds=()=>new Set(me().fm||[]);
+function toggleFM(id){const u=me(),f=fmIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-fm="${CSS.escape(id)}"]`}u.fm=[...f];save();ctree();profile();badge();homeLists()}
+const popNow=()=>{if(!popKey)return;document.querySelectorAll(popKey).forEach(e=>{e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")});popKey=null};
+function toggleFollow(id){const u=me(),f=folIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-f="${CSS.escape(id)}"],#d_fol`}u.follow=[...f];save();domains();profile();badge();homeLists()}
+/* icon titles: on hover, keyboard focus, or for a moment after a touch */
+const tip=(id,s)=>{$(id).dataset.tip=s;$(id).setAttribute("aria-label",s)};
+let tipT=0;
+function showTip(el){const b=$("tip"),q=el.getBoundingClientRect();b.textContent=el.dataset.tip;
+ const w=b.offsetWidth,x=Math.max(8,Math.min(q.left+q.width/2-w/2,document.documentElement.clientWidth-w-8));
+ b.style.transform=`translate(${Math.round(x)}px,${Math.round(q.bottom+6)}px)`;b.classList.add("on")}
+const hideTip=()=>{clearTimeout(tipT);$("tip").classList.remove("on")};
+const tipEl=e=>e.target.closest?.("[data-tip]");
+document.addEventListener("pointerover",e=>{const el=tipEl(e);if(el&&e.pointerType==="mouse")showTip(el)});
+document.addEventListener("pointerout",e=>{const el=tipEl(e);if(el&&e.pointerType==="mouse"&&!el.contains(e.relatedTarget))hideTip()});
+document.addEventListener("focusin",e=>{const el=tipEl(e);if(el&&el.matches(":focus-visible"))showTip(el)});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("click",e=>{const el=tipEl(e);if(!el)return;hideTip();
+ const key=el.id?"#"+el.id:el.dataset.f?`[data-f="${CSS.escape(el.dataset.f)}"]`:el.dataset.fm?`[data-fm="${CSS.escape(el.dataset.fm)}"]`:null;
+ setTimeout(()=>{const n=key&&[...document.querySelectorAll(key)].find(x=>x.offsetParent);if(!n)return;if(matchMedia("(hover:hover)").matches){if(n.matches(":hover"))showTip(n)}else{showTip(n);tipT=setTimeout(hideTip,1400)}},0)},true);
+addEventListener("scroll",hideTip,{passive:true});
+
+/* tree helpers */
+const node=id=>D.tax.find(n=>n.id===id);
+const kids=p=>D.tax.filter(n=>n.p===p);
+const nm=n=>n?(n[lang]||n[lang=="fa"?"en":"fa"]||"?"):"";
+const path=id=>{const out=[];let n=node(id),g=0;while(n&&g++<20){out.unshift(nm(n));n=node(n.p)}return out.join(" › ")};
+const desc=id=>{const out=[id];kids(id).forEach(k=>out.push(...desc(k.id)));return out};
+const under=(it,id)=>!id||desc(id).includes(it.area);
+const flat=(p=null,d=0)=>kids(p).flatMap(n=>[{n,d},...flat(n.id,d+1)]);
+const opts=first=>(first?`<option value="">${esc(first)}</option>`:"")+flat().map(({n,d})=>`<option value="${esc(n.id)}">${"\u00a0\u00a0\u00a0".repeat(d)}${d?"└ ":""}${esc(nm(n))}</option>`).join("");
+
+/* text similarity: normalise Persian/English, TF-IDF cosine */
+const STOP=new Set("the a an and or of to in on at for with is was were be by it this that from as are not no has had have its into after before when who which what how را و در به از که این آن با برای است بود شد می هر یک تا یا هم اما نه بر کند کرد شده های ها ای".split(" "));
+const norm=s=>String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\u064b-\u0652]/g,"").replace(/\u200c/g," ");
+const stem=w=>w.length>4?w.replace(/(ها|های|ات|ان|ing|ed|es|s)$/,""):w;
+/* "زمان‌سنجی" gives زمان + سنجی + زمانسنجی, so it is found with or without the half-space */
+const joined=s=>(String(s||"").match(/[\p{L}\p{N}]+(?:\u200c[\p{L}\p{N}]+)+/gu)||[]).filter(w=>!w.split("\u200c").some(p=>STOP.has(norm(p)))).map(w=>w.replace(/\u200c/g,"")).join(" ");
+const tok=s=>norm(s+" "+joined(s)).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
+/* tags count twice: they are the words people search with */
+const docText=it=>[it.title,it.title,it.prob,it.prob,it.cause,it.les,...it.tags,...it.tags,linkText(it)].join(" ");
+function rank(q,dom){const pool=D.items.filter(it=>under(it,dom)),docs=pool.map(it=>tok(docText(it))),N=docs.length,df={};
+ docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+ const vec=ws=>{const v={};ws.forEach(w=>v[w]=(v[w]||0)+1);for(const w in v)v[w]*=Math.log(1+(N+1)/((df[w]||0)+1));return v};
+ const len=v=>Math.sqrt(Object.values(v).reduce((a,x)=>a+x*x,0))||1;
+ const qv=vec(tok(q)),ql=len(qv);
+ return docs.map((d,i)=>{const v=vec(d);let dot=0;for(const w in qv)if(v[w])dot+=qv[w]*v[w];return{it:pool[i],s:dot/(ql*len(v))}}).filter(r=>r.s>0.04).sort((a,b)=>b.s-a.s).slice(0,4)}
+const score=it=>it.hits+it.views+2*it.up+2*it.likes.length+2*it.comments.length;
+
+/* notification rules — easy to change: each returns true when the event concerns the current user */
+function notes(){const u=me(),my=myName();if(!my)return[];
+ const fol=new Set((u.follow||[]).flatMap(desc)),fm=new Set((u.fm||[]).filter(fnode).flatMap(fdesc));
+ const rel=new Set(D.items.filter(it=>it.auth===my||it.likes.includes(my)||it.comments.some(c=>c.by===my)).flatMap(it=>it.links));
+ const act=new Set(D.items.filter(it=>it.likes.includes(my)||it.comments.some(c=>c.by===my)).map(it=>it.area));
+ const out=[];
+ D.items.forEach(it=>{
+  if(it.ts>u.since&&it.auth!==my){let r=null,m=null;const lf=it.links.find(l=>fm.has(l)),lr=it.links.find(l=>rel.has(l));
+   if(fol.has(it.area))r="r1";else if(lf){r="r5";m=lf}else if(u.unit&&un(it.unit)===un(u.unit))r="r2";else if(lr){r="r6";m=lr}else if(act.has(it.area))r="r3";
+   if(r)out.push({id:"i"+it.id,r,m,it,ts:it.ts,by:it.auth})}
+  if(it.auth===my||it.likes.includes(my)||it.comments.some(c=>c.by===my))
+   it.comments.forEach(c=>{if(c.ts>u.since&&c.by!==my)out.push({id:"c"+c.id,r:"r4",it,ts:c.ts,by:c.by})})});
+ return out.sort((a,b)=>b.ts-a.ts)}
+let lastN=-1;
+function badge(){const u=me(),n=notes().filter(x=>!(u.read||[]).includes(x.id)).length,b=$("bell");$("badge").textContent=n;$("badge").hidden=!n;b.classList.toggle("has",n>0);
+ tip("bell",n?T[lang].bell+" ("+n+")":T[lang].bell);
+ if(lastN>=0&&n>lastN){b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring")}lastN=n}
+function nlist(){const t=T[lang],u=me(),N=notes();
+ $("nlist").innerHTML=!myName()?`<p class="note">${esc(t.nneed)}</p>`:N.length?N.map(x=>`<button type="button" class="nt ${(u.read||[]).includes(x.id)?"":"un"}" data-n="${esc(x.id)}" data-i="${esc(x.it.id)}">${esc(t[x.r].replace("{u}",un(x.it.unit)).replace("{m}",x.m&&fnode(x.m)?nm(fnode(x.m)):""))}: <b>${esc(x.it.title)}</b><small>${esc(t.from)} ${esc(x.by||t.unnamed)} · ${esc(new Date(x.ts).toLocaleString(lang=="fa"?"fa-IR":"en-GB"))}</small></button>`).join(""):`<p class="note">${esc(t.nnone)}</p>`}
+
+function text(){const t=T[lang];localize();save();document.documentElement.lang=lang;document.documentElement.dir=lang=="fa"?"rtl":"ltr";
+ ["tab","h1","fhint","ftags","ftagn","fcls","clsh","clsn","cmgr","ccls","cnode","cfa","cen","cren","cdel","cnew","caddm","caddc","pfolc","newbtn","newsub","toph","seecloud","statsh","backhome","ask","qd","find","new","ftitle","farea","funit","fdate","fprob","fcause","fact","fles","navh","cloud","cloudn","tree","mgr","mnode","mfa","men","madd","mroot","mren","mdel","exj","exc","imp","rms","lds","samp","store","ntitle","nall","nrules","ptitle","puser","pnew","pname","punit","pfol","psave"].forEach(k=>{const e=$("t_"+k);if(e)e.textContent=t[k]});
+ tip("n_home",t.home);tip("fab",t.home);tip("n_nav",t.nav);tip("bell",t.bell);tip("lang",t.lswitch);spinBtn();$("t_ver").textContent=t.ver+" "+VER;
+ $("t_save").textContent=editId?t.upd:t.save;$("cancel").textContent=t.cancel;
+ $("q").placeholder=t.qph;$("s").placeholder=t.sph;
+ if(!$("f_date").value)$("f_date").value=today();all()}
+function all(){units();domains();ctree();tagList();formTags();formCls();stats();homeLists();lib();cloud();profile();badge();if(!$("npanel").hidden)nlist();route()}
+function units(){const used=[...new Set([...T[lang].units,...D.items.map(i=>i.unit),...D.users.map(u=>u.unit)].filter(Boolean).map(un))];$("units").innerHTML=used.map(u=>`<option value="${esc(u)}">`).join("")}
+
+function domains(){const t=T[lang];
+ areaTree();popNow();
+ [["qd",$("qd").value,t.all],["m_node",$("m_node").value,null]].forEach(([id,v,f])=>{$(id).innerHTML=opts(f);if(v!==undefined&&[...$(id).options].some(o=>o.value===v))$(id).value=v});
+ const cnt=id=>D.items.filter(it=>under(it,id)).length,F=folIds(),inh=id=>{let n=node(node(id).p),g=0;while(n&&g++<20){if(F.has(n.id))return true;n=node(n.p)}return false};
+ const fv=id=>{const on=F.has(id),i=!on&&inh(id),l=on?t.following:i?t.followIn:t.follow;return`<button type="button" class="fv ${on?"on":i?"in":""}" data-f="${esc(id)}" aria-pressed="${on}" aria-label="${esc(l)}" data-tip="${esc(l)}">${ICO.heart}</button>`};
+ const li=(n,d)=>{const k=kids(n.id),op=open.has(n.id);return`<li class="l${Math.min(d,1)}"><div class="r">${k.length?`<button type="button" class="tg ${op?"op":""}" data-t="${esc(n.id)}" aria-expanded="${op}" aria-label="+">▶</button>`:`<span class="sp"></span>`}<button type="button" class="nm ${sel===n.id?"on":""}" data-n="${esc(n.id)}"><em style="font-style:normal">${d?"":`<i class="dot d${hue(n.id)}"></i>`}${esc(nm(n))}</em><span>${cnt(n.id)}</span></button>${fv(n.id)}</div>${k.length&&op?`<ul>${k.map(c=>li(c,d+1)).join("")}</ul>`:""}</li>`};
+ $("tree").innerHTML=`<li class="l0"><div class="r"><span class="sp"></span><button type="button" class="nm ${sel===""?"on":""}" data-n="">${esc(t.all)}<span>${D.items.length}</span></button></div></li>`+kids(null).map(n=>li(n,0)).join("");
+ fillMgr()}
+/* knowledge-domain tree in the record form: one choice per lesson */
+function areaTree(){let v=$("f_area").value||"1.5";if(!node(v))v=kids(null)[0].id;$("f_area").value=v;
+ $("f_tree").innerHTML=flat().map(({n,d})=>`<label style="padding-inline-start:${6+d*22}px"><input type="radio" name="f_dom" value="${esc(n.id)}" ${n.id===v?"checked":""}>${esc(nm(n))}</label>`).join("");
+ $("f_path").textContent=path(v);showArea()}
+function showArea(){const b=$("f_tree"),c=b.querySelector("input:checked");if(c)b.scrollTop=c.parentElement.offsetTop-b.clientHeight/2+20}
+function setArea(v){$("f_area").value=v;areaTree()}
+function fillMgr(){const n=node($("m_node").value);$("m_fa").value=n?n.fa:"";$("m_en").value=n?n.en:""}
+
+const newest=(a,b)=>(b.ts||0)-(a.ts||0)||(a.date<b.date?1:a.date>b.date?-1:0);
+const row=it=>`<div class="item"><h3><a href="#l-${esc(it.id)}"><bdi>${esc(it.title)}</bdi></a></h3><div class="meta"><span class="chip">${esc(path(it.area))}</span>${it.unit?`<span class="chip">${esc(un(it.unit))}</span>`:""}${it.sample?`<span class="chip s">${esc(T[lang].sample)}</span>`:""}${esc(it.date)}${it.auth?" · "+esc(it.auth):""}</div></div>`;
+/* home desk: new lessons for me (same rules as notifications 1 and 2), then the most referenced */
+/* class trees in navigation */
+function ctree(){const t=T[lang],F=fmIds(),cnt=id=>{const d=new Set(fdesc(id));return D.items.filter(it=>it.links.some(l=>d.has(l))).length};
+ const inh=id=>{let n=fnode(fnode(id).p),g=0;while(n&&g++<20){if(F.has(n.id))return true;n=fnode(n.p)}return false};
+ const fv=id=>{const on=F.has(id),i=!on&&inh(id),l=on?t.following:i?t.followIn:t.follow;return`<button type="button" class="fv ${on?"on":i?"in":""}" data-fm="${esc(id)}" aria-pressed="${on}" aria-label="${esc(l)}" data-tip="${esc(l)}">${ICO.heart}</button>`};
+ const li=n=>{const k=fkids(n.c,n.id);return`<li><div class="r"><span class="sp"></span><button type="button" class="nm ${selM===n.id?"on":""}" data-m="${esc(n.id)}"><em style="font-style:normal">${esc(nm(n))}</em><span>${cnt(n.id)}</span></button>${fv(n.id)}</div>${k.length?`<ul>${k.map(li).join("")}</ul>`:""}</li>`};
+ $("ctree").innerHTML=D.fc.map(c=>`<details class="ct" open><summary>${esc(nm(c))}</summary><ul class="tree">${fkids(c.id,null).map(li).join("")||`<li class="note">–</li>`}</ul></details>`).join("");
+ const cs=$("c_cls"),cv=cs.value;cs.innerHTML=D.fc.map(c=>`<option value="${esc(c.id)}">${esc(nm(c))}</option>`).join("");if(D.fc.some(c=>c.id===cv))cs.value=cv;
+ const ns=$("c_node"),nv=ns.value;ns.innerHTML=`<option value="">${esc(t.ctop)}</option>`+fflat(cs.value).map(({n,d})=>`<option value="${esc(n.id)}">${"\u00a0\u00a0\u00a0".repeat(d)}${d?"└ ":""}${esc(nm(n))}</option>`).join("");if([...ns.options].some(o=>o.value===nv))ns.value=nv;
+ fillC();popNow()}
+function fillC(){const n=fnode($("c_node").value)||fcls($("c_cls").value);$("c_fa").value=n?n.fa:"";$("c_en").value=n?n.en:""}
+/* record form: tags and class members */
+function tagList(){$("taglist").innerHTML=[...new Set(D.items.flatMap(i=>i.tags))].sort().map(g=>`<option value="${esc(g)}">`).join("")}
+function formTags(){const t=T[lang],box=$("f_tags"),inp=$("f_tagin");box.querySelectorAll(".tag").forEach(e=>e.remove());
+ inp.insertAdjacentHTML("beforebegin",fTags.map((g,i)=>`<span class="tag">#${esc(g)}<button type="button" data-ti="${i}" aria-label="${esc(t.rmv)} ${esc(g)}">×</button></span>`).join(""));inp.placeholder=t.tagph}
+function addTag(v){v=String(v||"").replace(/^#/,"").trim().slice(0,40);if(!v)return;if(!fTags.some(g=>norm(g)===norm(v)))fTags.push(v);formTags();suggest()}
+function formCls(){const t=T[lang];
+ $("cdl").innerHTML=D.fc.map(c=>`<datalist id="dl_${esc(c.id)}">${fflat(c.id).map(({n})=>`<option value="${esc(fpath(n.id))}">`).join("")}</datalist>`).join("");
+ $("f_cls").innerHTML=D.fc.map(c=>{const on=fLinks.filter(id=>fnode(id)&&fnode(id).c===c.id);
+  return`<div class="crow"><b>${esc(nm(c))}</b><div class="trow" style="margin:0">${on.map(id=>`<span class="tag">${esc(fpath(id))}<button type="button" data-li="${esc(id)}" aria-label="${esc(t.rmv)}">×</button></span>`).join("")}</div>
+  <div class="cadd"><input list="dl_${esc(c.id)}" data-c="${esc(c.id)}" placeholder="${esc(t.addph)}" aria-label="${esc(nm(c))}"><button type="button" class="sm" data-ca="${esc(c.id)}">${esc(t.add)}</button></div></div>`}).join("");suggest()}
+function addLink(c,v){v=String(v||"").trim();if(!v)return;const k=norm(v);
+ let n=D.fn.find(x=>x.c===c&&(norm(fpath(x.id))===k||norm(x.fa)===k||norm(x.en)===k));
+ if(!n){n={id:"m"+uid(),c,p:null,fa:v,en:v};D.fn.push(n);save();ctree();profile()}
+ if(!fLinks.includes(n.id))fLinks.push(n.id);formCls()}
+/* suggestions from the title and problem: members named in the text, and what similar lessons used */
+let sugT=0;
+function suggest(){const t=T[lang],txt=[$("f_title").value,$("f_prob").value,$("f_cause").value].join(" "),nt=norm(txt+" "+txt.replace(/\u200c/g,"")),tk=new Set(tok(txt));
+ const ms=new Map(),tg=new Map(),bump=(m,k,v)=>m.set(k,(m.get(k)||0)+v);
+ if(tk.size){D.fn.forEach(n=>{[n.fa,n.en].forEach(x=>{const w=norm(x);if(w.length>1&&nt.includes(w))bump(ms,n.id,3);else{const p=tok(x);if(p.length&&p.every(z=>tk.has(z)))bump(ms,n.id,2)}})});
+  if(tk.size>1)rank(txt,"").filter(r=>r.it.id!==editId).slice(0,3).forEach((r,i)=>{r.it.links.forEach(l=>bump(ms,l,1-i*.2));r.it.tags.forEach(g=>bump(tg,g,1-i*.2))})}
+ const M=[...ms].filter(([id])=>fnode(id)&&!fLinks.includes(id)).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const G=[...tg].filter(([g])=>!fTags.some(x=>norm(x)===norm(g))).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ $("f_sug").innerHTML=M.length||G.length?`<span class="note">${esc(t.sugl)}</span>`+M.map(([id])=>`<button type="button" class="sg" data-sl="${esc(id)}">+ ${esc(nm(fnode(id)))} <small class="note">· ${esc(nm(fcls(fnode(id).c)))}</small></button>`).join("")+G.map(([g])=>`<button type="button" class="sg" data-st="${esc(g)}">+ #${esc(g)}</button>`).join(""):""}
+function homeLists(){const t=T[lang],u=me(),my=myName(),fol=new Set((u.follow||[]).flatMap(desc)),fm=new Set((u.fm||[]).filter(fnode).flatMap(fdesc)),hasCtx=fol.size||fm.size||u.unit;
+ const mine=hasCtx?D.items.filter(it=>(fol.has(it.area)||it.links.some(l=>fm.has(l))||(u.unit&&un(it.unit)===un(u.unit)))&&(!my||it.auth!==my)).sort(newest).slice(0,5):[];
+ const L=mine.length?mine:[...D.items].sort(newest).slice(0,5);
+ $("freshh").textContent=mine.length?t.freshMine:t.freshAll;
+ $("freshn").textContent=mine.length?"":hasCtx?t.freshNone:t.freshHint;
+ $("fresh").innerHTML=L.length?L.map(row).join(""):`<p class="empty">${esc(t.empty)}</p>`;
+ const P=[...D.items].sort((a,b)=>score(b)-score(a)||newest(a,b)).slice(0,5);
+ $("top").innerHTML=P.length?P.map(row).join(""):`<p class="empty">${esc(t.empty)}</p>`}
+function stats(){const t=T[lang],l=D.log,r=l.u+l.n?Math.round(100*l.u/(l.u+l.n))+"%":"–";
+ $("stats").innerHTML=[D.items.length,l.q,l.u,r].map((v,i)=>`<div><b>${esc(v)}</b><span>${esc(t.st[i])}</span></div>`).join("")}
+
+function filtered(){const q=norm($("s").value.trim()),ms=selM&&fnode(selM)?new Set(fdesc(selM)):null;return D.items.filter(it=>{if(!under(it,sel))return false;if(ms&&!it.links.some(l=>ms.has(l)))return false;if(!q)return true;const x=docText(it)+" "+it.act+" "+un(it.unit)+" "+path(it.area);return norm(x+" "+x.replace(/\u200c/g,"")).includes(q)})}
+function lib(){const t=T[lang],L=filtered().sort((a,b)=>score(b)-score(a));
+ $("mfilter").innerHTML=selM&&fnode(selM)?`<span class="note">${esc(t.filterBy)}:</span><span class="cchip"><small>${esc(nm(fcls(fnode(selM).c)))}</small>${esc(fpath(selM))}</span><button type="button" class="sm" id="mclear">${esc(t.clear)}</button>`:"";
+ $("lib").innerHTML=L.length?L.map(it=>`<div class="item"><h3><a href="#l-${esc(it.id)}"><bdi>${esc(it.title)}</bdi></a></h3>
+ <div class="meta"><span class="chip">${esc(path(it.area))}</span>${it.unit?`<span class="chip">${esc(un(it.unit))}</span>`:""}${it.sample?`<span class="chip s">${esc(t.sample)}</span>`:""}${esc(it.date)}${it.auth?" · "+esc(it.auth):""} · ${ico("thumb")} ${it.likes.length} · 💬 ${it.comments.length}</div>
+ <p><b>${esc(t.les)}:</b> <bdi>${esc(it.les)}</bdi></p>${it.tags.length?`<div class="trow" style="margin:4px 0">${it.tags.slice(0,5).map(g=>`<span class="tag">#${esc(g)}</span>`).join("")}</div>`:""}
+ <div class="vote" data-id="${esc(it.id)}"><button class="sm" data-a="e">${esc(t.edit)}</button><button class="sm" data-a="d">${esc(t.del)}</button></div></div>`).join(""):`<p class="empty">${esc(t.empty)}</p>`}
+
+/* colour = position of the main domain in the tree */
+const hue=id=>{let n=node(id),g=0;while(n&&n.p!==null&&g++<20)n=node(n.p);return Math.max(0,kids(null).indexOf(n))%6};
+
+/* rotating cloud: each lesson has its own height; the golden angle keeps neighbours apart */
+let W=[],ang=0,raf=0,last=0,held=false,drag=null,moved=false;
+let spin=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+try{const v=localStorage.getItem(K+"_spin");if(v)spin=v==="1"}catch(e){}
+function cloud(){const box=$("cloud"),L=filtered().map(it=>({it,s:score(it)})).sort((a,b)=>b.s-a.s||b.it.ts-a.it.ts||(a.it.date<b.it.date?1:a.it.date>b.it.date?-1:0)).slice(0,30);
+ if(!L.length){W=[];box.style.height="";box.innerHTML=`<p class="empty">${esc(T[lang].empty)}</p>`;return}
+ const mx=L[0].s,mn=L[L.length-1].s,N=L.length;
+ /* size: 60% score, 40% rank, so equal scores still differ */
+ L.forEach((x,i)=>{const rk=N>1?1-i/(N-1):1;x.f=mx===mn?rk:.6*(x.s-mn)/(mx-mn)+.4*rk;x.i=i});
+ box.innerHTML=L.map(({it})=>`<button type="button" class="w d${hue(it.area)}" data-i="${esc(it.id)}">${esc(it.title.length>60?it.title.slice(0,58)+"…":it.title)}</button>`).join("");
+ /* biggest in the middle, smaller towards top and bottom */
+ const order=[];L.forEach((x,i)=>i%2?order.push(x):order.unshift(x));
+ W=order.map((x,k)=>({el:box.children[x.i],f:x.f,a:k*2.39996,k}));layout()}
+function layout(){const box=$("cloud"),w=box.clientWidth;if(!w||!W.length)return;const sm=w<560;let h=0;
+ W.forEach(o=>{o.el.style.fontSize=(sm?12+o.f*13:14+o.f*22).toFixed(1)+"px";o.el.style.maxWidth=(sm?110+o.f*80:170+o.f*190)+"px"});
+ W.forEach(o=>{o.w=o.el.offsetWidth;o.h=o.el.offsetHeight;h+=o.h});
+ const H=Math.max(sm?300:320,Math.min(sm?560+Math.max(0,W.length-12)*10:600,h*(sm?.82:.62)+50));box.style.height=H+"px";
+ let y=0;const span=H-40;W.forEach(o=>{const q=o.h/h*span;o.y=y+q/2-span/2;y+=q;
+  o.r=Math.max(0,(w/2-o.w/2-8)*Math.sqrt(1-.55*(2*o.y/H)**2))});draw()}
+function draw(){W.forEach(o=>{const a=o.a+ang,z=(Math.cos(a)+1)/2,x=Math.sin(a)*o.r,y=o.y+Math.sin(a*1+o.k)*3;
+ o.el.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.58+.42*z).toFixed(3)})`;
+ o.el.style.opacity=(.22+.78*z*z).toFixed(2);o.el.style.zIndex=Math.round(z*100)})}
+function tick(t){raf=0;const dt=Math.min(60,t-last);last=t;if(!held&&!drag){ang+=dt*.00028;draw()}run()}
+function run(){if(!raf&&spin&&W.length&&!document.hidden&&$("cloud").clientWidth)raf=requestAnimationFrame(tick)}
+function spinBtn(){tip("spin",spin?T[lang].stop:T[lang].play);$("spin").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${spin?'<path d="M10 9v6M14 9v6"/>':'<path class="t" d="m10.2 8.500 5.300 3.500-5.300 3.500z"/>'}</svg>`}
+new ResizeObserver(()=>{layout();run()}).observe($("cloud"));
+document.addEventListener("visibilitychange",run);
+$("spin").onclick=()=>{spin=!spin;try{localStorage.setItem(K+"_spin",spin?"1":"0")}catch(e){}spinBtn();run()};
+{const c=$("cloud");
+ c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")held=true});
+ c.addEventListener("pointerleave",()=>held=false);
+ c.addEventListener("focusin",e=>{const o=W.find(x=>x.el===e.target);if(o&&o.el.matches(":focus-visible")){held=true;ang=-o.a;draw()}});
+ c.addEventListener("focusout",()=>held=false);
+ c.addEventListener("pointerdown",e=>{drag={x:e.clientX,a:ang};moved=false});
+ addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>6){moved=true;c.classList.add("drag")}if(moved){ang=drag.a+d/(c.clientWidth/2.6);draw()}});
+ const end=()=>{drag=null;c.classList.remove("drag")};addEventListener("pointerup",end);addEventListener("pointercancel",end)}
+
+function profile(){const t=T[lang],u=me();
+ $("p_user").innerHTML=D.users.map(x=>`<option value="${esc(x.id)}">${esc(x.name||t.unnamed)}${x.unit?" · "+esc(un(x.unit)):""}</option>`).join("");$("p_user").value=u.id;
+ $("p_name").value=u.name||"";$("p_unit").value=un(u.unit);
+ $("p_fol").innerHTML=flat().map(({n,d})=>`<label style="padding-inline-start:${d*18}px"><input type="checkbox" value="${esc(n.id)}" ${(u.follow||[]).includes(n.id)?"checked":""}>${esc(nm(n))}</label>`).join("");
+ $("p_folc").innerHTML=D.fc.map(c=>`<b style="display:block;margin:6px 0 2px">${esc(nm(c))}</b>`+fflat(c.id).map(({n,d})=>`<label style="padding-inline-start:${d*18}px"><input type="checkbox" value="${esc(n.id)}" ${(u.fm||[]).includes(n.id)?"checked":""}>${esc(nm(n))}</label>`).join("")).join("");
+ tip("pbtn",myName()?t.pbtn+": "+myName():t.pbtn);
+ $("pbtn").innerHTML=myName()?`<i>${esc([...myName()][0].toUpperCase())}</i>`:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="t" cx="12" cy="9.8" r="3"/><path class="t" d="M6.2 18.8c.9-2.6 3.1-4 5.8-4s4.900 1.400 5.800 4"/></svg>';
+ $("pwarn").textContent=t.pwarn;$("pwarn").hidden=!!myName();
+ $("f_by").textContent=myName()?t.by.replace("{n}",myName()):t.byNone;
+ $("f_unit").value=$("f_unit").value?un($("f_unit").value):editId?"":un(u.unit)}
+
+function detail(id){const t=T[lang],it=D.items.find(x=>x.id===id),box=$("det");
+ if(!it){box.innerHTML=`<p>${esc(t.notFound)}</p><a href="#nav">${esc(t.back)}</a>`;return}
+ const draft=box.dataset.lid===id&&$("c_text")?$("c_text").value:"";box.dataset.lid=id;
+ {const u0=me(),ids=notes().filter(x=>x.it.id===id).map(x=>x.id);if(ids.some(i=>!(u0.read||[]).includes(i))){u0.read=[...new Set([...(u0.read||[]),...ids])];save();badge()}}
+ const FM=fmIds();
+ const my=myName(),u=me(),fol=(u.follow||[]).includes(it.area),lk=my&&it.likes.includes(my);
+ box.innerHTML=`<p><a href="#nav">← ${esc(t.back)}</a></p><h2><bdi>${esc(it.title)}</bdi></h2>
+ <div class="meta"><span class="chip">${esc(path(it.area))}</span>${it.unit?`<span class="chip">${esc(un(it.unit))}</span>`:""}${it.sample?`<span class="chip s">${esc(t.sample)}</span>`:""}${esc(it.date)}${it.auth?" · "+esc(it.auth):""} · ${it.views} ${esc(t.views)}</div>
+ ${it.tags.length||it.links.length?`<div class="trow">${it.tags.map(g=>`<a class="tag" href="#nav" data-tag="${esc(g)}">#${esc(g)}</a>`).join("")}${it.links.filter(fnode).map(l=>`<span class="cgrp"><a class="cchip" href="#nav" data-m="${esc(l)}"><small>${esc(nm(fcls(fnode(l).c)))}</small>${esc(fpath(l))}</a><button type="button" class="fv s ${FM.has(l)?"on":""}" data-fm="${esc(l)}" aria-pressed="${FM.has(l)}" data-tip="${esc(FM.has(l)?t.following:t.follow)}" aria-label="${esc(FM.has(l)?t.following:t.follow)}">${ICO.heart}</button></span>`).join("")}</div>`:""}
+ <div class="blk"><b>${esc(t.prob)}</b><bdi>${esc(it.prob)}</bdi></div>
+ ${it.cause?`<div class="blk"><b>${esc(t.cause)}</b><bdi>${esc(it.cause)}</bdi></div>`:""}
+ ${it.act?`<div class="blk"><b>${esc(t.act)}</b><bdi>${esc(it.act)}</bdi></div>`:""}
+ <div class="blk"><b>${esc(t.les)}</b><bdi>${esc(it.les)}</bdi></div>
+ <div class="tools"><button type="button" id="d_like" class="act ${lk?"on":""}" aria-pressed="${!!lk}" data-tip="${esc(lk?t.likedTip:t.likeTip)}" aria-label="${esc(lk?t.likedTip:t.likeTip)}">${ICO.thumb}<span>${it.likes.length}</span></button><button type="button" id="d_fol" class="act ${fol?"on":""}" aria-pressed="${fol}" data-tip="${esc(fol?t.following:t.follow)}" aria-label="${esc(fol?t.following:t.follow)}">${ICO.heart}<span>${esc(nm(node(it.area)))}</span></button></div>
+ <div class="msg" id="dmsg" role="status"></div>
+ <h3>${esc(t.comments)} (${it.comments.length})</h3>
+ ${it.comments.map(c=>`<div class="cm"><div class="meta">${esc(c.by)}${c.unit?" · "+esc(un(c.unit)):""} · ${esc(new Date(c.ts).toLocaleDateString(lang=="fa"?"fa-IR":"en-GB"))}</div><bdi>${esc(c.text)}</bdi></div>`).join("")}
+ <form id="cf"><label for="c_text" class="note">${esc(t.cph)}</label><textarea id="c_text" required></textarea><div class="tools"><button class="pri" type="submit">${esc(t.csend)}</button></div></form>`;
+ $("c_text").value=draft;
+ $("d_like").onclick=()=>{if(!my){$("dmsg").textContent=t.needProfile;return}it.likes=lk?it.likes.filter(n=>n!==my):[...it.likes,my];if(!lk)popKey="#d_like";save();detail(id);badge()};
+ $("d_fol").onclick=()=>{toggleFollow(it.area);detail(id)};
+ $("cf").onsubmit=e=>{e.preventDefault();if(!my){$("dmsg").textContent=t.needProfile;return}const tx=$("c_text").value.trim();if(!tx)return;
+  it.comments.push({id:uid(),by:my,unit:u.unit||"",text:tx,ts:Date.now()});$("c_text").value="";save();detail(id);badge()};
+ box.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{toggleFM(b.dataset.fm);detail(id)});
+ box.querySelectorAll("a[data-tag]").forEach(a=>a.onclick=e=>{e.preventDefault();$("s").value=a.dataset.tag;selM="";location.hash="nav";lib();cloud();ctree()});
+ box.querySelectorAll("a[data-m]").forEach(a=>a.onclick=e=>{e.preventDefault();$("s").value="";selM=a.dataset.m;location.hash="nav";lib();cloud();ctree()});
+ popNow()}
+
+function route(){const h=location.hash.slice(1);let v="home";
+ if(h==="nav")v="nav";else if(h==="new")v="new";else if(h.startsWith("l-")){v="lesson"}
+ document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+ [["n_home",v==="home"],["n_nav",v==="nav"||v==="lesson"]].forEach(([i,on])=>on?$(i).setAttribute("aria-current","page"):$(i).removeAttribute("aria-current"));
+ if(v==="new")showArea();
+ if(v==="home")homeLists();
+ fab();
+ if(v==="lesson")detail(h.slice(2))}
+function goHome(e){e.preventDefault();hideTip();$("npanel").hidden=$("ppanel").hidden=true;$("bell").setAttribute("aria-expanded","false");$("pbtn").setAttribute("aria-expanded","false");
+ if(location.hash!=="#home")location.hash="home";else{route();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+["n_home","fab","t_h1"].forEach(i=>$(i).addEventListener("click",goHome));
+function fab(){const v=location.hash.slice(1);$("fab").hidden=(v===""||v==="home")&&scrollY<500}
+addEventListener("scroll",fab,{passive:true});
+let lastHash="";
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("l-")&&h!==lastHash){const it=D.items.find(x=>x.id===h.slice(2));if(it){it.views++;save();cloud();lib()}}lastHash=h;route();scrollTo(0,0)});
+
+/* events */
+$("bell").onclick=()=>{$("ppanel").hidden=true;$("npanel").hidden=!$("npanel").hidden;if(!$("npanel").hidden)nlist()};
+$("pwarn").onclick=()=>{$("npanel").hidden=true;$("ppanel").hidden=false;$("p_name").focus()};
+document.addEventListener("click",()=>{$("bell").setAttribute("aria-expanded",!$("npanel").hidden);$("pbtn").setAttribute("aria-expanded",!$("ppanel").hidden)});
+$("pbtn").onclick=()=>{$("npanel").hidden=true;$("ppanel").hidden=!$("ppanel").hidden};
+$("nlist").addEventListener("click",e=>{const b=e.target.closest(".nt");if(!b)return;const u=me();u.read=[...new Set([...(u.read||[]),b.dataset.n])];save();badge();$("npanel").hidden=true;location.hash="l-"+b.dataset.i});
+$("t_nall").onclick=()=>{const u=me();u.read=[...new Set([...(u.read||[]),...notes().map(x=>x.id)])];save();badge();nlist()};
+$("p_user").onchange=()=>{D.me=$("p_user").value;save();$("f_unit").value="";all()};
+$("t_pnew").onclick=()=>{const u={id:"u"+uid(),name:"",unit:"",follow:[],since:Date.now(),read:[]};D.users.push(u);D.me=u.id;save();$("f_unit").value="";all();$("p_name").focus()};
+function renameUser(a,b){if(!a||!b||a===b||D.users.some(u=>u.id!==D.me&&[a,b].includes((u.name||"").trim())))return;
+ D.items.forEach(it=>{if(it.auth===a)it.auth=b;it.likes=[...new Set(it.likes.map(n=>n===a?b:n))];it.comments.forEach(c=>{if(c.by===a)c.by=b})})}
+$("t_psave").onclick=()=>{const u=me();renameUser(myName(),$("p_name").value.trim());u.name=$("p_name").value.trim();u.unit=$("p_unit").value.trim();u.follow=[...$("p_fol").querySelectorAll("input:checked")].map(i=>i.value);u.fm=[...$("p_folc").querySelectorAll("input:checked")].map(i=>i.value);save();$("f_unit").value=u.unit;all();$("pmsg").textContent=T[lang].psaved;setTimeout(()=>$("pmsg").textContent="",2500)};
+
+$("tree").addEventListener("click",e=>{const fb=e.target.closest(".fv");if(fb)return toggleFollow(fb.dataset.f);const g=e.target.closest(".tg");if(g){const id=g.dataset.t;open.has(id)?open.delete(id):open.add(id);saveOpen();domains();return}
+ const b=e.target.closest(".nm");if(!b)return;sel=b.dataset.n;if(sel){pend=null;$("m_node").value=sel;let n=node(sel);while(n){if(kids(n.id).length)open.add(n.id);n=node(n.p)}saveOpen()}domains();lib();cloud()});
+$("cloud").addEventListener("click",e=>{if(moved&&e.detail){moved=false;return}const b=e.target.closest("button[data-i]");if(b)location.hash="l-"+b.dataset.i});
+$("f_tree").onchange=e=>{$("f_area").value=e.target.value;$("f_path").textContent=path(e.target.value)};
+$("m_node").onchange=()=>{pend=null;fillMgr()};
+const mmsg=s=>{$("mmsg").textContent=s;setTimeout(()=>$("mmsg").textContent="",3500)};
+function addNode(p){const t=T[lang],fa=$("m_fa").value.trim(),en=$("m_en").value.trim();if(!fa&&!en)return mmsg(t.needName);
+ const n={id:"d"+uid(),p,fa:fa||en,en:en||fa};D.tax.push(n);if(p)open.add(p);saveOpen();save();all();$("m_node").value=n.id;fillMgr();mmsg(t.added)}
+let pend=null; /* waiting for a name: {p:parent id, or null for a main domain} */
+const typed=()=>$("m_fa").value.trim()||$("m_en").value.trim();
+const ask=(p,m)=>{pend={p};$("m_fa").value="";$("m_en").value="";$("m_fa").focus();mmsg(m)};
+$("t_madd").onclick=()=>{const t=T[lang],p=$("m_node").value;if(!p)return mmsg(t.pickNode);
+ if(pend&&pend.p===p&&typed()){pend=null;return addNode(p)}ask(p,t.typeSub.replace("{p}",nm(node(p))))};
+$("t_mroot").onclick=()=>{if(pend&&pend.p===null&&typed()){pend=null;return addNode(null)}ask(null,T[lang].typeRoot)};
+$("t_mren").onclick=()=>{const t=T[lang],n=node($("m_node").value);if(!n)return mmsg(t.pickNode);if(pend)return mmsg(pend.p?t.typeSub.replace("{p}",nm(node(pend.p))):t.typeRoot);const fa=$("m_fa").value.trim(),en=$("m_en").value.trim();if(!fa&&!en)return mmsg(t.needName);
+ n.fa=fa||n.fa;n.en=en||n.en;save();all();mmsg(t.renamed)};
+$("t_mdel").onclick=()=>{const t=T[lang],n=node($("m_node").value);if(!n)return mmsg(t.pickNode);
+ if(kids(n.id).length)return mmsg(t.hasKids);const c=D.items.filter(it=>it.area===n.id).length;if(c)return mmsg(t.hasItems.replace("{n}",c));
+ D.tax=D.tax.filter(x=>x.id!==n.id);if(sel===n.id)sel="";save();all();mmsg(t.deleted)};
+
+$("qf").addEventListener("submit",e=>{e.preventDefault();const t=T[lang],q=$("q").value.trim();
+ if(tok(q).length<2){$("res").innerHTML=`<p class="note">${esc(t.short)}</p>`;return}
+ D.log.q++;const R=rank(q,$("qd").value);R.forEach(r=>r.it.hits++);save();stats();
+ $("res").innerHTML=R.length?R.map(r=>`<div class="hit"><h3><a href="#l-${esc(r.it.id)}"><bdi>${esc(r.it.title)}</bdi></a></h3>
+ <div class="meta">${esc(path(r.it.area))} · ${Math.round(r.s*100)}% ${esc(t.match)}${r.it.sample?" · "+esc(t.sample):""}</div>
+ <div class="bar"><i style="width:${Math.min(100,Math.round(r.s*100))}%"></i></div>
+ ${r.it.cause?`<p class="kv"><b>${esc(t.cause)}:</b> <bdi>${esc(r.it.cause)}</bdi></p>`:""}
+ ${r.it.act?`<p class="kv"><b>${esc(t.act)}:</b> <bdi>${esc(r.it.act)}</bdi></p>`:""}
+ <p class="kv"><b>${esc(t.les)}:</b> <bdi>${esc(r.it.les)}</bdi></p>
+ <div class="vote" data-id="${esc(r.it.id)}"><button class="sm" data-a="u">${esc(t.useful)}</button><button class="sm" data-a="n">${esc(t.notu)}</button></div></div>`).join(""):`<p class="note">${esc(t.none)}</p>`;
+ cloud();lib();homeLists()});
+
+$("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const box=b.parentElement,it=D.items.find(x=>x.id===box.dataset.id);if(!it)return;
+ if(b.dataset.a=="u"){it.up++;D.log.u++}else{it.down++;D.log.n++}save();stats();cloud();lib();box.innerHTML=`<span class="note">${esc(T[lang].thanks)}</span>`;homeLists()});
+
+$("lib").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const box=b.parentElement,id=box.dataset.id,it=D.items.find(x=>x.id===id),t=T[lang];
+ if(b.dataset.a=="e"&&it){editId=id;$("f_title").value=it.title;setArea(it.area);$("f_unit").value=un(it.unit);fTags=[...it.tags];fLinks=[...it.links];formTags();formCls();$("f_date").value=it.date;$("f_prob").value=it.prob;$("f_cause").value=it.cause;$("f_act").value=it.act;$("f_les").value=it.les;$("cancel").hidden=false;$("t_save").textContent=t.upd;location.hash="new";setTimeout(()=>$("f_title").focus(),50)}
+ if(b.dataset.a=="d")box.innerHTML=`<span class="note">${esc(t.sure)}</span><button class="sm" data-a="y">${esc(t.yes)}</button><button class="sm" data-a="k">${esc(t.no)}</button>`;
+ if(b.dataset.a=="y"){D.items=D.items.filter(x=>x.id!==id);save();all()}
+ if(b.dataset.a=="k")lib()});
+
+function resetForm(){fTags=[];fLinks=[];formTags();formCls();editId=null;const a=$("f_area").value;$("lf").reset();setArea(a);$("f_unit").value=un(me().unit);$("f_date").value=today();$("cancel").hidden=true;$("t_save").textContent=T[lang].save}
+$("cancel").onclick=()=>{resetForm();location.hash="nav"};
+$("lf").addEventListener("submit",e=>{e.preventDefault();if($("f_tagin").value.trim())addTag($("f_tagin").value),$("f_tagin").value="";
+ const v={tags:[...fTags],links:fLinks.filter(fnode),title:$("f_title").value.trim(),area:$("f_area").value||"6",unit:$("f_unit").value.trim(),date:$("f_date").value||today(),prob:$("f_prob").value.trim(),cause:$("f_cause").value.trim(),act:$("f_act").value.trim(),les:$("f_les").value.trim()};
+ const old=editId&&D.items.find(x=>x.id===editId),nid=old?old.id:uid();
+ if(old)Object.assign(old,v,{sample:false});else D.items.unshift(fill({id:nid,...v,auth:myName(),ts:Date.now(),sample:false,lang}));
+ save();resetForm();all();location.hash="l-"+nid;setTimeout(()=>{const m=$("dmsg");if(m)m.textContent=T[lang].saved},60)});
+
+$("s").oninput=()=>{lib();cloud()};
+$("f_tagin").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===","||e.key==="،"){e.preventDefault();addTag(e.target.value);e.target.value=""}else if(e.key==="Backspace"&&!e.target.value&&fTags.length){fTags.pop();formTags();suggest()}});
+$("f_tagin").addEventListener("change",e=>{if(e.target.value.trim()){addTag(e.target.value);e.target.value=""}});
+$("f_tags").addEventListener("click",e=>{const b=e.target.closest("[data-ti]");if(b){fTags.splice(+b.dataset.ti,1);formTags();suggest()}else $("f_tagin").focus()});
+$("f_cls").addEventListener("click",e=>{const x=e.target.closest("[data-li]");if(x){fLinks=fLinks.filter(l=>l!==x.dataset.li);formCls();return}
+ const a=e.target.closest("[data-ca]");if(a){const inp=a.previousElementSibling;addLink(a.dataset.ca,inp.value);inp.value=""}});
+$("f_cls").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.c){e.preventDefault();addLink(e.target.dataset.c,e.target.value);e.target.value=""}});
+$("f_sug").addEventListener("click",e=>{const a=e.target.closest("[data-sl]"),b=e.target.closest("[data-st]");if(a){fLinks.push(a.dataset.sl);formCls()}if(b)addTag(b.dataset.st)});
+["f_title","f_prob","f_cause"].forEach(i=>$(i).addEventListener("input",()=>{clearTimeout(sugT);sugT=setTimeout(suggest,350)}));
+$("ctree").addEventListener("click",e=>{const f=e.target.closest("[data-fm]");if(f)return toggleFM(f.dataset.fm);const b=e.target.closest("[data-m]");if(!b)return;selM=selM===b.dataset.m?"":b.dataset.m;
+ if(selM){const n=fnode(selM);$("c_cls").value=n.c;ctree();$("c_node").value=selM;fillC()}else ctree();lib();cloud()});
+$("mfilter").addEventListener("click",e=>{if(e.target.closest("#mclear")){selM="";ctree();lib();cloud()}});
+$("c_cls").onchange=()=>{$("c_node").value="";ctree()};$("c_node").onchange=fillC;
+const cmsg=s=>{$("cmsg").textContent=s;setTimeout(()=>$("cmsg").textContent="",3500)};
+$("t_cren").onclick=()=>{const t=T[lang],n=fnode($("c_node").value)||fcls($("c_cls").value),fa=$("c_fa").value.trim(),en=$("c_en").value.trim();if(!n||(!fa&&!en))return cmsg(t.cNeed);n.fa=fa||n.fa;n.en=en||n.en;save();all();cmsg(t.crenamed)};
+$("t_cdel").onclick=()=>{const t=T[lang],nid=$("c_node").value,cid=$("c_cls").value;
+ if(nid){if(D.fn.some(x=>x.p===nid))return cmsg(t.cHasKids);const c=D.items.filter(it=>it.links.includes(nid)).length;if(c)return cmsg(t.cHasItems.replace("{n}",c));
+  D.fn=D.fn.filter(x=>x.id!==nid);D.users.forEach(u=>u.fm=(u.fm||[]).filter(x=>x!==nid));fLinks=fLinks.filter(x=>x!==nid);if(selM===nid)selM=""}
+ else{if(D.fn.some(x=>x.c===cid))return cmsg(t.cHasKids);D.fc=D.fc.filter(c=>c.id!==cid)}
+ save();all();cmsg(t.cdeleted)};
+$("t_caddm").onclick=()=>{const t=T[lang],v=$("c_new").value.trim();if(!v)return cmsg(t.cNeed);const n={id:"m"+uid(),c:$("c_cls").value,p:$("c_node").value||null,fa:v,en:v};D.fn.push(n);$("c_new").value="";save();all();$("c_node").value=n.id;fillC();cmsg(t.cadded)};
+$("t_caddc").onclick=()=>{const t=T[lang],v=$("c_new").value.trim();if(!v)return cmsg(t.cNeed);const c={id:"c"+uid(),fa:v,en:v};D.fc.push(c);$("c_new").value="";save();all();$("c_cls").value=c.id;ctree();cmsg(t.cadded)};
+$("lang").onclick=()=>{["msg","pmsg","mmsg","lmsg","cmsg"].forEach(k=>$(k).textContent="");lang=lang=="fa"?"en":"fa";try{localStorage.setItem(K+"_l",lang)}catch(e){}text();$("res").innerHTML=""};
+$("t_rms").onclick=()=>{D.items=D.items.filter(x=>!x.sample);save();all()};
+$("t_lds").onclick=()=>{D.items=D.items.filter(x=>!x.sample).concat(S[lang].map(a=>mk(a,lang)));save();all()};
+
+let DLS=null;try{window.claude?.use?.("downloads").then(d=>{DLS=d}).catch(()=>{})}catch(e){}
+function dl(name,data,type){const m=$("lmsg");m.textContent="";
+ if(DLS){DLS.save({filename:name,data:new Blob([data],{type})}).catch(err=>{if(err&&err.code!=="declined")m.textContent=T[lang].bad});return}
+ const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.textContent=T[lang].dl+" ("+name+")";a.className="btn sm";m.appendChild(a);try{a.click()}catch(e){}}
+$("t_exj").onclick=()=>dl("lessons_"+today()+".json",JSON.stringify({version:VER,tax:D.tax,fc:D.fc,fn:D.fn,items:D.items},null,1),"application/json");
+$("t_exc").onclick=()=>{const h=["title","domain_path","unit","date","recorded_by","problem","cause","action","lesson","tags","classes","library","search_hits","views","useful","likes","comments"];
+ const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const rows=D.items.map(it=>[it.title,path(it.area),un(it.unit),it.date,it.auth,it.prob,it.cause,it.act,it.les,it.tags.join("; "),it.links.filter(fnode).map(l=>nm(fcls(fnode(l).c))+": "+fpath(l)).join("; "),it.sample?1:0,it.hits,it.views,it.up,it.likes.length,it.comments.length].map(q).join(","));
+ dl("lessons_"+today()+".csv","\ufeff"+h.join(",")+"\n"+rows.join("\n"),"text/csv")};
+const OLD={0:"1.1",1:"2.1",2:"3.1",3:"1.4",4:"4.1",5:"5.1",6:"6"};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result),tx=[],fcx=[],fnx=[];if(!Array.isArray(a)){tx=Array.isArray(a.tax)?a.tax:[];fcx=Array.isArray(a.fc)?a.fc:[];fnx=Array.isArray(a.fn)?a.fn:[];a=a.items}if(!Array.isArray(a))throw 0;
+ tx.forEach(n=>{if(n&&n.id&&!node(String(n.id)))D.tax.push({id:String(n.id),p:n.p==null?null:String(n.p),fa:String(n.fa||n.en||"?"),en:String(n.en||n.fa||"?")})});
+ D.tax.forEach(n=>{let x=n,g=0;while(x&&x.p!==null&&g++<50)x=node(x.p);if(!x||x.p!==null)n.p=null});
+ fcx.forEach(c=>{if(c&&c.id&&!fcls(String(c.id)))D.fc.push({id:String(c.id),fa:String(c.fa||c.en||"?"),en:String(c.en||c.fa||"?")})});
+ fnx.forEach(x=>{if(x&&x.id&&fcls(String(x.c))&&!fnode(String(x.id)))D.fn.push({id:String(x.id),c:String(x.c),p:x.p==null?null:String(x.p),fa:String(x.fa||x.en||"?"),en:String(x.en||x.fa||"?")})});
+ D.fn.forEach(x=>{let y=x,g=0;while(y&&y.p!==null&&g++<50)y=fnode(y.p);if(!y||y.p!==null)x.p=null});
+ let n=0,m=0;const S2=s=>String(s??"");
+ a.forEach(x=>{if(!x||!x.title||broken(x.title))return;const ex=D.items.find(y=>y.id===x.id);
+  const cms=(Array.isArray(x.comments)?x.comments:[]).filter(c=>c&&c.text).map(c=>({id:S2(c.id||uid()),by:S2(c.by),unit:S2(c.unit),text:S2(c.text),ts:+c.ts||0}));
+  const lks=(Array.isArray(x.likes)?x.likes:[]).map(S2),tgs=(Array.isArray(x.tags)?x.tags:[]).map(S2).filter(Boolean),lnk=(Array.isArray(x.links)?x.links:[]).map(S2).filter(fnode);
+  if(ex){cms.forEach(c=>{if(!ex.comments.some(y=>y.id===c.id))ex.comments.push(c)});ex.likes=[...new Set([...ex.likes,...lks])];ex.tags=[...new Set([...ex.tags,...tgs])];ex.links=[...new Set([...ex.links,...lnk])];m++;return}
+  let ar=typeof x.area==="number"?OLD[x.area]:S2(x.area||"6");if(!node(ar))ar="6";
+  D.items.push(fill({id:S2(x.id||uid()),title:S2(x.title),area:ar,unit:S2(x.unit),date:S2(x.date||today()),prob:S2(x.prob),cause:S2(x.cause),act:S2(x.act),les:S2(x.les),auth:S2(x.auth),ts:+x.ts||Date.now(),sample:!!x.sample,lang:x.lang||lang,up:+x.up||0,down:+x.down||0,hits:+x.hits||0,views:+x.views||0,likes:lks,comments:cms,tags:tgs,links:lnk}));n++});
+ localize();save();all();$("lmsg").textContent=T[lang].imported.replace("{n}",n).replace("{m}",m)}catch(err){$("lmsg").textContent=T[lang].bad}};r.readAsText(f,"utf-8");e.target.value=""};
+
+lastHash=location.hash.slice(1);
+text();
+}
+</script>
+
+</body></html>
