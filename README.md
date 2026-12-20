@@ -45,7 +45,7 @@ Known limit: matching is by words, not meaning. A Persian query does not find an
 
 ## Open lesson library
 
-The tool ships with **48 generalized automotive-logistics lessons** in both languages, across line feeding, warehousing, in-plant transport, packaging, quality, automation, supply chain and people topics. They contain **no company data**: no company, line, part number, supplier, date, person or cost figure. Each describes the mechanism of a problem, the type of cause, the pattern of the action and the lesson. The full list is in [`evaluation/library_fa_en.csv`](evaluation/library_fa_en.csv).
+The tool ships with **151 generalized automotive-logistics lessons** in both languages, across line feeding, warehousing, in-plant transport, packaging, quality, automation, supply chain and people topics. They contain **no company data**: no company, line, part number, supplier, date, person or cost figure. Each describes the mechanism of a problem, the type of cause, the pattern of the action and the lesson. The full list is in [`evaluation/library_fa_en.csv`](evaluation/library_fa_en.csv).
 
 ## Data and privacy
 
