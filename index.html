@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><link rel="apple-touch-icon" href="logo_180.png"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>Lessons-learned assistant</title>
-<meta name="claude:search" content="A bilingual (Persian and English) lessons-learned and knowledge-sharing tool for logistics and manufacturing teams. People record lessons under a collapsible tree of knowledge domains and an organizational unit, search for similar past lessons, browse a knowledge navigation page with a home desk that starts with search, a separate page to record a lesson, a slowly rotating cloud of lessons sized by references and searches, like and comment, and get notifications about knowledge related to them. Lessons carry keyword tags and links to classes such as projects, products, equipment and tools with nested members, which people can follow. It ships with an open library of about fifty generalized logistics lessons. Like a small knowledge base, FMEA lessons library or community of practice.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23e3120b%22/%3E%3Cpath%20d%3D%22M45.4%2018.6A19%2019%200%201%200%2051%2032%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M41.2%2013.6%2050.9%2016.4%2046.3%2025.4z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2019.5a9.5%209.5%200%200%200-5.4%2017.3c.9.7%201.4%201.6%201.4%202.6v.6h8v-.6c0-1%20.5-1.9%201.4-2.6A9.5%209.5%200%200%200%2032%2019.5z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2242%22%20width%3D%228%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M30.2%2031.5%2032%2028l1.8%203.5%22%20fill%3D%22none%22%20stroke%3D%22%23e3120b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual (Persian and English) lessons-learned and knowledge-sharing tool for logistics and manufacturing teams. People record lessons under a collapsible tree of knowledge domains and an organizational unit, search for similar past lessons, browse a knowledge navigation page with a home desk that starts with search, a separate page to record a lesson, a slowly rotating cloud of lessons sized by references and searches, like and comment, and get notifications about knowledge related to them. Lessons carry keyword tags and links to classes such as projects, products, equipment and tools with nested members, which people can follow. An admin dashboard analyses pilot results and edits the organizational structure. Pilot participants can export a report of their searches and ratings. It ships with an open library of about fifty generalized logistics lessons. Like a small knowledge base, FMEA lessons library or community of practice.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
@@ -163,6 +164,20 @@ a.tag:hover{text-decoration:underline}
 .more{font-weight:600;color:var(--sl)}
 .sth{margin:30px 0 8px;font-size:15px;color:var(--mut)}
 .stats.sm b{font-size:22px}.stats.sm div{padding:9px 12px}
+.drop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px dashed var(--line);border-radius:10px;padding:16px;margin:8px 0}
+.drop.over{border-color:var(--sl);background:var(--pan)}
+.br{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) minmax(0,5em);gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.br i{display:block;height:14px;border-radius:3px;background:var(--sl)}.br .g{background:var(--line);border-radius:3px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}.t th,.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}.t th{color:var(--mut);font-weight:600}
+@media(max-width:600px){.t thead{display:none}.t tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.t td{border:0;padding:2px 0;display:flow-root}.t td::before{content:attr(data-l);float:inline-start;width:9em;color:var(--mut)}}
+#pdash .stats{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:520px){#pdash .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adm h3{font-size:19px;margin:28px 0 6px}.adm h4{font-size:16px;margin:18px 0 4px}
+.orgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
+@media(max-width:760px){.orgg{grid-template-columns:minmax(0,1fr)}}
+body:not(.admin) .admo{display:none!important}
+.lockbox{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}.lockbox input{flex:1 1 180px;width:auto}
+code.lk{display:block;overflow-wrap:anywhere;font-size:13px;background:var(--pan);padding:8px;border-radius:4px;margin:6px 0}
+.brand{display:flex;align-items:center;gap:14px}.logo{display:block;flex:none;width:clamp(44px,6vw,58px);height:clamp(44px,6vw,58px);filter:drop-shadow(0 2px 5px rgb(0 0 0/.18))}.logo svg{width:100%;height:100%;display:block}
 .banner{background:var(--pan);border-inline-start:4px solid var(--red);padding:10px 14px;margin-bottom:16px;font-size:15px}
 footer{border-top:1px solid var(--line);padding-bottom:96px!important}
 #t_h1{-webkit-tap-highlight-color:transparent}
@@ -172,10 +187,11 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
 
 <header class="band"><div class="wrap">
   <div class="top">
-    <div><span class="tab" id="t_tab">Knowledge management</span><h1><a href="#home" id="t_h1" style="color:inherit;text-decoration:none">Lessons-learned assistant</a></h1></div>
+    <div class="brand"><a href="#home" class="logo" aria-hidden="true" tabindex="-1"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#e3120b"/><path d="M45.4 18.6A19 19 0 1 0 51 32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M41.2 13.6 50.9 16.4 46.3 25.4z" fill="#fff"/><path d="M32 19.5a9.5 9.5 0 0 0-5.4 17.3c.9.7 1.4 1.6 1.4 2.6v.6h8v-.6c0-1 .5-1.9 1.4-2.6A9.5 9.5 0 0 0 32 19.5z" fill="#fff"/><rect x="28" y="42" width="8" height="3.2" rx="1.6" fill="#fff"/><path d="M30.2 31.5 32 28l1.8 3.5" fill="none" stroke="#e3120b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><span class="tab" id="t_tab">Knowledge management</span><h1><a href="#home" id="t_h1" style="color:inherit;text-decoration:none">Lessons-learned assistant</a></h1></div></div>
     <div class="bar5">
       <nav>
         <a class="ic" href="#home" id="n_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M4 10.6 12 4l8 6.6V19a1.2 1.2 0 0 1-1.2 1.2H15v-5.4H9v5.4H5.2A1.2 1.2 0 0 1 4 19z"/></svg></a>
+        <a class="ic admo" href="#admin" id="n_adm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path class="t" d="M6.5 16v-5h3v5zM10.5 16V6h3v10zM14.5 16v-8h3v8z"/></svg></a>
         <a class="ic" href="#nav" id="n_nav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="t" d="m15.9 8.1-2.3 5.5-5.5 2.3 2.3-5.5z"/></svg></a>
       </nav>
       <button type="button" class="ic bell" id="bell" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M6 9.5a6 6 0 0 1 12 0c0 5.2 2.2 6.7 2.2 7.5H3.8c0-.8 2.2-2.3 2.2-7.5z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></svg><b id="badge" hidden>0</b></button>
@@ -196,13 +212,19 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
     </div>
     <div class="row2">
       <div><label for="p_name" id="t_pname">Name</label><input id="p_name"></div>
-      <div><label for="p_unit" id="t_punit">Organizational unit</label><input id="p_unit" list="units"></div>
+      <div><label for="p_unit" id="t_punit">Organizational unit</label><select id="p_unit"></select></div>
     </div>
     <label id="t_pfol">Knowledge domains I follow</label>
     <div class="fl" id="p_fol"></div>
     <label id="t_pfolc">Class members I follow</label>
     <div class="fl" id="p_folc"></div>
-    <div class="tools"><button type="button" class="pri" id="t_psave">Save profile</button></div>
+    <div class="tools"><button type="button" class="pri" id="t_psave">Save profile</button><button type="button" class="sm" id="t_pexp">Export my pilot report</button></div>
+    <p class="note" id="t_pexpn"></p>
+    <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:4px">
+      <div class="tools"><button type="button" class="sm" id="t_alog">Admin sign-in</button></div>
+      <form class="lockbox" id="alogf" hidden><input type="password" id="a_pass" autocomplete="current-password" aria-label="Admin passphrase"><button type="submit" class="sm pri" id="t_aok">Sign in</button></form>
+      <div class="msg" id="amsg" role="status"></div>
+    </div>
     <div class="msg" id="pmsg" role="status"></div>
   </div>
 </div></header>
@@ -245,7 +267,7 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
         <div class="sug" id="f_sug" aria-live="polite"></div>
         <div id="f_cls"></div>
         <div class="row2">
-          <div><label for="f_unit" id="t_funit">Organizational unit</label><input id="f_unit" list="units"></div>
+          <div><label for="f_unit" id="t_funit">Organizational unit</label><select id="f_unit"></select></div>
           <div><label for="f_date" id="t_fdate">Date</label><input id="f_date" type="date"></div>
         </div>
         <label for="f_prob" id="t_fprob">Problem</label><textarea id="f_prob" required></textarea>
@@ -269,7 +291,7 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
       <details open><summary id="t_tree">Knowledge domains</summary>
         <p class="note" id="t_fhint" style="margin:0 0 6px"></p>
         <ul class="tree" id="tree"></ul>
-        <details class="mgr"><summary id="t_mgr">Edit domain tree</summary>
+        <details class="mgr admo"><summary id="t_mgr">Edit domain tree</summary>
           <label for="m_node" id="t_mnode">Selected domain</label><select id="m_node"></select>
           <label for="m_fa" id="t_mfa">Persian name</label><input id="m_fa" dir="rtl">
           <label for="m_en" id="t_men">English name</label><input id="m_en" dir="ltr">
@@ -285,7 +307,7 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
       <details open class="ctd"><summary id="t_clsh">Classes</summary>
         <p class="note" id="t_clsn" style="margin:0 0 6px"></p>
         <div id="ctree"></div>
-        <details class="mgr"><summary id="t_cmgr">Edit classes</summary>
+        <details class="mgr admo"><summary id="t_cmgr">Edit classes</summary>
           <label for="c_cls" id="t_ccls">Class</label><select id="c_cls"></select>
           <label for="c_node" id="t_cnode">Member</label><select id="c_node"></select>
           <label for="c_fa" id="t_cfa">Persian name</label><input id="c_fa" dir="rtl">
@@ -302,8 +324,8 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
         <button type="button" class="sm" id="t_exj">Export JSON</button>
         <button type="button" class="sm" id="t_exc">Export CSV</button>
         <label class="btn sm" style="margin:0;display:inline-flex;align-items:center;font-weight:400"><span id="t_imp">Import JSON</span><input id="imp" type="file" accept=".json,application/json" hidden></label>
-        <button type="button" class="sm" id="t_rms">Remove library</button>
-        <button type="button" class="sm" id="t_lds">Load library</button>
+        <button type="button" class="sm admo" id="t_rms">Remove library</button>
+        <button type="button" class="sm admo" id="t_lds">Load library</button>
       </div>
       <div class="msg" id="lmsg" role="status"></div>
       <p class="note" id="t_samp"></p>
@@ -313,6 +335,41 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
   </div>
 </section>
 
+<section data-view="admin" hidden><div class="adm">
+  <h2 id="t_admh">Admin dashboard</h2>
+  <div class="panel" id="lockp" style="margin-bottom:10px">
+    <b id="t_lockh">Admin access</b>
+    <p class="note" id="lockn" style="margin:4px 0"></p>
+    <form class="lockbox" id="lockf"><input type="password" id="l_old" autocomplete="current-password" hidden><input type="password" id="l_new" autocomplete="new-password"><input type="password" id="l_new2" autocomplete="new-password"><button type="submit" class="sm pri" id="t_lset">Set passphrase</button></form>
+    <div id="lockcode"></div>
+    <div class="msg" id="lmsg2" role="status"></div>
+  </div>
+  <p class="note" id="t_admn"></p>
+  <h3 id="t_pdh">Pilot results</h3>
+  <div class="drop" id="pdrop"><span id="t_pdrop" style="flex:1 1 220px"></span>
+    <label class="btn sm" style="margin:0;display:inline-flex;align-items:center;font-weight:600"><span id="t_pfiles">Choose report files</span><input type="file" id="pfiles" multiple accept=".json,application/json" hidden></label>
+    <button type="button" class="sm" id="t_pself">Add this device's activity</button>
+    <button type="button" class="sm" id="t_pclear">Clear results</button></div>
+  <div class="msg" id="admmsg" role="status"></div>
+  <div id="pdash"></div>
+  <h3 id="t_orgh">Organizational structure</h3>
+  <p class="note" id="t_orgn"></p>
+  <div class="orgg"><ul class="tree" id="orgtree"></ul>
+    <div class="side">
+      <label for="o_node" id="t_onode">Unit</label><select id="o_node"></select>
+      <label for="o_fa" id="t_ofa">Persian name</label><input id="o_fa" dir="rtl">
+      <label for="o_en" id="t_oen">English name</label><input id="o_en" dir="ltr">
+      <div class="tools"><button type="button" class="sm" id="t_oren">Rename</button><button type="button" class="sm" id="t_odel">Delete</button></div>
+      <label for="o_new" id="t_onew">New unit name</label><input id="o_new">
+      <div class="tools"><button type="button" class="sm" id="t_oadd">Add under selected</button><button type="button" class="sm" id="t_oroot">Add top-level unit</button></div>
+      <div class="msg" id="omsg" role="status"></div>
+    </div></div>
+  <h3 id="t_seth">Share settings with colleagues</h3>
+  <p class="note" id="t_setn"></p>
+  <div class="tools"><button type="button" class="sm" id="t_sexp">Export settings file</button><button type="button" class="sm" id="t_simp">Import settings file</button></div>
+  <div class="msg" id="smsg" role="status"></div>
+</div></section>
+
 <section data-view="lesson" hidden><div class="det" id="det"></div></section>
 
 </div></main>
@@ -320,9 +377,9 @@ footer{border-top:1px solid var(--line);padding-bottom:96px!important}
 
 <script>
 {
-const VER="v4.2";
+const VER="v4.6";
 const T={
-en:{ftags:"Keywords (tags)",ftagn:"Words colleagues might search with: synonyms, abbreviations, everyday names. Press Enter after each.",tagph:"Type a keyword and press Enter",fcls:"Classes: project, product, equipment, tool…",sugl:"Suggested:",addph:"Choose, or type a new name",add:"Add",rmv:"Remove",clsh:"Classes",clsn:"Tap a member to filter lessons; tap ♡ to follow it.",cmgr:"Edit classes",ccls:"Class",cnode:"Member",ctop:"(the class itself)",cfa:"Persian name",cen:"English name",cren:"Rename",cdel:"Delete",cnew:"New name",caddm:"Add member under the selected one",caddc:"Add new class",cadded:"Added.",crenamed:"Renamed.",cdeleted:"Deleted.",cHasKids:"Delete its members first.",cHasItems:"{n} lessons are linked to it. Unlink them first.",cNeed:"Type a name first.",pfolc:"Class members I follow",filterBy:"Filtered by",clear:"Clear filter",r5:"New knowledge about “{m}”, which you follow",r6:"New knowledge about “{m}”, which you have worked with",tab:"Knowledge management",h1:"Lessons-learned assistant",bell:"Notifications",pbtn:"My profile",home:"Home: record & search",nav:"Knowledge navigation",ask:"What problem are you facing?",qph:"e.g. Parts arrive at the line stand in the wrong orientation and operators lose time turning them",qd:"Limit to knowledge domain (optional)",find:"Find similar lessons",new:"Record a lesson",newbtn:"Record a new lesson",newsub:"Solved a problem? Share what you learned with colleagues.",freshMine:"New for me",freshAll:"Latest lessons",freshHint:"Follow domains or class members (projects, equipment, tools…) with ♡ in Knowledge navigation, or set your unit in My profile, to see what is new for you here.",freshNone:"Nothing new for you yet. Latest lessons are shown instead.",toph:"Most referenced",seecloud:"See the full cloud in Knowledge navigation →",statsh:"Usage",backhome:"← Back to home",ftitle:"Title",farea:"Knowledge domain",funit:"Organizational unit / department",fdate:"Date",fprob:"Problem (what happened?)",fcause:"Root cause",fact:"Action taken",fles:"Lesson for next time",by:"Recorded as: {n}",byNone:"Recorded anonymously. Fill in your profile to get credit and notifications.",save:"Save lesson",upd:"Update lesson",cancel:"Cancel edit",navh:"Knowledge navigation",cloud:"Most referenced and searched lessons",stop:"Pause rotation",play:"Start rotation",cloudn:"Size grows with how often a lesson appears in search results, is opened, rated useful, liked or commented on; between equal scores the newer one is larger. Colour shows the main domain (see the dots in the domain tree). Drag sideways to turn the cloud.",tree:"Knowledge domains",mgr:"Edit domain tree",mnode:"Selected domain",mfa:"Persian name",men:"English name",madd:"Add sub-domain",mroot:"Add main domain",mren:"Rename",mdel:"Delete",sph:"Search all lessons",all:"All domains",exj:"Export JSON",exc:"Export CSV",imp:"Import JSON",rms:"Remove library",lds:"Load library",samp:"Lessons marked “library” are generalized logistics lessons written without any company data.",store:"Data stays in this browser only. Use Export to back up or share with colleagues, and Import to merge their file (comments and likes are merged too).",ver:"Version",
+en:{alog:"Admin sign-in",alogout:"Admin sign-out",aok:"Sign in",apass:"Admin passphrase",aWrong:"Wrong passphrase.",aIn:"Admin mode is on.",aOut:"Admin mode is off.",lockh:"Admin access",lockNone:"No admin passphrase is set yet, so admin tools are open on this device. Set one so that only you can open this page and the editing tools.",lockSet:"Admin tools are locked with your passphrase. Ordinary users do not see this page, the domain and class editors, or the library buttons.",lset:"Set passphrase",lchg:"Change passphrase",lNew:"New passphrase (at least 8 characters)",lNew2:"Repeat it",lOld:"Current passphrase",lShort:"Use at least 8 characters.",lDiff:"The two entries are not the same.",lDone:"Passphrase saved.",lcode:"Lock code for colleagues’ copies (not your passphrase): send it to Claude to build it into the version you share, or share your settings file, which carries it.",copy:"Copy",copied:"Copied.",adm:"Admin dashboard",admh:"Admin dashboard",admn:"Pilot results, the organizational structure and shared settings. Everything here is saved in this browser only, and there is no login: anyone who opens this page on this device can see it.",pdh:"Pilot results",pdrop:"Drop participants’ pilot_….json files here, or choose them. A newer file from the same person replaces the older one.",pfiles:"Choose report files",pself:"Add this device’s activity",pclear:"Clear results",pLoaded:"{n} reports loaded.",pBad:"{n} files were not pilot reports and were skipped.",pCleared:"Results cleared.",pNone:"No pilot results yet. Load the files participants send you.",pSelfNone:"No activity on this device yet.",kP:"Participants",kL:"Lessons recorded",kS:"Searches",kR:"Suggestions rated",kU:"Rated useful",kW:"Searches with a suggestion",hRank:"Useful rate by position of the suggestion",pos:"Position",hDay:"Activity by day",hPeople:"Participants",cName:"Name",cUnit:"Unit",cDays:"Active days",cSearch:"Searches",cRated:"Rated",cUseful:"Useful",cRec:"Recorded",hTop:"Most rated lessons",cLesson:"Lesson",hNone:"Searches with no suggestion",hNoneN:"These show what the library is missing.",hExp:"Export",eP:"Participants (CSV)",eS:"Searches (CSV)",eV:"Ratings (CSV)",eL:"Recorded lessons (CSV)",orgh:"Organizational structure",orgn:"Units used in the record form and profiles. Add, rename or delete units here; no code change is needed. Colleagues get changes when they import your settings file.",onode:"Unit",ofa:"Persian name",oen:"English name",oren:"Rename",odel:"Delete",onew:"New unit name",oadd:"Add under selected",oroot:"Add top-level unit",oHasKids:"Delete its sub-units first.",oUsed:"{n} lessons or profiles use this unit. Change them first.",seth:"Share settings with colleagues",setn:"Exports the organizational structure, knowledge domains and classes (projects, products, equipment, tools) without any lessons. Send the file to colleagues; they import it here or with Import JSON.",sexp:"Export settings file",simp:"Import settings file",noUnit:"(not set)",pexp:"Export my pilot report",pexpn:"For pilot participants: saves a file with your searches, ratings, follows and the lessons you recorded, under your name. Send this file to the pilot organizer.",pexpNone:"Nothing recorded for you yet.",ftags:"Keywords (tags)",ftagn:"Words colleagues might search with: synonyms, abbreviations, everyday names. Press Enter after each.",tagph:"Type a keyword and press Enter",fcls:"Classes: project, product, equipment, tool…",sugl:"Suggested:",addph:"Choose, or type a new name",add:"Add",rmv:"Remove",clsh:"Classes",clsn:"Tap a member to filter lessons; tap ♡ to follow it.",cmgr:"Edit classes",ccls:"Class",cnode:"Member",ctop:"(the class itself)",cfa:"Persian name",cen:"English name",cren:"Rename",cdel:"Delete",cnew:"New name",caddm:"Add member under the selected one",caddc:"Add new class",cadded:"Added.",crenamed:"Renamed.",cdeleted:"Deleted.",cHasKids:"Delete its members first.",cHasItems:"{n} lessons are linked to it. Unlink them first.",cNeed:"Type a name first.",pfolc:"Class members I follow",filterBy:"Filtered by",clear:"Clear filter",r5:"New knowledge about “{m}”, which you follow",r6:"New knowledge about “{m}”, which you have worked with",tab:"Knowledge management",h1:"Lessons-learned assistant",bell:"Notifications",pbtn:"My profile",home:"Home: record & search",nav:"Knowledge navigation",ask:"What problem are you facing?",qph:"e.g. Parts arrive at the line stand in the wrong orientation and operators lose time turning them",qd:"Limit to knowledge domain (optional)",find:"Find similar lessons",new:"Record a lesson",newbtn:"Record a new lesson",newsub:"Solved a problem? Share what you learned with colleagues.",freshMine:"New for me",freshAll:"Latest lessons",freshHint:"Follow domains or class members (projects, equipment, tools…) with ♡ in Knowledge navigation, or set your unit in My profile, to see what is new for you here.",freshNone:"Nothing new for you yet. Latest lessons are shown instead.",toph:"Most referenced",seecloud:"See the full cloud in Knowledge navigation →",statsh:"Usage",backhome:"← Back to home",ftitle:"Title",farea:"Knowledge domain",funit:"Organizational unit / department",fdate:"Date",fprob:"Problem (what happened?)",fcause:"Root cause",fact:"Action taken",fles:"Lesson for next time",by:"Recorded as: {n}",byNone:"Recorded anonymously. Fill in your profile to get credit and notifications.",save:"Save lesson",upd:"Update lesson",cancel:"Cancel edit",navh:"Knowledge navigation",cloud:"Most referenced and searched lessons",stop:"Pause rotation",play:"Start rotation",cloudn:"Size grows with how often a lesson appears in search results, is opened, rated useful, liked or commented on; between equal scores the newer one is larger. Colour shows the main domain (see the dots in the domain tree). Drag sideways to turn the cloud.",tree:"Knowledge domains",mgr:"Edit domain tree",mnode:"Selected domain",mfa:"Persian name",men:"English name",madd:"Add sub-domain",mroot:"Add main domain",mren:"Rename",mdel:"Delete",sph:"Search all lessons",all:"All domains",exj:"Export JSON",exc:"Export CSV",imp:"Import JSON",rms:"Remove library",lds:"Load library",samp:"Lessons marked “library” are generalized logistics lessons written without any company data.",store:"Data stays in this browser only. Use Export to back up or share with colleagues, and Import to merge their file (comments and likes are merged too).",ver:"Version",
 ntitle:"Notifications",nall:"Mark all as read",nrules:"Knowledge comes to you: you are notified about new lessons in domains and class members (projects, products, equipment, tools) you follow or have worked with, from your organizational unit, and about new comments on lessons you recorded, liked or commented on. Opening a lesson marks its notifications as read.",nnone:"No notifications yet.",nneed:"Fill in your name in My profile to receive notifications.",
 r1:"New knowledge in a domain you follow",r2:"New knowledge from your unit ({u})",r3:"New knowledge in a domain you were active in",r4:"New comment on a lesson related to you",from:"by",
 ptitle:"My profile",puser:"Current user",pnew:"New user",pname:"Name",punit:"Organizational unit",pfol:"Knowledge domains I follow",psave:"Save profile",psaved:"Profile saved.",pwarn:"Fill in your name and unit in My profile so lessons are credited to you and you receive related notifications.",unnamed:"(no name)",
@@ -330,7 +387,7 @@ st:["Lessons recorded","Searches run","Suggestions rated useful","Useful rate"],
 like:"Like",liked:"Liked",follow:"Follow this domain",following:"Following: tap to stop",followIn:"Followed through a parent domain",fhint:"Tap ♡ beside a domain to follow it and get notified about new lessons there.",likeTip:"Like",likedTip:"Liked: tap to undo",comments:"Comments",cph:"Add a comment or your own experience",csend:"Post comment",needProfile:"Fill in your name in My profile first.",back:"Back to knowledge navigation",notFound:"This lesson no longer exists.",views:"views",
 needName:"Enter at least one name.",added:"Domain added.",renamed:"Domain renamed.",deleted:"Domain deleted.",hasKids:"Delete or move its sub-domains first.",hasItems:"{n} lessons use this domain. Move them first.",pickNode:"Select a domain first.",typeSub:"Type the name of the new sub-domain of “{p}”, then press “Add sub-domain” again.",typeRoot:"Type the main domain name, then press “Add main domain” again.",
 units:["Logistics engineering","Warehouse","Production & assembly","Quality","Purchasing & suppliers","HSE","IT"]},
-fa:{ftags:"کلمات کلیدی (تگ‌ها)",ftagn:"کلمه‌هایی که همکاران ممکن است با آن جستجو کنند: مترادف، مخفف، نام رایج. بعد از هر کدام Enter بزنید.",tagph:"کلمه‌ای بنویسید و Enter بزنید",fcls:"دسته‌بندی‌ها: پروژه، محصول، دستگاه، ابزار…",sugl:"پیشنهاد:",addph:"انتخاب کنید یا نام تازه بنویسید",add:"افزودن",rmv:"حذف",clsh:"دسته‌بندی‌ها",clsn:"برای فیلتر درس‌ها روی هر عضو بزنید و برای دنبال کردن، ♡ را.",cmgr:"ویرایش دسته‌بندی‌ها",ccls:"کلاس",cnode:"عضو",ctop:"(خود کلاس)",cfa:"نام فارسی",cen:"نام انگلیسی",cren:"تغییر نام",cdel:"حذف",cnew:"نام تازه",caddm:"افزودن عضو زیر مورد انتخاب‌شده",caddc:"افزودن کلاس تازه",cadded:"اضافه شد.",crenamed:"نام تغییر کرد.",cdeleted:"حذف شد.",cHasKids:"اول اعضای آن را حذف کنید.",cHasItems:"{n} درس به آن وصل است. اول از آن درس‌ها جدا کنید.",cNeed:"اول نام را بنویسید.",pfolc:"اعضای دسته‌بندی‌هایی که دنبال می‌کنم",filterBy:"فیلتر",clear:"حذف فیلتر",r5:"دانش تازه درباره‌ی «{m}» که دنبال می‌کنید",r6:"دانش تازه درباره‌ی «{m}» که با آن سروکار داشته‌اید",tab:"مدیریت دانش",h1:"دستیار درس‌آموخته‌ها",bell:"اعلان‌ها",pbtn:"پروفایل من",home:"صفحه‌ی اصلی: ثبت و جستجو",nav:"ناوبری دانش",ask:"با چه مشکلی روبه‌رو هستید؟",qph:"مثلاً: قطعه‌ها با جهت اشتباه روی استند خط می‌رسند و اپراتور برای چرخاندنشان وقت از دست می‌دهد",qd:"محدود به حوزه‌ی دانش (اختیاری)",find:"یافتن درس‌های مشابه",new:"ثبت درس‌آموخته",newbtn:"ثبت درس تازه",newsub:"مشکلی را حل کرده‌اید؟ تجربه‌اش را برای همکاران ثبت کنید.",freshMine:"تازه برای من",freshAll:"جدیدترین درس‌ها",freshHint:"برای دیدن تازه‌های مربوط به خودتان، حوزه‌ها یا اعضای دسته‌بندی‌ها (پروژه، دستگاه، ابزار…) را با ♡ در «ناوبری دانش» دنبال کنید، یا واحدتان را در «پروفایل من» وارد کنید.",freshNone:"هنوز درس تازه‌ای برای شما نیست؛ جدیدترین درس‌ها را می‌بینید.",toph:"پرارجاع‌ترین درس‌ها",seecloud:"دیدن ابر کامل در ناوبری دانش ←",statsh:"آمار استفاده",backhome:"→ بازگشت به صفحه‌ی اصلی",ftitle:"عنوان",farea:"حوزه‌ی دانش",funit:"واحد / دپارتمان سازمانی",fdate:"تاریخ",fprob:"مشکل (چه اتفاقی افتاد؟)",fcause:"علت ریشه‌ای",fact:"اقدام انجام‌شده",fles:"درس برای دفعه‌ی بعد",by:"ثبت به نام: {n}",byNone:"بدون نام ثبت می‌شود. برای ثبت به نام خودتان و دریافت اعلان، پروفایل را کامل کنید.",save:"ذخیره‌ی درس",upd:"به‌روزرسانی درس",cancel:"لغو ویرایش",navh:"ناوبری دانش",cloud:"پرارجاع‌ترین و پرجستجوترین درس‌ها",stop:"توقف چرخش",play:"شروع چرخش",cloudn:"هر درس که بیشتر در نتایج جستجو آمده، باز شده، مفید شناخته شده، پسندیده شده یا درباره‌اش نظر داده شده، بزرگ‌تر است؛ بین درس‌های هم‌امتیاز، درس تازه‌تر بزرگ‌تر است. رنگ، حوزه‌ی اصلی را نشان می‌دهد (نقطه‌های رنگی درخت حوزه‌ها). برای چرخاندن ابر، آن را به چپ و راست بکشید.",tree:"حوزه‌های دانش",mgr:"ویرایش درخت حوزه‌ها",mnode:"حوزه‌ی انتخاب‌شده",mfa:"نام فارسی",men:"نام انگلیسی",madd:"افزودن زیرحوزه",mroot:"افزودن حوزه‌ی اصلی",mren:"تغییر نام",mdel:"حذف",sph:"جستجو در همه‌ی درس‌ها",all:"همه‌ی حوزه‌ها",exj:"خروجی JSON",exc:"خروجی CSV",imp:"ورود فایل JSON",rms:"حذف کتابخانه",lds:"بارگذاری کتابخانه",samp:"درس‌های دارای برچسب «کتابخانه» درس‌های کلی لجستیک‌اند و بدون داده‌ی هیچ شرکتی نوشته شده‌اند.",store:"داده‌ها فقط در همین مرورگر می‌ماند. برای پشتیبان یا اشتراک با همکاران از «خروجی» و برای ادغام فایل آن‌ها از «ورود» استفاده کنید (نظرها و پسندها هم ادغام می‌شوند).",ver:"نسخه",
+fa:{alog:"ورود مدیر",alogout:"خروج از حالت مدیر",aok:"ورود",apass:"رمز مدیر",aWrong:"رمز درست نیست.",aIn:"حالت مدیر فعال شد.",aOut:"از حالت مدیر خارج شدید.",lockh:"دسترسی مدیر",lockNone:"هنوز رمز مدیر تنظیم نشده، پس ابزارهای مدیر روی این دستگاه باز است. یک رمز بگذارید تا فقط خودتان این صفحه و ابزارهای ویرایش را ببینید.",lockSet:"ابزارهای مدیر با رمز شما قفل است. کاربران عادی این صفحه، ویرایشگر حوزه‌ها و دسته‌بندی‌ها و دکمه‌های کتابخانه را نمی‌بینند.",lset:"ثبت رمز",lchg:"تغییر رمز",lNew:"رمز تازه (دست‌کم ۸ نویسه)",lNew2:"تکرار رمز",lOld:"رمز فعلی",lShort:"دست‌کم ۸ نویسه بنویسید.",lDiff:"دو رمز با هم یکی نیستند.",lDone:"رمز ذخیره شد.",lcode:"کد قفل برای نسخه‌ی همکاران (این رمز شما نیست): آن را برای Claude بفرستید تا در نسخه‌ای که به همکاران می‌دهید گذاشته شود، یا فایل تنظیمات را بفرستید که این کد را همراه دارد.",copy:"کپی",copied:"کپی شد.",adm:"داشبورد مدیر",admh:"داشبورد مدیر",admn:"نتایج پایلوت، ساختار سازمانی و تنظیمات مشترک. همه‌چیز فقط در همین مرورگر ذخیره می‌شود و ورود با رمز ندارد: هر کس این صفحه را روی همین دستگاه باز کند، آن را می‌بیند.",pdh:"نتایج پایلوت",pdrop:"فایل‌های pilot_….json شرکت‌کنندگان را اینجا رها کنید یا انتخاب کنید. فایل جدیدتر هر نفر جای فایل قبلی‌اش را می‌گیرد.",pfiles:"انتخاب فایل‌های گزارش",pself:"افزودن فعالیت همین دستگاه",pclear:"پاک کردن نتایج",pLoaded:"{n} گزارش بارگذاری شد.",pBad:"{n} فایل گزارش پایلوت نبود و کنار گذاشته شد.",pCleared:"نتایج پاک شد.",pNone:"هنوز نتیجه‌ای نیست. فایل‌هایی را که شرکت‌کنندگان می‌فرستند بارگذاری کنید.",pSelfNone:"هنوز فعالیتی روی این دستگاه ثبت نشده است.",kP:"شرکت‌کننده",kL:"درس ثبت‌شده",kS:"جستجو",kR:"پیشنهاد رأی‌داده‌شده",kU:"مفید شناخته‌شده",kW:"جستجوی دارای پیشنهاد",hRank:"نرخ مفید بودن به تفکیک رتبه‌ی پیشنهاد",pos:"رتبه",hDay:"فعالیت روزانه",hPeople:"شرکت‌کنندگان",cName:"نام",cUnit:"واحد",cDays:"روز فعال",cSearch:"جستجو",cRated:"رأی",cUseful:"مفید",cRec:"ثبت",hTop:"درس‌هایی که بیشترین رأی را گرفتند",cLesson:"درس",hNone:"جستجوهای بی‌نتیجه",hNoneN:"این‌ها نشان می‌دهند کتابخانه چه کم دارد.",hExp:"خروجی",eP:"شرکت‌کنندگان (CSV)",eS:"جستجوها (CSV)",eV:"رأی‌ها (CSV)",eL:"درس‌های ثبت‌شده (CSV)",orgh:"ساختار سازمانی",orgn:"واحدهایی که در فرم ثبت و پروفایل‌ها انتخاب می‌شوند. افزودن، تغییر نام و حذف واحد همین‌جا انجام می‌شود و به تغییر کد نیاز ندارد. همکاران تغییرات را با وارد کردن فایل تنظیمات شما می‌گیرند.",onode:"واحد",ofa:"نام فارسی",oen:"نام انگلیسی",oren:"تغییر نام",odel:"حذف",onew:"نام واحد تازه",oadd:"افزودن زیر مورد انتخاب‌شده",oroot:"افزودن واحد اصلی",oHasKids:"اول زیرواحدهای آن را حذف کنید.",oUsed:"{n} درس یا پروفایل از این واحد استفاده می‌کند. اول آن‌ها را تغییر دهید.",seth:"اشتراک تنظیمات با همکاران",setn:"ساختار سازمانی، حوزه‌های دانش و دسته‌بندی‌ها (پروژه، محصول، دستگاه، ابزار) را بدون هیچ درسی در یک فایل ذخیره می‌کند. فایل را برای همکاران بفرستید تا همین‌جا یا با «ورود فایل JSON» واردش کنند.",sexp:"خروجی فایل تنظیمات",simp:"ورود فایل تنظیمات",noUnit:"(انتخاب نشده)",pexp:"خروجی گزارش پایلوت من",pexpn:"برای شرکت‌کنندگان پایلوت: فایلی با جستجوها، رأی‌ها، دنبال‌کردن‌ها و درس‌هایی که ثبت کرده‌اید، به نام شما ذخیره می‌کند. این فایل را برای برگزارکننده‌ی پایلوت بفرستید.",pexpNone:"هنوز فعالیتی برای شما ثبت نشده است.",ftags:"کلمات کلیدی (تگ‌ها)",ftagn:"کلمه‌هایی که همکاران ممکن است با آن جستجو کنند: مترادف، مخفف، نام رایج. بعد از هر کدام Enter بزنید.",tagph:"کلمه‌ای بنویسید و Enter بزنید",fcls:"دسته‌بندی‌ها: پروژه، محصول، دستگاه، ابزار…",sugl:"پیشنهاد:",addph:"انتخاب کنید یا نام تازه بنویسید",add:"افزودن",rmv:"حذف",clsh:"دسته‌بندی‌ها",clsn:"برای فیلتر درس‌ها روی هر عضو بزنید و برای دنبال کردن، ♡ را.",cmgr:"ویرایش دسته‌بندی‌ها",ccls:"کلاس",cnode:"عضو",ctop:"(خود کلاس)",cfa:"نام فارسی",cen:"نام انگلیسی",cren:"تغییر نام",cdel:"حذف",cnew:"نام تازه",caddm:"افزودن عضو زیر مورد انتخاب‌شده",caddc:"افزودن کلاس تازه",cadded:"اضافه شد.",crenamed:"نام تغییر کرد.",cdeleted:"حذف شد.",cHasKids:"اول اعضای آن را حذف کنید.",cHasItems:"{n} درس به آن وصل است. اول از آن درس‌ها جدا کنید.",cNeed:"اول نام را بنویسید.",pfolc:"اعضای دسته‌بندی‌هایی که دنبال می‌کنم",filterBy:"فیلتر",clear:"حذف فیلتر",r5:"دانش تازه درباره‌ی «{m}» که دنبال می‌کنید",r6:"دانش تازه درباره‌ی «{m}» که با آن سروکار داشته‌اید",tab:"مدیریت دانش",h1:"دستیار درس‌آموخته‌ها",bell:"اعلان‌ها",pbtn:"پروفایل من",home:"صفحه‌ی اصلی: ثبت و جستجو",nav:"ناوبری دانش",ask:"با چه مشکلی روبه‌رو هستید؟",qph:"مثلاً: قطعه‌ها با جهت اشتباه روی استند خط می‌رسند و اپراتور برای چرخاندنشان وقت از دست می‌دهد",qd:"محدود به حوزه‌ی دانش (اختیاری)",find:"یافتن درس‌های مشابه",new:"ثبت درس‌آموخته",newbtn:"ثبت درس تازه",newsub:"مشکلی را حل کرده‌اید؟ تجربه‌اش را برای همکاران ثبت کنید.",freshMine:"تازه برای من",freshAll:"جدیدترین درس‌ها",freshHint:"برای دیدن تازه‌های مربوط به خودتان، حوزه‌ها یا اعضای دسته‌بندی‌ها (پروژه، دستگاه، ابزار…) را با ♡ در «ناوبری دانش» دنبال کنید، یا واحدتان را در «پروفایل من» وارد کنید.",freshNone:"هنوز درس تازه‌ای برای شما نیست؛ جدیدترین درس‌ها را می‌بینید.",toph:"پرارجاع‌ترین درس‌ها",seecloud:"دیدن ابر کامل در ناوبری دانش ←",statsh:"آمار استفاده",backhome:"→ بازگشت به صفحه‌ی اصلی",ftitle:"عنوان",farea:"حوزه‌ی دانش",funit:"واحد / دپارتمان سازمانی",fdate:"تاریخ",fprob:"مشکل (چه اتفاقی افتاد؟)",fcause:"علت ریشه‌ای",fact:"اقدام انجام‌شده",fles:"درس برای دفعه‌ی بعد",by:"ثبت به نام: {n}",byNone:"بدون نام ثبت می‌شود. برای ثبت به نام خودتان و دریافت اعلان، پروفایل را کامل کنید.",save:"ذخیره‌ی درس",upd:"به‌روزرسانی درس",cancel:"لغو ویرایش",navh:"ناوبری دانش",cloud:"پرارجاع‌ترین و پرجستجوترین درس‌ها",stop:"توقف چرخش",play:"شروع چرخش",cloudn:"هر درس که بیشتر در نتایج جستجو آمده، باز شده، مفید شناخته شده، پسندیده شده یا درباره‌اش نظر داده شده، بزرگ‌تر است؛ بین درس‌های هم‌امتیاز، درس تازه‌تر بزرگ‌تر است. رنگ، حوزه‌ی اصلی را نشان می‌دهد (نقطه‌های رنگی درخت حوزه‌ها). برای چرخاندن ابر، آن را به چپ و راست بکشید.",tree:"حوزه‌های دانش",mgr:"ویرایش درخت حوزه‌ها",mnode:"حوزه‌ی انتخاب‌شده",mfa:"نام فارسی",men:"نام انگلیسی",madd:"افزودن زیرحوزه",mroot:"افزودن حوزه‌ی اصلی",mren:"تغییر نام",mdel:"حذف",sph:"جستجو در همه‌ی درس‌ها",all:"همه‌ی حوزه‌ها",exj:"خروجی JSON",exc:"خروجی CSV",imp:"ورود فایل JSON",rms:"حذف کتابخانه",lds:"بارگذاری کتابخانه",samp:"درس‌های دارای برچسب «کتابخانه» درس‌های کلی لجستیک‌اند و بدون داده‌ی هیچ شرکتی نوشته شده‌اند.",store:"داده‌ها فقط در همین مرورگر می‌ماند. برای پشتیبان یا اشتراک با همکاران از «خروجی» و برای ادغام فایل آن‌ها از «ورود» استفاده کنید (نظرها و پسندها هم ادغام می‌شوند).",ver:"نسخه",
 ntitle:"اعلان‌ها",nall:"همه خوانده شد",nrules:"دانش به سراغ شما می‌آید: درباره‌ی درس تازه در حوزه‌ها و اعضای دسته‌بندی‌هایی (پروژه، محصول، دستگاه، ابزار) که دنبال می‌کنید یا با آن‌ها سروکار داشته‌اید، درس تازه‌ی واحد سازمانی شما، و نظر تازه روی درس‌هایی که ثبت کرده، پسندیده یا درباره‌شان نظر داده‌اید به شما اطلاع داده می‌شود. با باز کردن درس، اعلان‌هایش خوانده‌شده حساب می‌شود.",nnone:"هنوز اعلانی ندارید.",nneed:"برای دریافت اعلان، نام خود را در «پروفایل من» وارد کنید.",
 r1:"دانش تازه در حوزه‌ای که دنبال می‌کنید",r2:"دانش تازه از واحد شما ({u})",r3:"دانش تازه در حوزه‌ای که در آن فعال بوده‌اید",r4:"نظر تازه روی درسی که با شما مرتبط است",from:"از",
 ptitle:"پروفایل من",puser:"کاربر فعلی",pnew:"کاربر جدید",pname:"نام",punit:"واحد سازمانی",pfol:"حوزه‌های دانشی که دنبال می‌کنم",psave:"ذخیره‌ی پروفایل",psaved:"پروفایل ذخیره شد.",pwarn:"نام و واحد سازمانی خود را در «پروفایل من» وارد کنید تا درس‌ها به نام شما ثبت شوند و اعلان‌های مرتبط را دریافت کنید.",unnamed:"(بدون نام)",
@@ -473,10 +530,26 @@ if(!D){D={items:[],tax:TAX0.map(x=>({...x})),log:{q:0,u:0,n:0},users:[{id:"u1",n
   TAX0.forEach(n=>{if(!t.some(x=>x.id===n.id))t.push({...n})});D.tax=t}}catch(e){}
  D.items=D.items.concat(S[lang].map(a=>mk(a,lang)))}
 if(!D.fc){D.fc=FC0.map(x=>({...x}));D.fn=FN0.map(x=>({...x}))}
+/* organizational structure of a manufacturing company: [id, parent, fa, en]; the seven older unit names are kept so saved data still matches */
+const ORG0=[["ceo",null,"مدیریت عامل","CEO office"],["ceo.plan","ceo","برنامه‌ریزی راهبردی","Strategic planning"],["ceo.km","ceo","مدیریت دانش و بهبود","Knowledge management & improvement"],
+["prod",null,"تولید و مونتاژ","Production & assembly"],["prod.press","prod","پرس","Press shop"],["prod.body","prod","بدنه‌سازی","Body shop"],["prod.paint","prod","رنگ","Paint shop"],["prod.asm","prod","مونتاژ نهایی","Final assembly"],["prod.ppc","prod","برنامه‌ریزی و کنترل تولید","Production planning & control"],
+["log",null,"لجستیک و زنجیره‌ی تأمین","Logistics & supply chain"],["log.eng","log","مهندسی لجستیک","Logistics engineering"],["log.wh","log","انبار","Warehouse"],["log.feed","log","تغذیه‌ی خط","Line feeding"],["log.tr","log","حمل‌ونقل","Transport"],["log.mp","log","برنامه‌ریزی مواد","Material planning"],["log.pur","log","تأمین و خرید","Purchasing & suppliers"],
+["eng",null,"مهندسی","Engineering"],["eng.prd","eng","مهندسی محصول","Product engineering"],["eng.proc","eng","مهندسی فرایند","Process engineering"],["eng.ie","eng","مهندسی صنایع","Industrial engineering"],["eng.tool","eng","طراحی ابزار و قالب","Tool & die design"],
+["qa",null,"کیفیت","Quality"],["qa.qa","qa","تضمین کیفیت","Quality assurance"],["qa.qc","qa","کنترل کیفیت","Quality control"],["qa.sq","qa","کیفیت تأمین‌کنندگان","Supplier quality"],["qa.lab","qa","آزمایشگاه و اندازه‌شناسی","Laboratory & metrology"],
+["mnt",null,"نگهداری و تعمیرات","Maintenance"],["mnt.mech","mnt","تعمیرات مکانیک","Mechanical maintenance"],["mnt.elec","mnt","تعمیرات برق و اتوماسیون","Electrical & automation"],["mnt.util","mnt","تأسیسات","Utilities"],
+["hse",null,"ایمنی و بهداشت (HSE)","HSE"],["hr",null,"منابع انسانی و آموزش","HR & training"],["hr.tr","hr","آموزش","Training"],["it",null,"فناوری اطلاعات","IT"],
+["fin",null,"مالی","Finance"],["sales",null,"فروش و خدمات پس از فروش","Sales & after-sales"],["rd",null,"تحقیق و توسعه","R&D"]].map(a=>({id:a[0],p:a[1],fa:a[2],en:a[3]}));
+if(!D.org)D.org=ORG0.map(x=>({...x}));
 D.users.forEach(u=>{u.fm=u.fm||[];u.follow=u.follow||[]});D.items.forEach(it=>{it.tags=it.tags||[];it.links=it.links||[]});
 /* sample lessons and the standard units exist in both languages: show them in the current one */
 const uIdx=u=>{const a=T.fa.units.indexOf(u);return a>=0?a:T.en.units.indexOf(u)};
-const un=u=>{const i=uIdx(u);return i<0?(u||""):T[lang].units[i]};
+const onode=id=>D.org.find(n=>n.id===id);
+const unitNode=u=>{if(!u)return null;const k=norm(u);let n=D.org.find(x=>norm(x.fa)===k||norm(x.en)===k);if(!n){const i=uIdx(u);if(i>=0){const a=norm(T.fa.units[i]),b=norm(T.en.units[i]);n=D.org.find(x=>[a,b].includes(norm(x.fa))||[a,b].includes(norm(x.en)))}}return n||null};
+const un=u=>{const n=unitNode(u);if(n)return nm(n);const i=uIdx(u);return i<0?(u||""):T[lang].units[i]};
+const okids=p=>D.org.filter(n=>n.p===p),oflat=(p=null,d=0)=>okids(p).flatMap(n=>[{n,d},...oflat(n.id,d+1)]);
+const odesc=id=>[id,...D.org.filter(x=>x.p===id).flatMap(x=>odesc(x.id))];
+/* a lesson from a sub-unit also reaches people of the parent unit */
+const unitUnder=(a,b)=>{const na=unitNode(a),nb=unitNode(b);if(!na||!nb)return !!a&&!!b&&un(a)===un(b);return odesc(nb.id).includes(na.id)};
 function localize(){const seen={};
  D.items=D.items.filter(it=>{if(!it.sample)return true;
   let i=S.fa.findIndex(a=>a[0]===it.title);if(i<0)i=S.en.findIndex(a=>a[0]===it.title);if(i<0)return true;
@@ -489,6 +562,9 @@ const saveOpen=()=>{try{localStorage.setItem(K+"_o",JSON.stringify([...open]))}c
 save();
 const me=()=>D.users.find(u=>u.id===D.me)||D.users[0];
 const myName=()=>(me().name||"").trim();
+/* pilot activity log: what each user did, so a pilot can be measured */
+let lastQ="",lastRes=[];
+const logEv=e=>{try{(D.ev=D.ev||[]).push({...e,u:D.me,who:myName(),ts:Date.now()});if(D.ev.length>5000)D.ev.splice(0,D.ev.length-5000);save()}catch(x){}};
 
 const ICO={heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.8 15.4 3.8 9.6A4.3 4.300 0 0 1 12 7.400a4.3 4.300 0 0 1 8.200 2.200c0 5.800-8.200 10.700-8.200 10.700z"/></svg>',
  thumb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.200 10.300v9.400H4V10.300zM7.200 10.300 11.300 3.500c1.600 0 2.600 1.300 2.200 2.900l-.8 3.100h5.400a2 2 0 0 1 2 2.400l-1.300 6.200a2 2 0 0 1-2 1.600H7.200"/></svg>'};
@@ -501,9 +577,9 @@ const fflat=(c,p=null,d=0)=>fkids(c,p).flatMap(n=>[{n,d},...fflat(c,n.id,d+1)]);
 const fpath=id=>{const out=[];let n=fnode(id),g=0;while(n&&g++<20){out.unshift(nm(n));n=fnode(n.p)}return out.join(" › ")};
 const linkText=it=>(it.links||[]).map(id=>{const n=fnode(id);return n?fpath(id)+" "+nm(fcls(n.c)):""}).join(" ");
 const fmIds=()=>new Set(me().fm||[]);
-function toggleFM(id){const u=me(),f=fmIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-fm="${CSS.escape(id)}"]`}u.fm=[...f];save();ctree();profile();badge();homeLists()}
+function toggleFM(id){const u=me(),f=fmIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-fm="${CSS.escape(id)}"]`}u.fm=[...f];logEv({type:"follow",kind:"member",target:id,on:f.has(id)});ctree();profile();badge();homeLists()}
 const popNow=()=>{if(!popKey)return;document.querySelectorAll(popKey).forEach(e=>{e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")});popKey=null};
-function toggleFollow(id){const u=me(),f=folIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-f="${CSS.escape(id)}"],#d_fol`}u.follow=[...f];save();domains();profile();badge();homeLists()}
+function toggleFollow(id){const u=me(),f=folIds();if(f.has(id))f.delete(id);else{f.add(id);popKey=`[data-f="${CSS.escape(id)}"],#d_fol`}u.follow=[...f];logEv({type:"follow",kind:"domain",target:id,on:f.has(id)});domains();profile();badge();homeLists()}
 /* icon titles: on hover, keyboard focus, or for a moment after a touch */
 const tip=(id,s)=>{$(id).dataset.tip=s;$(id).setAttribute("aria-label",s)};
 let tipT=0;
@@ -556,7 +632,7 @@ function notes(){const u=me(),my=myName();if(!my)return[];
  const out=[];
  D.items.forEach(it=>{
   if(it.ts>u.since&&it.auth!==my){let r=null,m=null;const lf=it.links.find(l=>fm.has(l)),lr=it.links.find(l=>rel.has(l));
-   if(fol.has(it.area))r="r1";else if(lf){r="r5";m=lf}else if(u.unit&&un(it.unit)===un(u.unit))r="r2";else if(lr){r="r6";m=lr}else if(act.has(it.area))r="r3";
+   if(fol.has(it.area))r="r1";else if(lf){r="r5";m=lf}else if(u.unit&&unitUnder(it.unit,u.unit))r="r2";else if(lr){r="r6";m=lr}else if(act.has(it.area))r="r3";
    if(r)out.push({id:"i"+it.id,r,m,it,ts:it.ts,by:it.auth})}
   if(it.auth===my||it.likes.includes(my)||it.comments.some(c=>c.by===my))
    it.comments.forEach(c=>{if(c.ts>u.since&&c.by!==my)out.push({id:"c"+c.id,r:"r4",it,ts:c.ts,by:c.by})})});
@@ -569,13 +645,27 @@ function nlist(){const t=T[lang],u=me(),N=notes();
  $("nlist").innerHTML=!myName()?`<p class="note">${esc(t.nneed)}</p>`:N.length?N.map(x=>`<button type="button" class="nt ${(u.read||[]).includes(x.id)?"":"un"}" data-n="${esc(x.id)}" data-i="${esc(x.it.id)}">${esc(t[x.r].replace("{u}",un(x.it.unit)).replace("{m}",x.m&&fnode(x.m)?nm(fnode(x.m)):""))}: <b>${esc(x.it.title)}</b><small>${esc(t.from)} ${esc(x.by||t.unnamed)} · ${esc(new Date(x.ts).toLocaleString(lang=="fa"?"fa-IR":"en-GB"))}</small></button>`).join(""):`<p class="note">${esc(t.nnone)}</p>`}
 
 function text(){const t=T[lang];localize();save();document.documentElement.lang=lang;document.documentElement.dir=lang=="fa"?"rtl":"ltr";
- ["tab","h1","fhint","ftags","ftagn","fcls","clsh","clsn","cmgr","ccls","cnode","cfa","cen","cren","cdel","cnew","caddm","caddc","pfolc","newbtn","newsub","toph","seecloud","statsh","backhome","ask","qd","find","new","ftitle","farea","funit","fdate","fprob","fcause","fact","fles","navh","cloud","cloudn","tree","mgr","mnode","mfa","men","madd","mroot","mren","mdel","exj","exc","imp","rms","lds","samp","store","ntitle","nall","nrules","ptitle","puser","pnew","pname","punit","pfol","psave"].forEach(k=>{const e=$("t_"+k);if(e)e.textContent=t[k]});
- tip("n_home",t.home);tip("fab",t.home);tip("n_nav",t.nav);tip("bell",t.bell);tip("lang",t.lswitch);spinBtn();$("t_ver").textContent=t.ver+" "+VER;
+ ["tab","h1","fhint","aok","lockh","pexp","pexpn","admh","admn","pdh","pdrop","pfiles","pself","pclear","orgh","orgn","onode","ofa","oen","oren","odel","onew","oadd","oroot","seth","setn","sexp","simp","ftags","ftagn","fcls","clsh","clsn","cmgr","ccls","cnode","cfa","cen","cren","cdel","cnew","caddm","caddc","pfolc","newbtn","newsub","toph","seecloud","statsh","backhome","ask","qd","find","new","ftitle","farea","funit","fdate","fprob","fcause","fact","fles","navh","cloud","cloudn","tree","mgr","mnode","mfa","men","madd","mroot","mren","mdel","exj","exc","imp","rms","lds","samp","store","ntitle","nall","nrules","ptitle","puser","pnew","pname","punit","pfol","psave"].forEach(k=>{const e=$("t_"+k);if(e)e.textContent=t[k]});
+ tip("n_home",t.home);tip("fab",t.home);tip("n_nav",t.nav);tip("n_adm",t.adm);tip("bell",t.bell);tip("lang",t.lswitch);spinBtn();$("t_ver").textContent=t.ver+" "+VER;
  $("t_save").textContent=editId?t.upd:t.save;$("cancel").textContent=t.cancel;
  $("q").placeholder=t.qph;$("s").placeholder=t.sph;
  if(!$("f_date").value)$("f_date").value=today();all()}
-function all(){units();domains();ctree();tagList();formTags();formCls();stats();homeLists();lib();cloud();profile();badge();if(!$("npanel").hidden)nlist();route()}
-function units(){const used=[...new Set([...T[lang].units,...D.items.map(i=>i.unit),...D.users.map(u=>u.unit)].filter(Boolean).map(un))];$("units").innerHTML=used.map(u=>`<option value="${esc(u)}">`).join("")}
+/* admin lock: a passphrase hash (PBKDF2-SHA256), from this device or built into the shared version */
+const ADM_BUILTIN=null; /* lock code of the owner, built in once the structure is final */
+const admLock=()=>D.adm||ADM_BUILTIN;
+const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function phash(pass,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+ return hx(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:150000},k,256))}
+const isAdmin=()=>{const L=admLock();if(!L)return true;try{return localStorage.getItem(K+"_admok")===L.h}catch(e){return false}};
+function admUI(){const t=T[lang],L=admLock(),on=isAdmin();document.body.classList.toggle("admin",on);
+ $("t_alog").textContent=L&&on?t.alogout:t.alog;$("t_alog").hidden=!L;$("a_pass").placeholder=t.apass;
+ $("lockn").textContent=L?t.lockSet:t.lockNone;$("l_old").hidden=!L;$("l_old").placeholder=t.lOld;$("l_new").placeholder=t.lNew;$("l_new2").placeholder=t.lNew2;$("t_lset").textContent=L?t.lchg:t.lset;
+ $("lockcode").innerHTML=D.adm?`<p class="note" style="margin:8px 0 0">${esc(t.lcode)}</p><code class="lk" id="lkc">${esc(D.adm.s+"."+D.adm.h)}</code><button type="button" class="sm" id="lkcopy">${esc(t.copy)}</button>`:"";
+ if(!on&&location.hash==="#admin")location.hash="home"}
+function all(){admUI();units();domains();ctree();tagList();formTags();formCls();stats();homeLists();lib();cloud();profile();badge();if(!$("npanel").hidden)nlist();route()}
+function unitSel(id,v){const e=$(id),t=T[lang],cur=v===undefined?e.value:v,has=oflat().some(({n})=>nm(n)===cur);
+ e.innerHTML=`<option value="">${esc(t.noUnit)}</option>`+oflat().map(({n,d})=>`<option value="${esc(nm(n))}">${"\u00a0\u00a0\u00a0".repeat(d)}${d?"└ ":""}${esc(nm(n))}</option>`).join("")+(cur&&!has?`<option value="${esc(cur)}">${esc(cur)}</option>`:"");e.value=cur||""}
+function units(){unitSel("f_unit",$("f_unit").value?un($("f_unit").value):"");unitSel("p_unit",un(me().unit));orgTree()}
 
 function domains(){const t=T[lang];
  areaTree();popNow();
@@ -629,8 +719,13 @@ function suggest(){const t=T[lang],txt=[$("f_title").value,$("f_prob").value,$("
  const M=[...ms].filter(([id])=>fnode(id)&&!fLinks.includes(id)).sort((a,b)=>b[1]-a[1]).slice(0,6);
  const G=[...tg].filter(([g])=>!fTags.some(x=>norm(x)===norm(g))).sort((a,b)=>b[1]-a[1]).slice(0,6);
  $("f_sug").innerHTML=M.length||G.length?`<span class="note">${esc(t.sugl)}</span>`+M.map(([id])=>`<button type="button" class="sg" data-sl="${esc(id)}">+ ${esc(nm(fnode(id)))} <small class="note">· ${esc(nm(fcls(fnode(id).c)))}</small></button>`).join("")+G.map(([g])=>`<button type="button" class="sg" data-st="${esc(g)}">+ #${esc(g)}</button>`).join(""):""}
+function orgTree(){const cnt=id=>{const d=new Set(odesc(id));return D.items.filter(it=>{const n=unitNode(it.unit);return n&&d.has(n.id)}).length};
+ const li=n=>{const k=okids(n.id);return`<li><div class="r"><span class="sp"></span><button type="button" class="nm ${$("o_node").value===n.id?"on":""}" data-o="${esc(n.id)}"><em style="font-style:normal">${esc(nm(n))}</em><span>${cnt(n.id)}</span></button></div>${k.length?`<ul>${k.map(li).join("")}</ul>`:""}</li>`};
+ $("orgtree").innerHTML=okids(null).map(li).join("");
+ const s=$("o_node"),v=s.value;s.innerHTML=oflat().map(({n,d})=>`<option value="${esc(n.id)}">${"\u00a0\u00a0\u00a0".repeat(d)}${d?"└ ":""}${esc(nm(n))}</option>`).join("");if(onode(v))s.value=v;fillO()}
+function fillO(){const n=onode($("o_node").value);$("o_fa").value=n?n.fa:"";$("o_en").value=n?n.en:""}
 function homeLists(){const t=T[lang],u=me(),my=myName(),fol=new Set((u.follow||[]).flatMap(desc)),fm=new Set((u.fm||[]).filter(fnode).flatMap(fdesc)),hasCtx=fol.size||fm.size||u.unit;
- const mine=hasCtx?D.items.filter(it=>(fol.has(it.area)||it.links.some(l=>fm.has(l))||(u.unit&&un(it.unit)===un(u.unit)))&&(!my||it.auth!==my)).sort(newest).slice(0,5):[];
+ const mine=hasCtx?D.items.filter(it=>(fol.has(it.area)||it.links.some(l=>fm.has(l))||(u.unit&&unitUnder(it.unit,u.unit)))&&(!my||it.auth!==my)).sort(newest).slice(0,5):[];
  const L=mine.length?mine:[...D.items].sort(newest).slice(0,5);
  $("freshh").textContent=mine.length?t.freshMine:t.freshAll;
  $("freshn").textContent=mine.length?"":hasCtx?t.freshNone:t.freshHint;
@@ -690,14 +785,14 @@ $("spin").onclick=()=>{spin=!spin;try{localStorage.setItem(K+"_spin",spin?"1":"0
 
 function profile(){const t=T[lang],u=me();
  $("p_user").innerHTML=D.users.map(x=>`<option value="${esc(x.id)}">${esc(x.name||t.unnamed)}${x.unit?" · "+esc(un(x.unit)):""}</option>`).join("");$("p_user").value=u.id;
- $("p_name").value=u.name||"";$("p_unit").value=un(u.unit);
+ $("p_name").value=u.name||"";unitSel("p_unit",un(u.unit));
  $("p_fol").innerHTML=flat().map(({n,d})=>`<label style="padding-inline-start:${d*18}px"><input type="checkbox" value="${esc(n.id)}" ${(u.follow||[]).includes(n.id)?"checked":""}>${esc(nm(n))}</label>`).join("");
  $("p_folc").innerHTML=D.fc.map(c=>`<b style="display:block;margin:6px 0 2px">${esc(nm(c))}</b>`+fflat(c.id).map(({n,d})=>`<label style="padding-inline-start:${d*18}px"><input type="checkbox" value="${esc(n.id)}" ${(u.fm||[]).includes(n.id)?"checked":""}>${esc(nm(n))}</label>`).join("")).join("");
  tip("pbtn",myName()?t.pbtn+": "+myName():t.pbtn);
  $("pbtn").innerHTML=myName()?`<i>${esc([...myName()][0].toUpperCase())}</i>`:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle class="t" cx="12" cy="9.8" r="3"/><path class="t" d="M6.2 18.8c.9-2.6 3.1-4 5.8-4s4.900 1.400 5.800 4"/></svg>';
  $("pwarn").textContent=t.pwarn;$("pwarn").hidden=!!myName();
  $("f_by").textContent=myName()?t.by.replace("{n}",myName()):t.byNone;
- $("f_unit").value=$("f_unit").value?un($("f_unit").value):editId?"":un(u.unit)}
+ unitSel("f_unit",$("f_unit").value?un($("f_unit").value):editId?"":un(u.unit))}
 
 function detail(id){const t=T[lang],it=D.items.find(x=>x.id===id),box=$("det");
  if(!it){box.innerHTML=`<p>${esc(t.notFound)}</p><a href="#nav">${esc(t.back)}</a>`;return}
@@ -718,20 +813,21 @@ function detail(id){const t=T[lang],it=D.items.find(x=>x.id===id),box=$("det");
  ${it.comments.map(c=>`<div class="cm"><div class="meta">${esc(c.by)}${c.unit?" · "+esc(un(c.unit)):""} · ${esc(new Date(c.ts).toLocaleDateString(lang=="fa"?"fa-IR":"en-GB"))}</div><bdi>${esc(c.text)}</bdi></div>`).join("")}
  <form id="cf"><label for="c_text" class="note">${esc(t.cph)}</label><textarea id="c_text" required></textarea><div class="tools"><button class="pri" type="submit">${esc(t.csend)}</button></div></form>`;
  $("c_text").value=draft;
- $("d_like").onclick=()=>{if(!my){$("dmsg").textContent=t.needProfile;return}it.likes=lk?it.likes.filter(n=>n!==my):[...it.likes,my];if(!lk)popKey="#d_like";save();detail(id);badge()};
+ $("d_like").onclick=()=>{if(!my){$("dmsg").textContent=t.needProfile;return}it.likes=lk?it.likes.filter(n=>n!==my):[...it.likes,my];logEv({type:"like",item:id,on:!lk});if(!lk)popKey="#d_like";save();detail(id);badge()};
  $("d_fol").onclick=()=>{toggleFollow(it.area);detail(id)};
  $("cf").onsubmit=e=>{e.preventDefault();if(!my){$("dmsg").textContent=t.needProfile;return}const tx=$("c_text").value.trim();if(!tx)return;
-  it.comments.push({id:uid(),by:my,unit:u.unit||"",text:tx,ts:Date.now()});$("c_text").value="";save();detail(id);badge()};
+  it.comments.push({id:uid(),by:my,unit:u.unit||"",text:tx,ts:Date.now()});$("c_text").value="";logEv({type:"comment",item:id});detail(id);badge()};
  box.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{toggleFM(b.dataset.fm);detail(id)});
  box.querySelectorAll("a[data-tag]").forEach(a=>a.onclick=e=>{e.preventDefault();$("s").value=a.dataset.tag;selM="";location.hash="nav";lib();cloud();ctree()});
  box.querySelectorAll("a[data-m]").forEach(a=>a.onclick=e=>{e.preventDefault();$("s").value="";selM=a.dataset.m;location.hash="nav";lib();cloud();ctree()});
  popNow()}
 
 function route(){const h=location.hash.slice(1);let v="home";
- if(h==="nav")v="nav";else if(h==="new")v="new";else if(h.startsWith("l-")){v="lesson"}
+ if(h==="nav")v="nav";else if(h==="new")v="new";else if(h==="admin"){if(isAdmin())v="admin";else{location.replace("#home");return}}else if(h.startsWith("l-")){v="lesson"}
  document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
- [["n_home",v==="home"],["n_nav",v==="nav"||v==="lesson"]].forEach(([i,on])=>on?$(i).setAttribute("aria-current","page"):$(i).removeAttribute("aria-current"));
+ [["n_home",v==="home"],["n_nav",v==="nav"||v==="lesson"],["n_adm",v==="admin"]].forEach(([i,on])=>on?$(i).setAttribute("aria-current","page"):$(i).removeAttribute("aria-current"));
  if(v==="new")showArea();
+ if(v==="admin")pdash();
  if(v==="home")homeLists();
  fab();
  if(v==="lesson")detail(h.slice(2))}
@@ -741,14 +837,14 @@ function goHome(e){e.preventDefault();hideTip();$("npanel").hidden=$("ppanel").h
 function fab(){const v=location.hash.slice(1);$("fab").hidden=(v===""||v==="home")&&scrollY<500}
 addEventListener("scroll",fab,{passive:true});
 let lastHash="";
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("l-")&&h!==lastHash){const it=D.items.find(x=>x.id===h.slice(2));if(it){it.views++;save();cloud();lib()}}lastHash=h;route();scrollTo(0,0)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h.startsWith("l-")&&h!==lastHash){const it=D.items.find(x=>x.id===h.slice(2));if(it){it.views++;logEv({type:"view",item:it.id});cloud();lib()}}lastHash=h;route();scrollTo(0,0)});
 
 /* events */
 $("bell").onclick=()=>{$("ppanel").hidden=true;$("npanel").hidden=!$("npanel").hidden;if(!$("npanel").hidden)nlist()};
 $("pwarn").onclick=()=>{$("npanel").hidden=true;$("ppanel").hidden=false;$("p_name").focus()};
 document.addEventListener("click",()=>{$("bell").setAttribute("aria-expanded",!$("npanel").hidden);$("pbtn").setAttribute("aria-expanded",!$("ppanel").hidden)});
 $("pbtn").onclick=()=>{$("npanel").hidden=true;$("ppanel").hidden=!$("ppanel").hidden};
-$("nlist").addEventListener("click",e=>{const b=e.target.closest(".nt");if(!b)return;const u=me();u.read=[...new Set([...(u.read||[]),b.dataset.n])];save();badge();$("npanel").hidden=true;location.hash="l-"+b.dataset.i});
+$("nlist").addEventListener("click",e=>{const b=e.target.closest(".nt");if(!b)return;logEv({type:"notif",item:b.dataset.i,n:b.dataset.n});const u=me();u.read=[...new Set([...(u.read||[]),b.dataset.n])];save();badge();$("npanel").hidden=true;location.hash="l-"+b.dataset.i});
 $("t_nall").onclick=()=>{const u=me();u.read=[...new Set([...(u.read||[]),...notes().map(x=>x.id)])];save();badge();nlist()};
 $("p_user").onchange=()=>{D.me=$("p_user").value;save();$("f_unit").value="";all()};
 $("t_pnew").onclick=()=>{const u={id:"u"+uid(),name:"",unit:"",follow:[],since:Date.now(),read:[]};D.users.push(u);D.me=u.id;save();$("f_unit").value="";all();$("p_name").focus()};
@@ -778,7 +874,7 @@ $("t_mdel").onclick=()=>{const t=T[lang],n=node($("m_node").value);if(!n)return 
 
 $("qf").addEventListener("submit",e=>{e.preventDefault();const t=T[lang],q=$("q").value.trim();
  if(tok(q).length<2){$("res").innerHTML=`<p class="note">${esc(t.short)}</p>`;return}
- D.log.q++;const R=rank(q,$("qd").value);R.forEach(r=>r.it.hits++);save();stats();
+ D.log.q++;const R=rank(q,$("qd").value);R.forEach(r=>r.it.hits++);lastQ=q;lastRes=R.map(r=>r.it.id);logEv({type:"search",q,dom:$("qd").value,res:R.map(r=>[r.it.id,Math.round(r.s*100)])});stats();
  $("res").innerHTML=R.length?R.map(r=>`<div class="hit"><h3><a href="#l-${esc(r.it.id)}"><bdi>${esc(r.it.title)}</bdi></a></h3>
  <div class="meta">${esc(path(r.it.area))} · ${Math.round(r.s*100)}% ${esc(t.match)}${r.it.sample?" · "+esc(t.sample):""}</div>
  <div class="bar"><i style="width:${Math.min(100,Math.round(r.s*100))}%"></i></div>
@@ -789,21 +885,21 @@ $("qf").addEventListener("submit",e=>{e.preventDefault();const t=T[lang],q=$("q"
  cloud();lib();homeLists()});
 
 $("res").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const box=b.parentElement,it=D.items.find(x=>x.id===box.dataset.id);if(!it)return;
- if(b.dataset.a=="u"){it.up++;D.log.u++}else{it.down++;D.log.n++}save();stats();cloud();lib();box.innerHTML=`<span class="note">${esc(T[lang].thanks)}</span>`;homeLists()});
+ if(b.dataset.a=="u"){it.up++;D.log.u++}else{it.down++;D.log.n++}logEv({type:"vote",item:it.id,val:b.dataset.a,rank:lastRes.indexOf(it.id)+1,q:lastQ});stats();cloud();lib();box.innerHTML=`<span class="note">${esc(T[lang].thanks)}</span>`;homeLists()});
 
 $("lib").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const box=b.parentElement,id=box.dataset.id,it=D.items.find(x=>x.id===id),t=T[lang];
- if(b.dataset.a=="e"&&it){editId=id;$("f_title").value=it.title;setArea(it.area);$("f_unit").value=un(it.unit);fTags=[...it.tags];fLinks=[...it.links];formTags();formCls();$("f_date").value=it.date;$("f_prob").value=it.prob;$("f_cause").value=it.cause;$("f_act").value=it.act;$("f_les").value=it.les;$("cancel").hidden=false;$("t_save").textContent=t.upd;location.hash="new";setTimeout(()=>$("f_title").focus(),50)}
+ if(b.dataset.a=="e"&&it){editId=id;$("f_title").value=it.title;setArea(it.area);unitSel("f_unit",un(it.unit));fTags=[...it.tags];fLinks=[...it.links];formTags();formCls();$("f_date").value=it.date;$("f_prob").value=it.prob;$("f_cause").value=it.cause;$("f_act").value=it.act;$("f_les").value=it.les;$("cancel").hidden=false;$("t_save").textContent=t.upd;location.hash="new";setTimeout(()=>$("f_title").focus(),50)}
  if(b.dataset.a=="d")box.innerHTML=`<span class="note">${esc(t.sure)}</span><button class="sm" data-a="y">${esc(t.yes)}</button><button class="sm" data-a="k">${esc(t.no)}</button>`;
  if(b.dataset.a=="y"){D.items=D.items.filter(x=>x.id!==id);save();all()}
  if(b.dataset.a=="k")lib()});
 
-function resetForm(){fTags=[];fLinks=[];formTags();formCls();editId=null;const a=$("f_area").value;$("lf").reset();setArea(a);$("f_unit").value=un(me().unit);$("f_date").value=today();$("cancel").hidden=true;$("t_save").textContent=T[lang].save}
+function resetForm(){fTags=[];fLinks=[];formTags();formCls();editId=null;const a=$("f_area").value;$("lf").reset();setArea(a);unitSel("f_unit",un(me().unit));$("f_date").value=today();$("cancel").hidden=true;$("t_save").textContent=T[lang].save}
 $("cancel").onclick=()=>{resetForm();location.hash="nav"};
 $("lf").addEventListener("submit",e=>{e.preventDefault();if($("f_tagin").value.trim())addTag($("f_tagin").value),$("f_tagin").value="";
  const v={tags:[...fTags],links:fLinks.filter(fnode),title:$("f_title").value.trim(),area:$("f_area").value||"6",unit:$("f_unit").value.trim(),date:$("f_date").value||today(),prob:$("f_prob").value.trim(),cause:$("f_cause").value.trim(),act:$("f_act").value.trim(),les:$("f_les").value.trim()};
  const old=editId&&D.items.find(x=>x.id===editId),nid=old?old.id:uid();
  if(old)Object.assign(old,v,{sample:false});else D.items.unshift(fill({id:nid,...v,auth:myName(),ts:Date.now(),sample:false,lang}));
- save();resetForm();all();location.hash="l-"+nid;setTimeout(()=>{const m=$("dmsg");if(m)m.textContent=T[lang].saved},60)});
+ logEv({type:old?"edit":"record",item:nid});resetForm();all();location.hash="l-"+nid;setTimeout(()=>{const m=$("dmsg");if(m)m.textContent=T[lang].saved},60)});
 
 $("s").oninput=()=>{lib();cloud()};
 $("f_tagin").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===","||e.key==="،"){e.preventDefault();addTag(e.target.value);e.target.value=""}else if(e.key==="Backspace"&&!e.target.value&&fTags.length){fTags.pop();formTags();suggest()}});
@@ -832,18 +928,89 @@ $("t_rms").onclick=()=>{D.items=D.items.filter(x=>!x.sample);save();all()};
 $("t_lds").onclick=()=>{D.items=D.items.filter(x=>!x.sample).concat(S[lang].map(a=>mk(a,lang)));save();all()};
 
 let DLS=null;try{window.claude?.use?.("downloads").then(d=>{DLS=d}).catch(()=>{})}catch(e){}
-function dl(name,data,type){const m=$("lmsg");m.textContent="";
+function dl(name,data,type,mid="lmsg"){const m=$(mid);m.textContent="";
  if(DLS){DLS.save({filename:name,data:new Blob([data],{type})}).catch(err=>{if(err&&err.code!=="declined")m.textContent=T[lang].bad});return}
  const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.textContent=T[lang].dl+" ("+name+")";a.className="btn sm";m.appendChild(a);try{a.click()}catch(e){}}
-$("t_exj").onclick=()=>dl("lessons_"+today()+".json",JSON.stringify({version:VER,tax:D.tax,fc:D.fc,fn:D.fn,items:D.items},null,1),"application/json");
+function buildReport(u){const my=(u.name||"").trim(),ev=(D.ev||[]).filter(e=>e.u===u.id);if(!my||!ev.length)return null;
+ const ids=new Set(ev.flatMap(e=>[e.item,...(e.res||[]).map(x=>x[0])]).filter(Boolean)),cnt=k=>ev.filter(e=>e.type===k).length;
+ const rep={kind:"lessons-pilot-report",version:VER,lang,exported:new Date().toISOString(),
+  participant:{name:my,unit:u.unit||"",follow:u.follow||[],fm:(u.fm||[]).map(id=>fnode(id)?fpath(id):id)},
+  summary:{searches:cnt("search"),votes:cnt("vote"),useful:ev.filter(e=>e.type==="vote"&&e.val==="u").length,recorded:cnt("record"),views:cnt("view"),likes:ev.filter(e=>e.type==="like"&&e.on).length,comments:cnt("comment")},
+  events:ev,lessons:D.items.filter(it=>it.auth===my).map(it=>({...it,area_path:path(it.area),classes:it.links.filter(fnode).map(l=>nm(fcls(fnode(l).c))+": "+fpath(l))})),
+  titles:Object.fromEntries(D.items.filter(it=>ids.has(it.id)).map(it=>[it.id,{title:it.title,library:!!it.sample,area:path(it.area)}]))};
+ return rep}
+$("t_pexp").onclick=()=>{const t=T[lang],u=me(),my=myName();if(!my){$("pmsg").textContent=t.needProfile;return}
+ const rep=buildReport(u);if(!rep){$("pmsg").textContent=t.pexpNone;return}
+ dl("pilot_"+my.replace(/[^\p{L}\p{N}]+/gu,"_")+"_"+today()+".json",JSON.stringify(rep,null,1),"application/json","pmsg")};
+/* admin: pilot results from participants' files */
+const pct=(a,b)=>b?Math.round(100*a/b)+"%":"–";
+function pstats(){const R=Object.values(D.pilot||{}),P=[],S=[],V=[],L=[],rk={},dy={},top={};
+ R.forEach(d=>{const ev=d.events||[],ti=d.titles||{},nm2=d.participant.name,tl=i=>(ti[i]||{}).title||"?";
+  const rated=new Set(ev.filter(e=>e.type==="vote").map(e=>e.q+"\u0001"+e.item)),days=new Set();
+  ev.forEach(e=>{const k=new Date(e.ts);const ds=k.getFullYear()+"-"+String(k.getMonth()+1).padStart(2,"0")+"-"+String(k.getDate()).padStart(2,"0");days.add(ds);dy[ds]=(dy[ds]||0)+1;
+   if(e.type==="search"){const res=e.res||[];S.push({participant:nm2,date:ds,query:e.q,suggestions:res.length,top1:res[0]?tl(res[0][0]):"",top1_match:res[0]?res[0][1]:"",rated:res.filter(x=>rated.has(e.q+"\u0001"+x[0])).length})}
+   if(e.type==="vote"){const u=e.val==="u"?1:0;V.push({participant:nm2,query:e.q||"",lesson:tl(e.item),library:(ti[e.item]||{}).library?1:0,rank:e.rank||0,useful:u});
+    if(e.rank){rk[e.rank]=rk[e.rank]||[0,0];rk[e.rank][0]+=u;rk[e.rank][1]++}const k2=tl(e.item);top[k2]=top[k2]||[0,0];top[k2][0]+=u;top[k2][1]++}});
+  (d.lessons||[]).forEach(it=>L.push({participant:nm2,title:it.title,domain:it.area_path||"",unit:it.unit||"",tags:(it.tags||[]).join("; "),classes:(it.classes||[]).join("; "),date:it.date||""}));
+  const c=k=>ev.filter(e=>e.type===k).length,vs=ev.filter(e=>e.type==="vote");
+  P.push({name:nm2,unit:d.participant.unit||"",active_days:days.size,searches:c("search"),with_suggestion:ev.filter(e=>e.type==="search"&&(e.res||[]).length).length,rated:vs.length,useful:vs.filter(e=>e.val==="u").length,recorded:c("record"),views:c("view"),follows:ev.filter(e=>e.type==="follow"&&e.on).length,likes:ev.filter(e=>e.type==="like"&&e.on).length,comments:c("comment")})});
+ return{P,S,V,L,rk,dy,top}}
+function pdash(){const t=T[lang],box=$("pdash"),R=Object.values(D.pilot||{});if(!R.length){box.innerHTML=`<p class="empty">${esc(t.pNone)}</p>`;return}
+ const{P,S,V,L,rk,dy,top}=pstats(),sum=k=>P.reduce((a,p)=>a+p[k],0),nR=sum("rated"),nU=sum("useful"),nS=sum("searches"),nW=sum("with_suggestion");
+ const bar=(lab,val,mx,txt)=>`<div class="br"><span>${esc(lab)}</span><span class="g"><i style="width:${mx?Math.round(100*val/mx):0}%"></i></span><span>${esc(txt)}</span></div>`;
+ const tbl=(cols,rows)=>`<table class="t"><thead><tr>${cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td data-l="${esc(c[0])}">${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ const days=Object.keys(dy).sort(),dmx=Math.max(...Object.values(dy)),T5=Object.entries(top).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,10),none=S.filter(x=>!x.suggestions);
+ box.innerHTML=`<div class="stats">${[[P.length,t.kP],[sum("recorded"),t.kL],[nS,t.kS],[nR,t.kR],[pct(nU,nR),t.kU],[pct(nW,nS),t.kW]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+ <h4>${esc(t.hRank)}</h4>${Object.keys(rk).sort().map(k=>bar(t.pos+" "+k,rk[k][0],rk[k][1],pct(rk[k][0],rk[k][1])+" · "+rk[k][1])).join("")||"–"}
+ <h4>${esc(t.hDay)}</h4>${days.map(d=>bar(d,dy[d],dmx,String(dy[d]))).join("")}
+ <h4>${esc(t.hPeople)}</h4>${tbl([[t.cName,p=>p.name],[t.cUnit,p=>un(p.unit)],[t.cDays,p=>p.active_days],[t.cSearch,p=>p.searches],[t.cRated,p=>p.rated],[t.cUseful,p=>pct(p.useful,p.rated)],[t.cRec,p=>p.recorded]],P)}
+ <h4>${esc(t.hTop)}</h4>${T5.length?tbl([[t.cLesson,r=>r[0]],[t.cRated,r=>r[1][1]],[t.cUseful,r=>pct(r[1][0],r[1][1])]],T5):"–"}
+ ${none.length?`<h4>${esc(t.hNone)}</h4><p class="note">${esc(t.hNoneN)}</p><ul>${none.map(x=>`<li><bdi>${esc(x.query)}</bdi> <span class="note">(${esc(x.participant)})</span></li>`).join("")}</ul>`:""}
+ <h4>${esc(t.hExp)}</h4><div class="tools"><button type="button" class="sm" data-e="P">${esc(t.eP)}</button><button type="button" class="sm" data-e="S">${esc(t.eS)}</button><button type="button" class="sm" data-e="V">${esc(t.eV)}</button><button type="button" class="sm" data-e="L">${esc(t.eL)}</button></div>`}
+const csv=rows=>{if(!rows.length)return"\ufeff";const h=Object.keys(rows[0]),q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';return"\ufeff"+h.join(",")+"\n"+rows.map(r=>h.map(k=>q(r[k])).join(",")).join("\n")};
+$("pdash").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const st=pstats(),k=b.dataset.e,nmap={P:"participants",S:"searches",V:"ratings",L:"recorded_lessons"};
+ dl("pilot_"+nmap[k]+"_"+today()+".csv",csv(st[k]),"text/csv","admmsg")});
+const amsg=(id,m)=>{$(id).textContent=m;setTimeout(()=>{if($(id).textContent===m)$(id).textContent=""},5000)};
+function loadReports(files){const t=T[lang];let ok=0,bad=0,left=files.length;if(!left)return;
+ [...files].forEach(f=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.kind==="lessons-pilot-report"&&d.participant&&d.participant.name&&Array.isArray(d.events)){D.pilot=D.pilot||{};const k=String(d.participant.name),o=D.pilot[k];if(!o||String(d.exported)>=String(o.exported))D.pilot[k]=d;ok++}else bad++}catch(e){bad++}
+  if(!--left){save();pdash();amsg("admmsg",t.pLoaded.replace("{n}",ok)+(bad?" "+t.pBad.replace("{n}",bad):""))}};r.readAsText(f,"utf-8")})}
+$("pfiles").onchange=e=>{loadReports(e.target.files);e.target.value=""};
+{const z=$("pdrop");["dragenter","dragover"].forEach(x=>z.addEventListener(x,e=>{e.preventDefault();z.classList.add("over")}));["dragleave","drop"].forEach(x=>z.addEventListener(x,e=>{e.preventDefault();z.classList.remove("over")}));z.addEventListener("drop",e=>loadReports(e.dataTransfer.files))}
+$("t_pself").onclick=()=>{const t=T[lang];let n=0;D.pilot=D.pilot||{};D.users.forEach(u=>{const rep=buildReport(u);if(rep){D.pilot[rep.participant.name]=rep;n++}});save();pdash();amsg("admmsg",n?t.pLoaded.replace("{n}",n):t.pSelfNone)};
+$("t_pclear").onclick=()=>{D.pilot={};save();pdash();amsg("admmsg",T[lang].pCleared)};
+/* admin: organizational structure */
+$("orgtree").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;$("o_node").value=b.dataset.o;orgTree()});
+$("o_node").onchange=()=>orgTree();
+$("t_oren").onclick=()=>{const t=T[lang],n=onode($("o_node").value),fa=$("o_fa").value.trim(),en=$("o_en").value.trim();if(!n||(!fa&&!en))return amsg("omsg",t.cNeed);
+ const old=[n.fa,n.en];n.fa=fa||n.fa;n.en=en||n.en;D.items.forEach(it=>{if(old.includes(it.unit))it.unit=nm(n)});D.users.forEach(u=>{if(old.includes(u.unit))u.unit=nm(n)});save();all();amsg("omsg",t.crenamed)};
+$("t_odel").onclick=()=>{const t=T[lang],n=onode($("o_node").value);if(!n)return;if(okids(n.id).length)return amsg("omsg",t.oHasKids);
+ const c=D.items.filter(it=>unitNode(it.unit)===n).length+D.users.filter(u=>unitNode(u.unit)===n).length;if(c)return amsg("omsg",t.oUsed.replace("{n}",c));
+ D.org=D.org.filter(x=>x!==n);save();all();amsg("omsg",t.cdeleted)};
+const addOrg=p=>{const t=T[lang],v=$("o_new").value.trim();if(!v)return amsg("omsg",t.cNeed);const n={id:"o"+uid(),p,fa:v,en:v};D.org.push(n);$("o_new").value="";save();all();$("o_node").value=n.id;orgTree();amsg("omsg",t.cadded)};
+$("t_oadd").onclick=()=>addOrg($("o_node").value||null);$("t_oroot").onclick=()=>addOrg(null);
+/* admin: settings file */
+$("t_alog").onclick=()=>{const t=T[lang];if(isAdmin()&&admLock()){try{localStorage.removeItem(K+"_admok")}catch(e){}admUI();$("alogf").hidden=true;$("amsg").textContent=t.aOut;return}
+ $("alogf").hidden=!$("alogf").hidden;if(!$("alogf").hidden)$("a_pass").focus()};
+$("alogf").onsubmit=async e=>{e.preventDefault();const t=T[lang],L=admLock();if(!L)return;const v=$("a_pass").value;$("a_pass").value="";
+ if(await phash(v,L.s)===L.h){try{localStorage.setItem(K+"_admok",L.h)}catch(x){}$("alogf").hidden=true;$("amsg").textContent=t.aIn;all()}else $("amsg").textContent=t.aWrong};
+$("lockf").onsubmit=async e=>{e.preventDefault();const t=T[lang],L=admLock(),a=$("l_new").value,b=$("l_new2").value,o=$("l_old").value;
+ if(L&&await phash(o,L.s)!==L.h)return amsg("lmsg2",t.aWrong);if(a.length<8)return amsg("lmsg2",t.lShort);if(a!==b)return amsg("lmsg2",t.lDiff);
+ const salt=hx(crypto.getRandomValues(new Uint8Array(12))),h=await phash(a,salt);D.adm={s:salt,h};save();try{localStorage.setItem(K+"_admok",h)}catch(x){}
+ ["l_old","l_new","l_new2"].forEach(i=>$(i).value="");admUI();amsg("lmsg2",t.lDone)};
+$("lockcode").addEventListener("click",e=>{if(!e.target.closest("#lkcopy"))return;const t=T[lang];navigator.clipboard?.writeText($("lkc").textContent).then(()=>amsg("lmsg2",t.copied)).catch(()=>{const g=getSelection(),rg=document.createRange();rg.selectNodeContents($("lkc"));g.removeAllRanges();g.addRange(rg)})});
+$("t_sexp").onclick=()=>dl("lessons_settings_"+today()+".json",JSON.stringify({version:VER,kind:"lessons-settings",adm:D.adm||ADM_BUILTIN||null,tax:D.tax,fc:D.fc,fn:D.fn,org:D.org,items:[]},null,1),"application/json","smsg");
+$("t_simp").onclick=()=>$("imp").click();
+$("t_exj").onclick=()=>dl("lessons_"+today()+".json",JSON.stringify({version:VER,tax:D.tax,fc:D.fc,fn:D.fn,org:D.org,items:D.items},null,1),"application/json");
 $("t_exc").onclick=()=>{const h=["title","domain_path","unit","date","recorded_by","problem","cause","action","lesson","tags","classes","library","search_hits","views","useful","likes","comments"];
  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const rows=D.items.map(it=>[it.title,path(it.area),un(it.unit),it.date,it.auth,it.prob,it.cause,it.act,it.les,it.tags.join("; "),it.links.filter(fnode).map(l=>nm(fcls(fnode(l).c))+": "+fpath(l)).join("; "),it.sample?1:0,it.hits,it.views,it.up,it.likes.length,it.comments.length].map(q).join(","));
  dl("lessons_"+today()+".csv","\ufeff"+h.join(",")+"\n"+rows.join("\n"),"text/csv")};
 const OLD={0:"1.1",1:"2.1",2:"3.1",3:"1.4",4:"4.1",5:"5.1",6:"6"};
-$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result),tx=[],fcx=[],fnx=[];if(!Array.isArray(a)){tx=Array.isArray(a.tax)?a.tax:[];fcx=Array.isArray(a.fc)?a.fc:[];fnx=Array.isArray(a.fn)?a.fn:[];a=a.items}if(!Array.isArray(a))throw 0;
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result),tx=[],fcx=[],fnx=[],a0org=null;if(!Array.isArray(a)){a0org=a.org;if(a.adm&&a.adm.s&&a.adm.h&&!admLock())D.adm={s:String(a.adm.s),h:String(a.adm.h)};tx=Array.isArray(a.tax)?a.tax:[];fcx=Array.isArray(a.fc)?a.fc:[];fnx=Array.isArray(a.fn)?a.fn:[];a=a.items}if(!Array.isArray(a))throw 0;
  tx.forEach(n=>{if(n&&n.id&&!node(String(n.id)))D.tax.push({id:String(n.id),p:n.p==null?null:String(n.p),fa:String(n.fa||n.en||"?"),en:String(n.en||n.fa||"?")})});
  D.tax.forEach(n=>{let x=n,g=0;while(x&&x.p!==null&&g++<50)x=node(x.p);if(!x||x.p!==null)n.p=null});
+ (Array.isArray(a0org)?a0org:[]).forEach(x=>{if(x&&x.id&&!onode(String(x.id)))D.org.push({id:String(x.id),p:x.p==null?null:String(x.p),fa:String(x.fa||x.en||"?"),en:String(x.en||x.fa||"?")})});
+ D.org.forEach(x=>{let y=x,g=0;while(y&&y.p!==null&&g++<50)y=onode(y.p);if(!y||y.p!==null)x.p=null});
  fcx.forEach(c=>{if(c&&c.id&&!fcls(String(c.id)))D.fc.push({id:String(c.id),fa:String(c.fa||c.en||"?"),en:String(c.en||c.fa||"?")})});
  fnx.forEach(x=>{if(x&&x.id&&fcls(String(x.c))&&!fnode(String(x.id)))D.fn.push({id:String(x.id),c:String(x.c),p:x.p==null?null:String(x.p),fa:String(x.fa||x.en||"?"),en:String(x.en||x.fa||"?")})});
  D.fn.forEach(x=>{let y=x,g=0;while(y&&y.p!==null&&g++<50)y=fnode(y.p);if(!y||y.p!==null)x.p=null});
@@ -854,7 +1021,7 @@ $("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRea
   if(ex){cms.forEach(c=>{if(!ex.comments.some(y=>y.id===c.id))ex.comments.push(c)});ex.likes=[...new Set([...ex.likes,...lks])];ex.tags=[...new Set([...ex.tags,...tgs])];ex.links=[...new Set([...ex.links,...lnk])];m++;return}
   let ar=typeof x.area==="number"?OLD[x.area]:S2(x.area||"6");if(!node(ar))ar="6";
   D.items.push(fill({id:S2(x.id||uid()),title:S2(x.title),area:ar,unit:S2(x.unit),date:S2(x.date||today()),prob:S2(x.prob),cause:S2(x.cause),act:S2(x.act),les:S2(x.les),auth:S2(x.auth),ts:+x.ts||Date.now(),sample:!!x.sample,lang:x.lang||lang,up:+x.up||0,down:+x.down||0,hits:+x.hits||0,views:+x.views||0,likes:lks,comments:cms,tags:tgs,links:lnk}));n++});
- localize();save();all();$("lmsg").textContent=T[lang].imported.replace("{n}",n).replace("{m}",m)}catch(err){$("lmsg").textContent=T[lang].bad}};r.readAsText(f,"utf-8");e.target.value=""};
+ localize();save();all();const im=T[lang].imported.replace("{n}",n).replace("{m}",m);$("lmsg").textContent=im;$("smsg").textContent=im}catch(err){$("lmsg").textContent=T[lang].bad}};r.readAsText(f,"utf-8");e.target.value=""};
 
 lastHash=location.hash.slice(1);
 text();

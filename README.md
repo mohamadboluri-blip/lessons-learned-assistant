@@ -1,3 +1,5 @@
+<img src="logo.svg" width="72" alt="Lessons-learned assistant logo">
+
 # Lessons-learned assistant
 
 A bilingual (Persian / English) web tool that helps logistics and manufacturing teams **record lessons learned, find them again when a similar problem comes up, and have relevant new knowledge pushed to the right people.**
@@ -24,6 +26,7 @@ This tool turns each solved problem into a short, structured lesson and puts it 
 | **Suggestions while recording** | Classes and tags are suggested from the title and problem text and from similar lessons. |
 | **Knowledge navigation** | Browse a domain tree and class trees with counts, filter, and see a rotating cloud of the most referenced lessons. |
 | **Follow and notifications** | Follow domains or class members. People are notified about new lessons in what they follow or have worked with, from their own unit, and about new comments on lessons they recorded, liked or commented on. |
+| **Admin dashboard** | Behind an admin passphrase: load participants' pilot reports and see usage, useful rate by position, daily activity, per-person results, most rated lessons and searches with no answer; export each table to CSV. Edit the organizational structure and share settings with colleagues without changing code. |
 | **Bilingual** | Full Persian (right-to-left) and English interface. |
 
 ![Knowledge navigation with domain and class trees](docs/navigation_en.png)
