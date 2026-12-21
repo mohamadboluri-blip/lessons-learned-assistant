@@ -1,0 +1,6 @@
+# keep the settings and shared code private
+<FilesMatch "^(config|lib)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
+DirectoryIndex index.html
