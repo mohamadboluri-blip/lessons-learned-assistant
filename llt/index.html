@@ -1624,7 +1624,7 @@ function nfbHTML(){const t=T[lang],v=(me().nfb||{})[viaN.n];
 $("det").addEventListener("click",e=>{const b=e.target.closest("[data-nfb]");if(!b||!viaN)return;const u=me();u.nfb=u.nfb||{};u.nfb[viaN.n]=b.dataset.nfb;
  logEv({type:"nfb",item:viaN.item,n:viaN.n,r:viaN.r,val:b.dataset.nfb});save();const box=$("nfb");if(box)box.outerHTML=nfbHTML()});
 /* ---------- pilot mode: the link ?pilot=1 shows the welcome page with three test problems, once per user ---------- */
-const PILOT_URL="https://mohamadboluri.ir/llt/?pilot=1";
+const PILOT_URL=(/(github\.io|mohamadboluri\.ir)$/.test(location.hostname)?location.origin+location.pathname:"https://mohamadboluri-blip.github.io/lessons-learned-assistant/llt/")+"?pilot=1";
 try{if(/[?&]pilot=1\b/.test(location.search))localStorage.setItem(K+"_pilot","1")}catch(e){}
 const pilotOn=()=>{try{return localStorage.getItem(K+"_pilot")==="1"}catch(e){return false}};
 const pilotNeed=()=>pilotOn()&&!me().pqDone&&!isAdmin();

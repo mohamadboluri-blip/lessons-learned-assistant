@@ -4,7 +4,7 @@
 
 A bilingual (Persian / English) web tool that helps logistics and manufacturing teams **record lessons learned, find them again when a similar problem comes up, and have relevant new knowledge pushed to the right people.**
 
-**Live demo:** https://mohamadboluri.ir/llt/ (also via https://mohamadboluri-blip.github.io/lessons-learned-assistant/llt/)
+**Live demo:** https://mohamadboluri-blip.github.io/lessons-learned-assistant/llt/ (soon also https://mohamadboluri.ir/llt/)
 (Replace with your own address after you turn on GitHub Pages.)
 
 ![Home: describe a problem and get similar past lessons](docs/home_en.png)
