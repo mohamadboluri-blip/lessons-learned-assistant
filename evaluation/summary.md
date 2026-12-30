@@ -1,18 +1,17 @@
 # Search evaluation
 
-Page: `LessonsAssistant_offline.html` · 40 test problems per language · library only
+Page: `v69.html` · 40 test problems per language · library only
 
 | Language | Correct lesson first | Correct lesson in top 3 | Not shown at all | MRR | No suggestion |
 |---|---|---|---|---|---|
-| fa | 32/40 (80%) | 36/40 (90%) | 3/40 (8%) | 0.85 | 0/40 (0%) |
-| en | 33/40 (82%) | 40/40 (100%) | 0/40 (0%) | 0.90 | 0/40 (0%) |
+| fa | 31/40 (78%) | 36/40 (90%) | 3/40 (8%) | 0.84 | 0/40 (0%) |
+| en | 33/40 (82%) | 40/40 (100%) | 0/40 (0%) | 0.91 | 0/40 (0%) |
 
 MRR: mean of 1/rank of the correct lesson (0 when it is not shown); 1.00 means always first.
 Per-problem details: results_fa.csv, results_en.csv.
 
-## Note on the larger library (v6.3, 151 lessons)
+## Note on the reviewed library (v6.9, 135 lessons)
 
-The library grew from 48 to 151 lessons, so the same 40 problems now compete with three times as many lessons, and the strict scores fell (fa first place 88% → 80%, en 98% → 82%).
-Several "misses" are new lessons that answer the problem as well as the original gold lesson (for example a reversing forklift near miss, a quality problem that came back after an 8D, boxes too heavy to lift).
-Counting those as correct, first place is about 35/40 in Persian and 36/40 in English. The gold set lists one lesson per problem; an independent test with several acceptable lessons per problem is planned in the pilot.
-The lessons, problems and gold answers were all written by the same author, so these numbers are optimistic.
+On 30 Dec 2026 the 103 lessons added in v6.3 were reviewed by a logistics engineer from the industry: 55 kept as written, 32 corrected (realism, wording, unit, domain) and 16 removed. The library now has 135 lessons.
+The scores are almost unchanged from the 151-lesson run (fa first place 80% → 78%, top 3 90% → 90%; en first 82% → 82%, top 3 100% → 100%). One Persian problem moved from first to second place because an edited lesson now shares its words ("busy hours").
+As before, several "misses" are other lessons that answer the problem equally well, and the problems, lessons and gold answers come from the same author, so the numbers are optimistic. An independent test with several acceptable lessons per problem is planned in the pilot.
